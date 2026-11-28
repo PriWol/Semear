@@ -46,13 +46,30 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
 | `quadro:testando` | Testando |
 | `quadro:aprovar-entrega` | Aprovar entrega |
 | `quadro:pronto` | Pronto para mesclar |
-| (PR com `Closes #N` mesclado) | Em produção |
+| (PR com `Closes #N` mesclado) | Em produção (automático) |
 | `quadro:feito` | Feito |
+
+**Automático pelo PR (`mover-cartao.yml`, adendo ao ADR 0038):** a estória citada no corpo do PR por `Closes #N` ou `Refs #N` anda sozinha.
+
+| Evento do PR | Coluna da estória |
+|---|---|
+| PR aberto, reaberto ou marcado como pronto | Testando |
+| CI ("App CI") terminou verde | Aprovar entrega |
+| CI terminou vermelha | Em desenvolvimento |
+| PR mesclado (só estória com `Closes #N`) | Em produção |
+
+Só vale para PR com branch neste repositório (nunca fork). O corpo do PR é lido só para extrair números `#N`. Os revisores
+automáticos não movem cartão; achado bloqueante (`bloqueado`) continua sendo um veto que a dona vê no PR.
 
 Quem aplica: o PM (`ideia` → `aguardando-aprovacao`), você (`aprovada`), o Dev B ao fechar as revisões (`quadro:testando`),
 o QA ao entregar a evidência (`quadro:aprovar-entrega`), você ao aprovar a entrega (`quadro:pronto`) e depois da conferência em
 produção (`quadro:feito`). Qualquer agente pode abrir `quadro:pergunta` com a pergunta numa linha.
 `bloqueado` continua só para veto de revisão em PR (segurança ou QA) e não move cartão.
+
+## Regra dos testes e2e (ADR 0039)
+- O e2e espera por **elemento ou estado visível**, nunca por tempo (sem `waitForTimeout`, `setTimeout` ou `networkidle`).
+- Teste instável (falha na 1ª tentativa e passa na repetição) aparece no resumo da execução do CI. Ele vira **uma issue por teste**
+  com o rótulo `e2e-instavel`, escrevendo a causa. O relatório e o trace ficam no artefato `relatorio-playwright` por 7 dias.
 
 ## Quem faz o quê
 | Agente | Faz | Edita |
@@ -104,6 +121,20 @@ famílias queiram usar**, e para ajudar a dona do produto a trabalhar melhor tam
 - **Lado humano:** a retro também mede o tempo que os cartões esperam em cada coluna da dona, o que ela devolveu e por quê,
   e sugere janelas de revisão em lote.
 
+## Estória só de código (sem aprovação da dona)
+Decisão da dona em 28/11/2026: estória que mexe **só em código interno** não espera a aprovação dela (nem da estória, nem da entrega).
+Exemplos dela: **e2e e lint**. O PM marca o rótulo `so-codigo` e a estória segue direto: Detalhando, Em desenvolvimento, Testando e
+Pronto para mesclar. Os revisores e a CI continuam valendo.
+
+**É "só código" quando o efeito é apenas** em: testes (unitários e e2e), lint e formatação, ferramentas de desenvolvimento,
+refatoração que não muda o que a família vê, documentação técnica.
+
+**Não é "só código" (continua com a dona) se tocar em:** tela, texto ou visual (`ui`); conteúdo pedagógico (`conteudo`); dados, formato de dados, backup
+ou migração (`dados`); privacidade ou CSP; dependência nova; `.github/` (workflows, segredos, token); ADR de decisão de produto.
+Na dúvida, o PM trata como estória normal e pergunta.
+
+**A mescla continua sendo da dona** (ADR 0038), até ela dizer que os PRs "só código" podem ser mesclados pelo time quando tudo estiver verde.
+
 ## Configuração única (ações suas no GitHub)
 1. Segredo `CLAUDE_CODE_OAUTH_TOKEN` (ou `ANTHROPIC_API_KEY`) em Settings → Secrets → Actions.
 2. Settings → Environments → **New environment** `quadro`, com *Deployment branches* só `main`. Nele, o segredo `PROJECT_TOKEN`
@@ -113,7 +144,7 @@ famílias queiram usar**, e para ajudar a dona do produto a trabalhar melhor tam
    para só ver).
 3. Campo Status do quadro com os nomes de coluna acima; desligar o fluxo nativo "Item closed → Done".
 4. Ruleset "Proteger main": incluir "Testes ponta a ponta" nas verificações obrigatórias; a mescla é manual.
-5. Rótulos: `ideia`, `aguardando-aprovacao`, `aprovada`, `conteudo`, `ui`, `dados`, `decisao`, `bloqueado`,
+5. Rótulos: `ideia`, `aguardando-aprovacao`, `aprovada`, `conteudo`, `ui`, `dados`, `decisao`, `so-codigo`, `bloqueado`,
    `quadro:pergunta`, `quadro:testando`, `quadro:aprovar-entrega`, `quadro:pronto`, `quadro:feito`.
 6. Os workflows só passam a valer depois de mesclados no `main`.
 
