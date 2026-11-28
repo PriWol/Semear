@@ -1,16 +1,11 @@
 import { escolherAtividade } from './proposta';
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Estórias #142 e #143: "Hoje com X" no Início (D19), "Tudo foi bem" (D10), resumo e Desfazer (D20),
 // próximo passo depois de cadastrar (D21), linhas "em breve" recolhidas e caixas próprias no lugar do confirm().
 
 const HOSTS_PERMITIDOS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
-
-async function explorar(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
-}
 
 const cartaoDeHoje = (page: Page) => page.locator('.crianca-cartao.hoje');
 
@@ -34,7 +29,7 @@ const grupoDoMarco = (page: Page, marco: string) =>
 
 test.describe('Início: "Hoje com X" (D19)', () => {
   test('prepara e abre a sessão em 2 toques, com a prévia antes de imprimir', async ({ page }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     const hoje = cartaoDeHoje(page);
     await expect(hoje.getByRole('heading', { name: 'Hoje com Ana' })).toBeVisible();
     // A sugestão já vem pronta e nada foi guardado: as 3 sessões do exemplo continuam 3.
@@ -55,7 +50,7 @@ test.describe('Início: "Hoje com X" (D19)', () => {
   });
 
   test('a criança de hoje é a da sessão mais recente, não a mais velha', async ({ page }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     await expect(cartaoDeHoje(page)).toContainText('Ana'); // a sessão mais recente do exemplo é da Ana
     // O Theo (mais velho) ganha uma sessão nova: passa a ser a criança de hoje.
     await page.getByRole('link', { name: 'Preparar sessão de Theo' }).click();
@@ -72,7 +67,7 @@ test.describe('Registro rápido: "Tudo foi bem" (D10)', () => {
   test('só preenche "Em desenvolvimento" como sugestão: não salva sozinho e respeita o que já foi marcado', async ({
     page,
   }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     const codigo = await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     await expect(page.locator('#contador-marcos')).toContainText('0 de 2 marcos marcados');
@@ -101,7 +96,7 @@ test.describe('Registro rápido: "Tudo foi bem" (D10)', () => {
   test('sem nenhuma resposta, preenche todos e ainda dá para mudar cada um antes de salvar', async ({
     page,
   }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     await page.getByRole('button', { name: 'Tudo foi bem' }).click();
@@ -122,7 +117,7 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
   test('mostra "observados" (nunca "avançou"), não muda o estado e oferece Ver jornada e a próxima sessão', async ({
     page,
   }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -144,7 +139,7 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
   test('Desfazer dentro da janela devolve a sessão a "por registrar" e some o registro', async ({
     page,
   }) => {
-    await explorar(page);
+    await semearComExemplo(page);
     const codigo = await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -164,7 +159,7 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
 
   test('passados 10 s o Desfazer some e o registro vale', async ({ page }) => {
     await page.clock.install();
-    await explorar(page);
+    await semearComExemplo(page);
     const codigo = await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -183,7 +178,7 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
 
 test.describe('Cadastro: próximo passo (D21)', () => {
   async function cadastrarBia(page: Page) {
-    await explorar(page);
+    await semearComExemplo(page);
     await page.goto('./#/crianca/nova');
     await page.getByLabel('Nome').fill('Bia');
     await page.getByLabel('Data de nascimento').fill(`${new Date().getFullYear() - 5}-03-15`);
@@ -220,7 +215,7 @@ test.describe('Cadastro: próximo passo (D21)', () => {
 test('jornada: as linhas "em breve" ficam recolhidas, com a contagem, e não são apagadas', async ({
   page,
 }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   await page.goto('./#/jornada/exemplo-ana');
   const bloco = page.locator('details.linhas-em-breve');
   await expect(bloco).toHaveCount(1);
@@ -247,7 +242,7 @@ test('Remover criança: caixa própria com "Guardar uma cópia antes", sem confi
     nativos.push(d.message());
     void d.dismiss();
   });
-  await explorar(page);
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Editar Theo', exact: true }).click();
   await page.getByRole('button', { name: 'Remover criança' }).click();
   const caixa = page.getByRole('dialog', { name: 'Remover Theo?' });
@@ -300,7 +295,7 @@ for (const largura of [320, 390]) {
       expect(rolagem, `${tela} em ${largura} px`).toBeLessThanOrEqual(visivel!);
     };
 
-    await explorar(page);
+    await semearComExemplo(page);
     await semRolagem('Início');
     await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();

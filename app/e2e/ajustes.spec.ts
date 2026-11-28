@@ -1,14 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { abrirAjustes, apagarTudoPelosAjustes, confirmarTrazerCopia } from './ajustes-ajuda';
+import { semearComExemplo } from './dados-exemplo';
 
 // Tela de Ajustes (antes "Configurações"): seis grupos, cópia de segurança acessível, caixa própria
 // para as ações sem volta e nada de alert()/confirm() do navegador.
 
 async function comExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await abrirAjustes(page);
 }
 
@@ -141,9 +140,7 @@ test('Apagar tudo: Cancelar e Esc mantêm os dados; só APAGAR libera o botão',
   await expect(apagar).toBeEnabled();
   await apagar.click();
   await expect(page.getByRole('heading', { name: 'Como funciona' })).toBeVisible();
-  await expect(
-    page.getByRole('button', { name: 'Explorar com uma família de exemplo' }),
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
   expect(nativos).toEqual([]);
 });
 

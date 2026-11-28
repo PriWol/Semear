@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // #130, ADR 0034: ícones de linha fina (Phosphor) no lugar dos emojis da interface.
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{23E9}-\u{23FF}\u{2197}\u{2B07}]/u;
 
 async function abrirExemplo(page: import('@playwright/test').Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 }
 
 // A boas-vindas mostra a gravura do girassol (e não mais o ícone de planta); o topo continua com o ícone da marca.

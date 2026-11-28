@@ -1,21 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import { abrirAjustes } from './ajustes-ajuda';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { semearComExemplo } from './dados-exemplo';
 
 // Estória #140 (SEG-1 a SEG-5): dados impossíveis são recusados com mensagem clara, o nome fictício do
 // exemplo não vaza e a criança padrão é a que a família está usando.
-
-async function comExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
-}
 
 const cartaoDaCopia = (page: Page) =>
   page.locator('section', { has: page.getByRole('heading', { name: 'Cópia de segurança' }) });
 
 test('cópia com crianças e sem família é recusada, dentro do cartão da cópia', async ({ page }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   await abrirAjustes(page);
   const copia = {
     app: 'semear',
@@ -42,7 +37,7 @@ test('cópia com crianças e sem família é recusada, dentro do cartão da cóp
 });
 
 test('cópia de 11 MB é recusada antes de ler', async ({ page }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   await abrirAjustes(page);
   await page.locator('#importar').setInputFiles({
     name: 'enorme.json',
@@ -56,7 +51,7 @@ test('cópia de 11 MB é recusada antes de ler', async ({ page }) => {
 });
 
 test('nascimento no futuro é recusado no formulário, com mensagem fixa', async ({ page }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   await page.goto('./#/crianca/nova');
   await page.getByLabel('Nome').fill('Bia');
   await page.getByLabel('Data de nascimento').fill('2099-01-01');
@@ -70,7 +65,7 @@ test('nascimento no futuro é recusado no formulário, com mensagem fixa', async
 });
 
 test('fora de 2 a 8 anos: aviso fixo no formulário, e ainda dá para salvar', async ({ page }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   await page.goto('./#/crianca/nova');
   const aviso = page.locator('#aviso-faixa');
   await expect(aviso).toBeHidden();
@@ -89,7 +84,7 @@ test('fora de 2 a 8 anos: aviso fixo no formulário, e ainda dá para salvar', a
 test('apagar o exemplo mantendo criança real deixa o nome da família pendente, sem "Marina"', async ({
   page,
 }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   await page.goto('./#/crianca/nova'); // dentro do exemplo, "Adicionar criança" continua livre
   await page.getByLabel('Nome').fill('Lia');
   await page.getByLabel('Data de nascimento').fill(`${new Date().getFullYear() - 5}-03-15`);
@@ -121,7 +116,7 @@ test('apagar o exemplo mantendo criança real deixa o nome da família pendente,
 test('a criança padrão é a da sessão mais recente (preparar sessão e atividade avulsa)', async ({
   page,
 }) => {
-  await comExemplo(page);
+  await semearComExemplo(page);
   // Theo (7) é o mais velho e abre a lista; a Ana vira a padrão ao receber a sessão mais recente.
   await page.goto('./#/sessao/nova?crianca=exemplo-ana');
   await page.getByRole('button', { name: 'Sugerir atividades' }).click();

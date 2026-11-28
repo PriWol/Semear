@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { semearComExemplo } from './dados-exemplo';
 
 // #141 (D11, D24): semana seguinte no planejador, caixas próprias no lugar de confirm() e letra de
 // imprensa aos 2 anos. O relógio do navegador é fixado em hora local (o app usa a data do aparelho).
@@ -10,9 +11,7 @@ const em = (dia: number, h = 0, min = 0) => new Date(2026, 10, dia, h, min);
 
 async function explorar(page: Page, quando: Date) {
   await page.clock.setFixedTime(quando);
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page, quando);
   await page.goto('./#/semana/exemplo-ana');
 }
 

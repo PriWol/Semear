@@ -1,11 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // #13: buscar uma atividade (sem acento) e imprimir só ela, para uma criança escolhida.
 test('buscar → imprimir uma atividade avulsa', async ({ page }) => {
   page.on('dialog', (d) => void d.accept());
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
-  await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
+  await semearComExemplo(page);
 
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Atividades' })).toBeVisible();
@@ -42,8 +41,7 @@ test('buscar → imprimir uma atividade avulsa', async ({ page }) => {
 
 // Marco em rascunho citado por atividade aprovada é ignorado no código (testes unitários); aqui, só a lista abre.
 test('a lista de atividades abre com as atividades aprovadas', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Atividades' })).toBeVisible();
   await expect(page.locator('#resultado-atividades')).not.toBeEmpty();
@@ -51,8 +49,7 @@ test('a lista de atividades abre com as atividades aprovadas', async ({ page }) 
 
 // A busca filtra por idade: uma atividade de 2 a 4 anos aparece aos 3 e some aos 7 (a idade não precisa ser a de uma criança).
 test('buscar por idade', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await page.getByLabel('Buscar').fill('pintar com o dedo');
   const atividade = page.locator('[data-atividade="atv-cad-pintar-com-o-dedo"]');
@@ -67,8 +64,7 @@ test('buscar por idade', async ({ page }) => {
 
 // Ver a atividade na tela não cria sessão; só "Imprimir esta atividade" cria.
 test('abrir uma atividade para ler, sem criar sessão, e depois imprimir', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await page.getByRole('searchbox').fill('pintar com o dedo');
   await page
@@ -105,8 +101,7 @@ test('abrir uma atividade para ler, sem criar sessão, e depois imprimir', async
 });
 
 test('voltar da atividade mantém a busca da lista', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
   await page.getByRole('searchbox').fill('feira');
   await page.locator('[data-atividade="atv-feira-numeros"]').getByRole('link').click();
@@ -135,9 +130,7 @@ for (const largura of [320, 390]) {
       if (u.protocol.startsWith('http') && !permitido.test(u.host)) externas.push(r.url());
     });
     await page.setViewportSize({ width: largura, height: 800 });
-    await page.goto('./');
-    await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
-    await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
+    await semearComExemplo(page);
     await page.evaluate(() => (location.hash = '#/atividade/atv-cad-pintar-com-o-dedo'));
     await expect(page.getByRole('heading', { name: 'Pintar com o dedo', level: 1 })).toBeVisible();
     const rolagem = await page.evaluate(
@@ -150,8 +143,7 @@ for (const largura of [320, 390]) {
 
 // #130: 20 por vez, "Ver mais 20", contagem para leitor de tela e "Limpar filtros".
 test('lista paginada de 20 em 20, com contagem e limpar filtros', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+  await semearComExemplo(page);
   await page.getByRole('link', { name: 'Atividades', exact: true }).click();
 
   const cartoes = page.locator('[data-atividade]');
@@ -187,8 +179,7 @@ test('lista paginada de 20 em 20, com contagem e limpar filtros', async ({ page 
 for (const largura of [320, 390]) {
   test(`lista de atividades sem rolagem horizontal em ${largura}px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 800 });
-    await page.goto('./');
-    await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
+    await semearComExemplo(page);
     await page.getByRole('link', { name: 'Atividades', exact: true }).click();
     await page.getByRole('searchbox').fill('a');
     await expect(page.getByRole('button', { name: 'Limpar filtros' })).toBeVisible();

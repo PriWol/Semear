@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // #25: Termos e Privacidade a um toque, no rodapé e na boas-vindas.
 const semRolagemHorizontal = (page: Page) =>
@@ -26,9 +27,7 @@ test('o rodapé leva aos Termos e à Privacidade', async ({ page }) => {
 test('sem rolagem horizontal em 320 e 390 px, nas páginas novas e em outras telas', async ({
   page,
 }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 
   const ana = page.locator('.crianca-cartao', { hasText: /\bAna\b/ });
   const hrefJornada = await ana.getByRole('link', { name: 'Ver jornada' }).getAttribute('href');

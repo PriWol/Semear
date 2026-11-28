@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // QA2-02: marcar um estado por teclado redesenha a tela, mas o foco volta ao botão que a pessoa usou.
 
 test('jornada: depois de marcar um estado por teclado, o foco volta ao mesmo botão', async ({
   page,
 }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await page.goto('./#/jornada/exemplo-ana');
   await expect(page.getByRole('heading', { name: /Jornada de Ana/ })).toBeVisible();
 

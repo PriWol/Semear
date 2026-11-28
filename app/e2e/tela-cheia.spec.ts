@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // #139: "Abrir em tela cheia" (sessão) e "Abrir para imprimir" (semana) não abrem mais uma aba blob:
 // (que herdava a CSP do app, matava o script do pacote e seria da origem do app). Abrem um painel
@@ -23,9 +24,7 @@ function observar(page: Page) {
 }
 
 async function entrarNoExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 }
 
 /** Espera o script do pacote carregar dentro do iframe e troca `print` por um contador. */

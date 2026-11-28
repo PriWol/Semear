@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Modo escuro automático (#130, ADR 0033): segue o aparelho; a folha do pacote continua clara.
 
@@ -18,9 +19,7 @@ test.describe('esquema escuro', () => {
   test.use({ colorScheme: 'dark' });
 
   test('fundo escuro, texto claro, e a prévia do pacote continua clara', async ({ page }) => {
-    await page.goto('./');
-    await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-    await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+    await semearComExemplo(page);
     const c = await coresDoCorpo(page);
     expect(brilho(c.fundo)).toBeLessThan(60);
     expect(brilho(c.texto)).toBeGreaterThan(190);
@@ -45,8 +44,7 @@ test.describe('esquema escuro', () => {
 
   test('em 320 px não rola para o lado', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto('./');
-    await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
+    await semearComExemplo(page);
     for (const rota of ['/', '/jornada/exemplo-ana', '/atividades', '/config', '/biblioteca']) {
       await page.goto(`./#${rota}`);
       await expect(page.locator('h1').first()).toBeVisible();
