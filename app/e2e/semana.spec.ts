@@ -1,15 +1,15 @@
 import { abrirAjustes } from './ajustes-ajuda';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { semearComExemplo } from './dados-exemplo';
 
 // #8 e #9: planejar a semana, marcar um dia como feito e baixar o documento da semana.
 test('planejar a semana, marcar um dia e baixar a semana', async ({ page }) => {
   page.on('dialog', (d) => void d.accept());
   // Segunda 16/11/2026, 9h (hora local): o primeiro dia do plano é hoje e ainda aceita "Marcar como feito" (#141).
-  await page.clock.setFixedTime(new Date(2026, 10, 16, 9, 0));
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
-  await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
+  const segunda = new Date(2026, 10, 16, 9, 0);
+  await page.clock.setFixedTime(segunda);
+  await semearComExemplo(page, segunda);
 
   await page.getByRole('link', { name: 'Planejar semana de Ana' }).click();
   await expect(page.getByRole('heading', { name: /Semana de Ana/ })).toBeVisible();
@@ -58,9 +58,7 @@ test('planejar a semana, marcar um dia e baixar a semana', async ({ page }) => {
 
 // #95: a família escolhe o lembrete diário na configuração e a preferência fica salva.
 test('lembrete diário: escolher o horário e guardar a preferência', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: /Explorar com uma família de exemplo/ }).click();
-  await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
+  await semearComExemplo(page);
   await abrirAjustes(page);
   await expect(page.getByRole('heading', { name: 'Aviso diário' })).toBeVisible();
   await expect(page.getByText('Os avisos só funcionam no aplicativo de celular')).toBeVisible();

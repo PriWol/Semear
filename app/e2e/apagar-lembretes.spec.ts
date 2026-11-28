@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { abrirAjustes, apagarTudoPelosAjustes } from './ajustes-ajuda';
+import { semearComExemplo } from './dados-exemplo';
 
 // #25: o botão "Apagar tudo" também cancela os lembretes já agendados no aparelho (podem mostrar o nome
 // da criança na tela bloqueada). Simulamos o aplicativo de celular com um Capacitor falso que registra as
@@ -33,9 +34,7 @@ async function prepararPonte(page: Page, cancelaFalha: boolean) {
 }
 
 async function abrirConfigComExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await abrirAjustes(page);
   await expect(
     page.getByRole('button', { name: 'Apagar todos os dados deste aparelho' }),
@@ -105,7 +104,5 @@ test('se o cancelamento falhar, o banco é apagado e a pessoa é avisada', async
   );
   await expect(page.locator('#aviso')).toContainText('Desligue o lembrete diário');
   // o banco foi limpo mesmo assim: a boas-vindas sem família é a prova
-  await expect(
-    page.getByRole('button', { name: 'Explorar com uma família de exemplo' }),
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
 });

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Identidade visual (#41): em 320 px nenhuma tela rola para o lado e tudo que se toca tem ao menos 44 px.
 
@@ -26,9 +27,7 @@ const ROTAS = [
 test.use({ viewport: { width: 320, height: 700 } });
 
 test('em 320 px nenhuma tela rola para o lado e os alvos de toque têm 44 px', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 
   for (const rota of ROTAS) {
     await page.goto(`./#${rota}`);

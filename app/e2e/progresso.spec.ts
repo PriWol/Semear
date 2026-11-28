@@ -2,18 +2,13 @@ import { abrirAjustes, apagarTudoPelosAjustes, confirmarTrazerCopia } from './aj
 import { escolherAtividade } from './proposta';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { semearComExemplo } from './dados-exemplo';
 
 // #11 "informar progresso": registrar a sessão pela ficha, sem mudar o estado do marco (§5.2),
 // e o selo "parece pronto" quando a observação Consolidado se repete em 2 sessões diferentes.
-// Todos os testes começam em "Explorar com uma família de exemplo" (Ana e Theo, ADR 0013).
+// Todos os testes começam com a família de exemplo (Ana e Theo, ADR 0013), semeada por `semearComExemplo`.
 
 const HOSTS_PERMITIDOS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
-
-async function explorar(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
-}
 
 /** Depois de salvar o registro aparece o resumo (D20); aqui voltamos ao Início para seguir o fluxo. */
 async function voltarAoInicioDepoisDeRegistrar(page: Page) {
@@ -73,7 +68,7 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
     if (!interno && !HOSTS_PERMITIDOS.includes(url.hostname)) externos.push(r.url());
   });
 
-  await explorar(page);
+  await semearComExemplo(page);
   // A Ana já tem UMA sessão registrada com Consolidado em LG.FON.04: sozinha, não acende o selo.
   await abrirJornadaDaAna(page);
   await expect(marcoNaJornada(page, 'LG.FON.04')).not.toContainText('parece pronto');
@@ -133,7 +128,7 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
 });
 
 test('corrigir um registro: a sessão volta preenchida e conta como uma só', async ({ page }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   const codigo = await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -154,7 +149,7 @@ test('corrigir um registro: a sessão volta preenchida e conta como uma só', as
 });
 
 test('salvar uma sessão já registrada pede confirmação; cancelar não grava', async ({ page }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   const codigo = await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -185,7 +180,7 @@ test('salvar uma sessão já registrada pede confirmação; cancelar não grava'
 for (const largura of [320, 390]) {
   test(`com um estado marcado, nada transborda em ${largura} px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 800 });
-    await explorar(page);
+    await semearComExemplo(page);
     await gerarSessaoDaAna(page);
     await page.getByRole('link', { name: 'Registrar', exact: true }).click();
     for (const est of ['Não observado', 'Em desenvolvimento', 'Consolidado']) {
@@ -213,8 +208,9 @@ test('"Marcar como feito" no plano da semana é só um atalho: não conta para o
   page,
 }) => {
   // Segunda 16/11/2026, 9h (hora local): o primeiro dia do plano é hoje e ainda aceita "Marcar como feito" (#141).
-  await page.clock.setFixedTime(new Date(2026, 10, 16, 9, 0));
-  await explorar(page);
+  const segunda = new Date(2026, 10, 16, 9, 0);
+  await page.clock.setFixedTime(segunda);
+  await semearComExemplo(page, segunda);
   await anaCartao(page).getByRole('link', { name: 'Planejar semana' }).click();
   await page.getByRole('button', { name: 'Planejar semana' }).click();
   const dias = page.locator('section.dia-plano');
@@ -243,7 +239,7 @@ test('"Marcar como feito" no plano da semana é só um atalho: não conta para o
 });
 
 test('achar a sessão pelo código, com minúsculas e espaços', async ({ page }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   const codigo = (await page.locator('.lista-sessoes li').first().locator('b').innerText()).trim();
   const digitado = codigo.toLowerCase().replaceAll('-', ' '); // "s 1104 a1"
 
@@ -258,7 +254,7 @@ test('achar a sessão pelo código, com minúsculas e espaços', async ({ page }
 test('código inexistente ou vazio mostra a mensagem, devolve o foco e mantém a lista', async ({
   page,
 }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   await page.goto('./#/sessao/registrar');
   const campo = page.getByLabel('Código da sessão');
   await campo.fill('S-0000-Z9');
@@ -290,7 +286,7 @@ test('código inexistente ou vazio mostra a mensagem, devolve o foco e mantém a
 });
 
 test('a anotação aparece como texto literal e só o obrigatório já salva', async ({ page }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   const codigo = await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   // Só um marco marcado; duração, engajamento e anotação ficam de fora.
@@ -314,7 +310,7 @@ test('a anotação aparece como texto literal e só o obrigatório já salva', a
 });
 
 test('detalhes inválidos mostram o erro e não perdem o que foi marcado', async ({ page }) => {
-  await explorar(page);
+  await semearComExemplo(page);
   await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -336,7 +332,7 @@ test('guardar e trazer a cópia mantém o registro; um arquivo inválido mostra 
     mensagens.push(d.message());
     void d.accept();
   });
-  await explorar(page);
+  await semearComExemplo(page);
   const codigo = await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
@@ -389,7 +385,7 @@ test('guardar e trazer a cópia mantém o registro; um arquivo inválido mostra 
 
 test('no celular, os controles do registro têm pelo menos 44 px', async ({ page }, info) => {
   test.skip(info.project.name !== 'celular', 'medida do celular');
-  await explorar(page);
+  await semearComExemplo(page);
   await gerarSessaoDaAna(page);
   await page.getByRole('link', { name: 'Registrar', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Como foi a sessão?' })).toBeVisible();

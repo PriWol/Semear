@@ -1,5 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { semearComExemplo } from './dados-exemplo';
 
 // Família de exemplo (#39): demonstrar o app em 1 minuto, sem cadastrar nada, e sair sem deixar rastro.
 
@@ -83,4 +84,42 @@ test('editar a família de exemplo e cadastrar uma criança: apagar o exemplo n�
   await expect(page.locator('.crianca-cartao')).toHaveCount(1);
   await expect(page.locator('.crianca-cartao')).toContainText('Lia');
   await expect(page.locator('#faixa-exemplo')).toBeHidden();
+});
+
+// #181: o helper de teste (cópia restaurada em Ajustes) e o botão deixam o aparelho igual. O PR que remove o
+// botão apaga os testes acima que o usam e fica com este, adaptado, como prova do helper.
+test('o helper de teste e o botão de exemplo dão o mesmo resultado', async ({ browser }) => {
+  const quando = new Date(2026, 10, 16, 9, 0);
+
+  async function resumo(preparar: (page: Page) => Promise<void>) {
+    const contexto = await browser.newContext();
+    try {
+      const page = await contexto.newPage();
+      await page.clock.setFixedTime(quando);
+      await preparar(page);
+      const sessoes = page.locator('.lista-sessoes li');
+      return {
+        ana: await page.locator('.crianca-cartao', { hasText: /\bAna\b/ }).innerText(),
+        theo: await page.locator('.crianca-cartao', { hasText: /\bTheo\b/ }).innerText(),
+        sessoes: await sessoes.count(),
+        feitas: await sessoes.locator('.selo-feita').count(),
+        faixa: await page.locator('#faixa-exemplo').isVisible(),
+      };
+    } finally {
+      await contexto.close();
+    }
+  }
+
+  const peloBotao = await resumo(async (page) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
+    await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  });
+  const peloHelper = await resumo((page) => semearComExemplo(page, quando));
+
+  expect(peloHelper).toEqual(peloBotao);
+  expect(peloHelper.ana).toContain('5 anos');
+  expect(peloHelper.theo).toContain('7 anos');
+  expect(peloHelper.sessoes).toBe(3);
+  expect(peloHelper.feitas).toBe(2); // 3 sessões, 1 por registrar
 });

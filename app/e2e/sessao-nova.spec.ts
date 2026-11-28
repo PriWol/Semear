@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // QA2-03: "Preparar sessão" não despeja 30 linhas na tela. A lista só aparece em "Escolher linhas".
 
@@ -6,9 +7,7 @@ test('Preparar sessão: a lista de linhas só aparece em "Escolher linhas" e o b
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await page.goto('./#/sessao/nova?crianca=exemplo-ana');
   await expect(page.getByRole('heading', { name: 'Preparar sessão' })).toBeVisible();
 

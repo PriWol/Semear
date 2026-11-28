@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // QA2-01: em celular, "Como foi a sessão?" não quebra palavra no meio, não rola para o lado e a barra
 // de salvar cabe numa linha.
@@ -8,9 +9,7 @@ for (const largura of [320, 390]) {
     page,
   }) => {
     await page.setViewportSize({ width: largura, height: 700 });
-    await page.goto('./');
-    await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-    await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+    await semearComExemplo(page);
     await page.goto('./#/sessao/exemplo-sessao-1/registrar');
     await expect(page.getByRole('heading', { name: 'Como foi a sessão?' })).toBeVisible();
 

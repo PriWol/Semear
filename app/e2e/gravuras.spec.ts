@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Gravuras botânicas de domínio público (ADR 0035, estória #130/#24): boas-vindas, início sem criança
 // e topo da Biblioteca. Arquivos locais, variante escura pelo aparelho, nada de rede externa.
@@ -43,9 +44,7 @@ test('início sem criança mostra o gladíolo de Redouté', async ({ page }) => 
 });
 
 test('com criança cadastrada o gladíolo não aparece', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await expect(imagem(page, 'gladiolo')).toHaveCount(0);
 });
 

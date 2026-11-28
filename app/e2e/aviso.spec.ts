@@ -1,12 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // QA2-12: o aviso flutuante tem botão "Fechar"; sucesso some sozinho (6 a 8 s) e alerta fica até fechar.
 
 async function abrirCriancaDoExemplo(page: Page) {
   await page.clock.install();
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
   await page.goto('./#/crianca/exemplo-ana');
   await expect(page.getByLabel('Data de nascimento')).toBeVisible();
 }

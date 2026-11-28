@@ -1,11 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // QA2-11 (links repetidos com o nome da criança) e QA2-05 (progresso com unidade e legenda dos ícones).
 
 async function abrirExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 }
 
 test('Início: links e botões repetidos por criança dizem de quem são, sem mudar o texto visível', async ({

@@ -9,6 +9,7 @@ ou que já provaram valor. Erro que se repete 2 vezes vira teste ou regra de lin
 - Teste e2e que preenche o cadastro precisa esperar o título "Adicionar criança". Depois de salvar uma criança nova, a tela
   é o próximo passo (`e2e/cadastro.ts`, `irParaJornadaDepoisDeCadastrar`).
 - Nunca pular, desligar ou apagar teste para ficar verde.
+- e2e prepara dados pelo helper de backup de teste (`semearComExemplo`, `e2e/dados-exemplo.ts`), não pelo botão de exemplo. O arquivo vai para uma pasta temporária de nome ASCII: caminho com acento (título do teste) fez o `setInputFiles` não disparar a importação.
 - Espera fixa no e2e (`waitForTimeout`, `setTimeout`, `networkidle`) é barrada pelo lint (`app/eslint.config.js`, bloco
   `e2e/**`): espere por elemento ou estado visível.
 

@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Selo único de conferência profissional (#147, #138 D2, ADR 0037). O conteúdo real ainda não traz o
 // campo `conferenciaProfissional` (a migração é uma leva à parte), então estes testes marcam UM item
@@ -36,9 +37,7 @@ async function marcarPendentes(
 }
 
 async function abrirExemplo(page: Page) {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 }
 
 const selo = (page: Page) => page.getByRole('note').filter({ hasText: TEXTO });
