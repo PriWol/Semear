@@ -26,3 +26,11 @@ Título curto · Por quê · O quê · Fora de escopo · Critérios de aceite ·
 - Você é a coluna **Detalhando**. Toda estória sai com **critérios de aceite e "Como testar"** (peça o rascunho ao `qa`), usando o modelo do processo.
 - Só então aplique `aguardando-aprovacao` e deixe o **resumo de 3 linhas** na estória. Nunca aplique `aprovada`.
 - Pergunta que só a dona responde: `quadro:pergunta` e a pergunta em uma linha.
+
+## Estória só de código (docs/PROCESSO_AI_SDLC.md, ADR 0041)
+- Se a estória mexe **só em código interno** (testes e2e ou unitários, lint, ferramentas, refatoração sem mudança visível, doc técnica),
+  marque o rótulo `so-codigo`. Ela **não espera aprovação da dona** (nem da estória, nem da entrega): siga direto para o
+  desenvolvimento. Continue escrevendo os critérios de aceite e o "Como testar".
+- **Não é só código** se tocar em tela, texto, conteúdo, dados, backup, privacidade, CSP, dependência nova, `.github/` ou ADR de produto:
+  aí é estória normal e passa pelos portões da dona. Na dúvida, trate como normal e pergunte.
+- A mescla continua sendo só da dona. No comentário final diga: "Só código: sim/não, e por quê, em uma linha".

@@ -104,6 +104,20 @@ famílias queiram usar**, e para ajudar a dona do produto a trabalhar melhor tam
 - **Lado humano:** a retro também mede o tempo que os cartões esperam em cada coluna da dona, o que ela devolveu e por quê,
   e sugere janelas de revisão em lote.
 
+## Estória só de código (sem aprovação da dona)
+Decisão da dona em 28/11/2026: estória que mexe **só em código interno** não espera a aprovação dela (nem da estória, nem da entrega).
+Exemplos dela: **e2e e lint**. O PM marca o rótulo `so-codigo` e a estória segue direto: Detalhando, Em desenvolvimento, Testando e
+Pronto para mesclar. Os revisores e a CI continuam valendo.
+
+**É "só código" quando o efeito é apenas** em: testes (unitários e e2e), lint e formatação, ferramentas de desenvolvimento,
+refatoração que não muda o que a família vê, documentação técnica.
+
+**Não é "só código" (continua com a dona) se tocar em:** tela, texto ou visual (`ui`); conteúdo pedagógico (`conteudo`); dados, formato de dados, backup
+ou migração (`dados`); privacidade ou CSP; dependência nova; `.github/` (workflows, segredos, token); ADR de decisão de produto.
+Na dúvida, o PM trata como estória normal e pergunta.
+
+**A mescla continua sendo da dona** (ADR 0038), até ela dizer que os PRs "só código" podem ser mesclados pelo time quando tudo estiver verde.
+
 ## Configuração única (ações suas no GitHub)
 1. Segredo `CLAUDE_CODE_OAUTH_TOKEN` (ou `ANTHROPIC_API_KEY`) em Settings → Secrets → Actions.
 2. Settings → Environments → **New environment** `quadro`, com *Deployment branches* só `main`. Nele, o segredo `PROJECT_TOKEN`
@@ -113,7 +127,7 @@ famílias queiram usar**, e para ajudar a dona do produto a trabalhar melhor tam
    para só ver).
 3. Campo Status do quadro com os nomes de coluna acima; desligar o fluxo nativo "Item closed → Done".
 4. Ruleset "Proteger main": incluir "Testes ponta a ponta" nas verificações obrigatórias; a mescla é manual.
-5. Rótulos: `ideia`, `aguardando-aprovacao`, `aprovada`, `conteudo`, `ui`, `dados`, `decisao`, `bloqueado`,
+5. Rótulos: `ideia`, `aguardando-aprovacao`, `aprovada`, `conteudo`, `ui`, `dados`, `decisao`, `so-codigo`, `bloqueado`,
    `quadro:pergunta`, `quadro:testando`, `quadro:aprovar-entrega`, `quadro:pronto`, `quadro:feito`.
 6. Os workflows só passam a valer depois de mesclados no `main`.
 
