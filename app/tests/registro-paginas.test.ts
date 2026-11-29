@@ -56,7 +56,7 @@ describe('busca de sessão para registrar', () => {
     expect(h).toContain('Ou escolha uma das últimas sessões');
   });
 
-  it('lista no máximo 6 sessões, a mais recente primeiro, com Feita ou Para registrar', async () => {
+  it('lista no máximo 6 sessões, a mais recente primeiro, com Registrada ou Falta registrar', async () => {
     for (let d = 1; d <= 8; d++) {
       await repo.salvarSessao(sessao(`s${d}`, d, d === 8 ? { registradaEm: AGORA } : {}));
     }
@@ -65,8 +65,11 @@ describe('busca de sessão para registrar', () => {
       (m) => m[1],
     );
     expect(links).toEqual(['s8', 's7', 's6', 's5', 's4', 's3']);
-    expect(conteudo.valor).toContain('<span class="selo-feita">Feita ✓</span>');
-    expect(conteudo.valor).toContain('Para registrar');
+    expect(conteudo.valor).toContain('<span class="selo-feita">Registrada ✓</span>');
+    expect(conteudo.valor).toContain('Falta registrar');
+    expect(conteudo.valor).not.toContain('Para registrar');
+    expect(conteudo.valor).toContain('href="#/sessoes"');
+    expect(conteudo.valor).toContain('Ver todas as sessões');
   });
 
   it('sem nenhuma sessão, convida a preparar a primeira', async () => {

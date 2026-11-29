@@ -326,6 +326,12 @@ aparelho (AM/PM) e não dá para forçar 24 h; a validação fica em `horaDe24h`
 
 ---
 
+### Agrupar e filtrar listas com funções puras
+A tela "Todas as sessões" (#142) não mexe na lista dentro da tela: `domain/historico-sessoes.ts` tem `filtrarPorCrianca` e
+`agruparPorMes`, que recebem a lista e devolvem uma lista nova, sem tocar na original. Assim dá para testar com 35
+sessões embaralhadas sem abrir navegador. O mês vem da data **local** do aparelho (não de `slice` na data em UTC), senão
+uma sessão das 23h30 cairia no mês seguinte. Filtrar antes de agrupar faz o mês sem sessões da criança sumir sozinho.
+
 ## 6. Glossário rápido
 
 | Termo | Significado |
