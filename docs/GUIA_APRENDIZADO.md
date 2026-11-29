@@ -332,6 +332,12 @@ A tela "Todas as sessões" (#142) não mexe na lista dentro da tela: `domain/his
 sessões embaralhadas sem abrir navegador. O mês vem da data **local** do aparelho (não de `slice` na data em UTC), senão
 uma sessão das 23h30 cairia no mês seguinte. Filtrar antes de agrupar faz o mês sem sessões da criança sumir sozinho.
 
+### Rascunho em memória, gravado só ao salvar
+"Registrar como foi" num dia do plano (#142) pode abrir a ficha de uma sessão que ainda não existe. Em vez de criar a
+sessão ao tocar (e deixar uma sessão vazia se a mãe cancelar), `rascunhoSessaoDoDia` (função pura em `domain/semana.ts`)
+só **monta** a sessão, com id fixo (plano + dia) para abrir duas vezes não gerar duas. Quem grava é
+`registrarSessaoNova`, no repositório, numa transação única com as observações: se algo falha, nada fica pela metade.
+
 ## 6. Glossário rápido
 
 | Termo | Significado |

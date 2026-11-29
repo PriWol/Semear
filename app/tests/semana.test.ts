@@ -3,12 +3,15 @@ import {
   marcarFeito,
   materiaisDaSemana,
   planejarSemana,
+  rascunhoSessaoDoDia,
+  diaFeito,
   removerAtividade,
   diaPassou,
   inicioDaSemana,
   segundaDaSemana,
   semanaPadrao,
   trocarAtividade,
+  type Dia,
   type EntradaSemana,
 } from '../src/domain/semana';
 import { carregarConteudo } from '../src/conteudo';
@@ -170,5 +173,61 @@ describe('materiaisDaSemana (#9)', () => {
     const diaDaFeira = p.dias.find((d) => d.atividadeIds.includes('atv-feira-numeros'))?.dia;
     expect(feijao?.dias).toEqual([diaDaFeira]);
     expect(lista.every((m) => m.dias.length > 0)).toBe(true);
+  });
+});
+
+describe('rascunhoSessaoDoDia (#142, PRE-5)', () => {
+  const ana = crianca({ id: 'c1', nome: 'Ana' });
+  const plano = () => planejarSemana(idx, entrada());
+
+  it('monta a sessão do dia com id determinístico, atividades, livro e duração somada', () => {
+    const p = plano();
+    const d = p.dias[0]!;
+    const r = rascunhoSessaoDoDia(idx, p, d.dia, ana, AGORA, [])!;
+    expect(r.id).toBe(`${p.id}-${d.dia}`);
+    expect(r.criancaId).toBe('c1');
+    expect(r.atividadeIds).toEqual(d.atividadeIds);
+    expect(r.livroId).toBe(d.livroId);
+    expect(r.criadaEm).toBe(AGORA);
+    expect(r.duracaoMin).toBe(
+      d.atividadeIds.reduce((t, id) => t + (idx.atividade(id)?.duracaoMin ?? 0), 0),
+    );
+    expect(r.registradaEm).toBeUndefined();
+  });
+
+  it('o código é da data do dia e não repete um já existente', () => {
+    const p = plano();
+    const d = p.dias[0]!;
+    const primeiro = rascunhoSessaoDoDia(idx, p, d.dia, ana, AGORA, [])!;
+    expect(primeiro.codigo).toBe('S-1109-A1');
+    expect(rascunhoSessaoDoDia(idx, p, d.dia, ana, AGORA, [primeiro.codigo])!.codigo).toBe(
+      'S-1109-A2',
+    );
+  });
+
+  it('não muta o plano; dia sem atividade ou fora do plano devolve null', () => {
+    const p = plano();
+    const antes = JSON.stringify(p);
+    rascunhoSessaoDoDia(idx, p, p.dias[0]!.dia, ana, AGORA, []);
+    expect(JSON.stringify(p)).toBe(antes);
+    const vazio = removerTodas(p, p.dias[0]!.dia);
+    expect(rascunhoSessaoDoDia(idx, vazio, vazio.dias[0]!.dia, ana, AGORA, [])).toBeNull();
+    expect(rascunhoSessaoDoDia(idx, p, 'ter', ana, AGORA, [])).toBeNull();
+  });
+});
+
+function removerTodas(p: ReturnType<typeof planejarSemana>, dia: Dia) {
+  return p.dias
+    .find((d) => d.dia === dia)!
+    .atividadeIds.reduce((acc, id) => removerAtividade(acc, dia, id), p);
+}
+
+describe('dia ligado a uma sessão excluída (#142, caso 4c)', () => {
+  it('continua feito, sem erro, e sem sessão para corrigir', () => {
+    const p = marcarFeito(planejarSemana(idx, entrada()), 'seg', true, 'sessao-excluida');
+    const d = p.dias.find((x) => x.dia === 'seg')!;
+    expect(d.sessaoId).toBe('sessao-excluida');
+    expect(diaFeito(d, [])).toBe(true); // feito à mão segue valendo
+    expect(diaFeito({ ...d, feito: false }, [])).toBe(false); // sem sessão, só o "feito" vale
   });
 });
