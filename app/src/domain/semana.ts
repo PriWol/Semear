@@ -6,6 +6,7 @@ import {
   candidatas,
   atividadesRecentes,
   proporSessao,
+  gerarCodigoSessao,
   proximaAlternativa,
   tetoDeDuracao,
 } from './sessao';
@@ -188,6 +189,35 @@ export function marcarFeito(
     if (feito && sessaoId) resto.sessaoId = sessaoId;
     return resto;
   });
+}
+
+/**
+ * Sessão do dia do plano, montada mas NÃO gravada (#142, PRE-5; §5.7). "Marcar como feito" a grava na hora;
+ * "Registrar como foi" a mantém só em memória até a pessoa tocar em Salvar, para cancelar não deixar sessão
+ * órfã. O id é determinístico (plano + dia): abrir a ficha duas vezes não cria duas sessões. Devolve null
+ * se o dia não existe no plano ou não tem atividade (não há o que registrar).
+ */
+export function rascunhoSessaoDoDia(
+  idx: IndiceConteudo,
+  plano: PlanoSemana,
+  dia: Dia,
+  crianca: Crianca,
+  agora: string,
+  codigosExistentes: string[],
+): Sessao | null {
+  const d = plano.dias.find((x) => x.dia === dia);
+  if (!d || d.atividadeIds.length === 0) return null;
+  const [a, m, dd] = d.data.split('-').map(Number) as [number, number, number];
+  return {
+    id: `${plano.id}-${dia}`,
+    codigo: gerarCodigoSessao(crianca.nome, new Date(a, m - 1, dd), codigosExistentes),
+    criancaId: crianca.id,
+    criadaEm: agora,
+    duracaoMin: d.atividadeIds.reduce((t, id) => t + (idx.atividade(id)?.duracaoMin ?? 0), 0),
+    foco: 'equilibrado',
+    atividadeIds: d.atividadeIds,
+    livroId: d.livroId,
+  };
 }
 
 /**
