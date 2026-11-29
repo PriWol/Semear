@@ -104,5 +104,5 @@ test('se o cancelamento falhar, o banco é apagado e a pessoa é avisada', async
   );
   await expect(page.locator('#aviso')).toContainText('Desligue o lembrete diário');
   // o banco foi limpo mesmo assim: a boas-vindas sem família é a prova
-  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Cadastrar a família' })).toBeVisible();
 });

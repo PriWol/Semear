@@ -1,4 +1,4 @@
-import { NaoEncontrado, type FabricaPagina } from '../ui/app';
+import { NaoEncontrado, type Contexto, type FabricaPagina } from '../ui/app';
 import { html } from '../ui/html';
 import {
   montarRegistro,
@@ -8,10 +8,74 @@ import {
   sessaoRegistrada,
   type EntradaRegistro,
 } from '../domain/registro';
+import type { Sessao } from '../domain/tipos';
 import { ANOTACOES_MAX, DURACAO_REAL_MAX, ENGAJAMENTOS, ESTADOS, IDIOMAS } from '../domain/tipos';
 import { dataCurta, ICONE_ENGAJAMENTO, NOME_ENGAJAMENTO, NOME_ESTADO } from '../ui/rotulos';
 import { abrirDialogo, paragrafo } from '../ui/dialogo';
 import { lembrarParaDesfazer } from './sessao-registrada';
+import {
+  DIAS,
+  inicioDaSemana,
+  marcarFeito,
+  rascunhoSessaoDoDia,
+  semanaPadrao,
+} from '../domain/semana';
+import type { Dia, PlanoSemana, QualSemana } from '../domain/semana';
+
+interface SessaoDoDia {
+  sessao: Sessao;
+  plano: PlanoSemana;
+  dia: Dia;
+  qual: QualSemana;
+  /** a sessão já está no aparelho (ligada ao dia, ou gravada antes e sem ligação) */
+  gravada: boolean;
+}
+
+const planoAtual = async (ctx: Contexto, planoId: string, criancaId: string) =>
+  (await ctx.repo.planos(criancaId)).find((p) => p.id === planoId) ?? null;
+
+/** Liga o dia à sessão e o marca como feito: registrar é a forma mais forte de "feito". */
+async function ligarDiaNoPlano(
+  ctx: Contexto,
+  plano: PlanoSemana | null,
+  dia: Dia,
+  sessaoId: string,
+): Promise<void> {
+  const d = plano?.dias.find((x) => x.dia === dia);
+  if (!plano || !d || (d.feito && d.sessaoId === sessaoId)) return;
+  await ctx.repo.salvarPlano(marcarFeito(plano, dia, true, sessaoId));
+}
+
+/**
+ * Resolve `/semana/:id/dia/:dia/registrar?semana=` (:id é a criança): plano da semana, dia válido e com
+ * atividade. Usa a sessão ligada ao dia, ou a que já tenha o id do rascunho, ou o rascunho.
+ */
+async function resolverDia(ctx: Contexto, params: Record<string, string>): Promise<SessaoDoDia> {
+  const crianca = params.id ? await ctx.repo.crianca(params.id) : null;
+  const dia = DIAS.find((d) => d === params.dia);
+  if (!crianca) throw new NaoEncontrado('criança');
+  if (!dia) throw new NaoEncontrado('sessão');
+  const hoje = new Date(ctx.agora());
+  const qual: QualSemana =
+    params.semana === 'esta' || params.semana === 'proxima' ? params.semana : semanaPadrao(hoje);
+  const inicio = inicioDaSemana(hoje, qual);
+  const plano = (await ctx.repo.planos(crianca.id)).find((p) => p.inicio === inicio);
+  const d = plano?.dias.find((x) => x.dia === dia);
+  if (!plano || !d || d.atividadeIds.length === 0) throw new NaoEncontrado('sessão');
+  const ligada = d.sessaoId ? await ctx.repo.sessao(d.sessaoId) : null;
+  const rascunho = rascunhoSessaoDoDia(
+    ctx.idx,
+    plano,
+    dia,
+    crianca,
+    ctx.agora(),
+    (await ctx.repo.sessoes()).map((s) => s.codigo),
+  );
+  const existente = ligada ?? (rascunho ? await ctx.repo.sessao(rascunho.id) : null);
+  const sessao = existente ?? rascunho;
+  if (!sessao) throw new NaoEncontrado('sessão');
+  return { sessao, plano, dia, qual, gravada: existente !== null };
+}
 
 const ERRO_AO_SALVAR = 'Não foi possível salvar. Seus dados continuam na tela. Tente de novo.';
 
@@ -20,9 +84,13 @@ const ERRO_AO_SALVAR = 'Não foi possível salvar. Seus dados continuam na tela.
  * detalhes da sessão; NÃO muda o estado do marco (§5.2): só o pai muda o estado, no mapa da jornada.
  */
 export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
-  const sessao = params.id ? await ctx.repo.sessao(params.id) : null;
+  // Rota do plano da semana (#142, PRE-5): `/semana/:id/dia/:dia/registrar`. A sessão do dia pode não existir
+  // ainda; então ela é um rascunho em memória, gravado só no Salvar.
+  const doDia = params.dia !== undefined ? await resolverDia(ctx, params) : null;
+  const sessao = doDia ? doDia.sessao : params.id ? await ctx.repo.sessao(params.id) : null;
   const crianca = sessao ? await ctx.repo.crianca(sessao.criancaId) : null;
   if (!sessao || !crianca) throw new NaoEncontrado('sessão');
+  const voltar = doDia ? `#/semana/${crianca.id}?semana=${doDia.qual}` : '#/';
 
   const ficha = observacoesDaSessao(sessao, ctx.idx);
   const anteriores = observacoesRegistradas(sessao.id, await ctx.repo.historico(crianca.id));
@@ -37,7 +105,7 @@ export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
     conteudo: html`
       <div class="reg-pagina">
         <div>
-          <p><a href="#/">Cancelar</a></p>
+          <p><a href="${voltar}">Cancelar</a></p>
           <h1>Como foi a sessão?</h1>
           <p class="reg-contexto">
             ${sessao.codigo} · ${crianca.nome} · ${dataCurta(sessao.criadaEm)} ·
@@ -77,9 +145,8 @@ export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
                 ? ''
                 : ficha.map(
                     (o, i) => html`<fieldset class="reg-marco">
-                    <legend>
-                      <b>${o.marcoId}</b>${o.idioma ? ` · ${IDIOMAS[o.idioma]}` : ''}${o.revisao ? ' (revisão)' : ''}
-                      <span class="reg-titulo">${ctx.idx.marco(o.marcoId)?.titulo ?? ''}</span>
+                    <legend title="${o.marcoId}${o.revisao ? ' (revisão)' : ''}">
+                      <span class="reg-titulo">${ctx.idx.marco(o.marcoId)?.titulo ?? ''}</span>${o.idioma ? html` · ${IDIOMAS[o.idioma]}` : ''}
                     </legend>
                     <div class="reg-opcoes">
                       ${ESTADOS.map(
@@ -281,7 +348,16 @@ export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
         botao.setAttribute('aria-busy', 'true');
         botao.textContent = 'Salvando…';
         try {
-          await ctx.repo.registrarSessao(registro.sessao, registro.eventos);
+          if (doDia && !doDia.gravada) {
+            // O plano pode ter mudado em outra aba desde que a ficha abriu: confere o dia antes de gravar.
+            const atual = await planoAtual(ctx, doDia.plano.id, crianca.id);
+            if (!atual?.dias.some((d) => d.dia === doDia.dia)) {
+              throw new Error('O dia não está mais no plano da semana.');
+            }
+            await ctx.repo.registrarSessaoNova(registro.sessao, registro.eventos);
+          } else {
+            await ctx.repo.registrarSessao(registro.sessao, registro.eventos);
+          }
         } catch (e) {
           console.error(e);
           salvando = false;
@@ -292,6 +368,16 @@ export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
           return;
         }
         // O resumo mostra o efeito (marcos observados) e oferece Desfazer por 10 s (D20).
+        if (doDia) {
+          // O registro já está salvo: se só a marcação do dia falhar, avisa e segue, sem desfazer nada.
+          try {
+            const atual = await planoAtual(ctx, doDia.plano.id, crianca.id);
+            await ligarDiaNoPlano(ctx, atual, doDia.dia, sessao.id);
+          } catch (e) {
+            console.error(e);
+            ctx.avisar('O registro foi salvo, mas não consegui marcar o dia no plano.', 'alerta');
+          }
+        }
         lembrarParaDesfazer(sessao, registro.sessao.registradaEm ?? ctx.agora());
         ctx.ir(`/sessao/${sessao.id}/registrada`);
       });

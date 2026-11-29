@@ -8,7 +8,7 @@ import { irParaJornadaDepoisDeCadastrar } from './cadastro';
 
 async function cadastrarFamiliaECrianca(page: Page) {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
 
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();

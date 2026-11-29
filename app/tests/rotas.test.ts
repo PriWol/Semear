@@ -5,6 +5,7 @@ import { paginaRegistrarBusca } from '../src/pages/registrar-busca';
 import { paginaSessaoRegistrar } from '../src/pages/sessao-registrar';
 import { paginaSessaoRegistrada } from '../src/pages/sessao-registrada';
 import { paginaSessao } from '../src/pages/sessao';
+import { paginaSessoes } from '../src/pages/sessoes';
 import { paginaSessaoNova } from '../src/pages/sessao-nova';
 import { paginaAtividade } from '../src/pages/atividade';
 import { paginaAtividades } from '../src/pages/atividades';
@@ -40,6 +41,12 @@ describe('rotas por hash (ADR 0008)', () => {
     expect(quem('#/sessao/nova')).toBe(paginaSessaoNova);
     // um id que se chama "registrar" também chega à tela de registro, não à busca
     expect(quem('#/sessao/registrar/registrar')).toBe(paginaSessaoRegistrar);
+  });
+  it('"/sessoes" abre a lista completa e não é capturada por "/sessao/:id"', () => {
+    const rotas = criarRotas(ROTAS);
+    const quem = (caminho: string) => rotas.find((r) => r.padrao.test(caminho))?.fabrica;
+    expect(quem('/sessoes')).toBe(paginaSessoes);
+    expect(quem('/sessao/abc')).toBe(paginaSessao);
   });
   it('"/atividade/:id" abre a página da atividade; "/atividades" continua na lista', () => {
     const rotas = criarRotas(ROTAS);

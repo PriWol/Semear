@@ -82,12 +82,17 @@ export async function copiaDeExemplo(quando: Date): Promise<Backup> {
  * Chame DEPOIS de `page.clock.install()`/`setFixedTime` e passe a mesma data em `quando`: as idades e os
  * dias das sessões saem do relógio do teste. Sem `quando`, usa o relógio atual.
  */
-export async function semearComExemplo(page: Page, quando: Date = new Date()): Promise<void> {
+export async function semearComExemplo(
+  page: Page,
+  quando: Date = new Date(),
+  /** muda a cópia antes de importar (ex.: acrescentar sessões); passa pela mesma validação do app */
+  ajustar: (copia: Backup) => Backup = (copia) => copia,
+): Promise<void> {
   // Pasta temporária com nome ASCII: o título do teste (com acento) no caminho do arquivo quebrava o seletor.
   const pasta = await mkdtemp(join(tmpdir(), 'semear-copia-'));
   try {
     const arquivo = join(pasta, 'copia-exemplo.json');
-    await writeFile(arquivo, JSON.stringify(await copiaDeExemplo(quando)), 'utf-8');
+    await writeFile(arquivo, JSON.stringify(ajustar(await copiaDeExemplo(quando))), 'utf-8');
 
     // Abre o app pelo início e vai a Ajustes pelo menu, como uma pessoa faria.
     await page.goto('./');

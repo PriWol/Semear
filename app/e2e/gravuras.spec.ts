@@ -6,7 +6,7 @@ import { semearComExemplo } from './dados-exemplo';
 
 async function criarFamiliaSemCrianca(page: Page) {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -40,7 +40,7 @@ test('início sem criança mostra o gladíolo de Redouté', async ({ page }) => 
   await carregou(page, 'gladiolo');
   await expect(imagem(page, 'gladiolo')).toHaveAttribute('src', 'gravuras/gladiolo.webp');
   await expect(page.getByRole('heading', { name: 'Ainda não há crianças por aqui' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Adicionar a primeira criança' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Cadastrar a criança' })).toBeVisible();
 });
 
 test('com criança cadastrada o gladíolo não aparece', async ({ page }) => {
@@ -106,7 +106,7 @@ for (const largura of [320, 390]) {
     test('a gravura não empurra o botão principal para fora da primeira tela', async ({ page }) => {
       await page.goto('./');
       await carregou(page, 'girassol');
-      const caixa = await page.getByRole('link', { name: 'Começar' }).boundingBox();
+      const caixa = await page.getByRole('link', { name: 'Cadastrar a família' }).boundingBox();
       expect(caixa).not.toBeNull();
       expect((caixa?.y ?? 9999) + (caixa?.height ?? 0)).toBeLessThanOrEqual(740);
     });

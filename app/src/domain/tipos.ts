@@ -11,6 +11,11 @@ export type Vertente = (typeof VERTENTES)[number];
 
 export const IDIOMAS = { en: 'Inglês', fr: 'Francês', la: 'Latim' } as const;
 export type Idioma = keyof typeof IDIOMAS;
+/**
+ * Línguas que as telas oferecem (D17): o Latim fica de fora até haver conteúdo. `IDIOMAS` e `Idioma` seguem
+ * com `la` para que backup antigo e trilhas já guardadas continuem válidos, sem migração.
+ */
+export const IDIOMAS_OFERECIDOS: readonly Idioma[] = ['en', 'fr'];
 
 export const ESTADOS = ['nao-observado', 'em-desenvolvimento', 'consolidado'] as const;
 export type EstadoMarco = (typeof ESTADOS)[number];

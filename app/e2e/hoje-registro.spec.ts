@@ -25,7 +25,8 @@ async function gerarSessaoDaAna(page: Page): Promise<string> {
 }
 
 const grupoDoMarco = (page: Page, marco: string) =>
-  page.getByRole('group', { name: new RegExp(marco.replaceAll('.', '\\.')) });
+  // O código do marco fica só no title da legend (TEL-8); o nome acessível é o título.
+  page.locator('fieldset.reg-marco').filter({ has: page.locator(`legend[title^="${marco}"]`) });
 
 test.describe('Início: "Hoje com X" (D19)', () => {
   test('prepara e abre a sessão em 2 toques, com a prévia antes de imprimir', async ({ page }) => {
@@ -89,7 +90,7 @@ test.describe('Registro rápido: "Tudo foi bem" (D10)', () => {
     // Nada foi salvo: sair sem "Salvar" deixa a sessão por registrar.
     await page.getByRole('link', { name: 'Cancelar' }).click();
     await expect(page.locator('.lista-sessoes li', { hasText: codigo })).not.toContainText(
-      'Feita ✓',
+      'Registrada ✓',
     );
   });
 
@@ -153,7 +154,7 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
     await expect(page.locator('.reg-aviso')).toHaveCount(0);
     await page.getByRole('link', { name: 'Cancelar' }).click();
     await expect(page.locator('.lista-sessoes li', { hasText: codigo })).not.toContainText(
-      'Feita ✓',
+      'Registrada ✓',
     );
   });
 
@@ -172,7 +173,9 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
     await expect(page.locator('#titulo-resumo')).toBeFocused();
     await expect(page.locator('#aviso-texto')).toContainText('O prazo para desfazer terminou');
     await page.getByRole('link', { name: 'Voltar ao início' }).click();
-    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+      'Registrada ✓',
+    );
   });
 });
 

@@ -21,3 +21,10 @@ ou que já provaram valor. Erro que se repete 2 vezes vira teste ou regra de lin
 ## Texto e conteúdo
 - Texto neutro de gênero ("com sono?", "O cadastro de X está pronto"); guia em `docs/` e decisão D8 da #138.
 - Conteúdo de saúde ou desenvolvimento: sinalizar "conferência profissional pendente" (ADR 0037).
+
+## Processo (retro #194, aprovada em 29/11)
+- Estória `ui` só chega a "Aprovar estória" com mock em celular e desktop, até 2 opções (aprendizado das #176 e #181, que foram refeitas).
+- Pergunta à dona: opções A/B/C, recomendação do time, prazo de 3 dias; depois disso o time segue o padrão, menos em saúde, privacidade e dados.
+- Mescla: CI verde, 4 revisores sem `bloqueado`, estória aprovada; push novo anula a aprovação. Nunca sozinho: `.github/`, CSP, dependência nova, backup, `dados/`, ADR de produto.
+- Duas estórias que mexem nos mesmos arquivos não andam em paralelo: o plano técnico diz "toca em X" e o PM serializa; PR empilhado (base em outra branch) vira PR novo sobre o `main` depois da mescla do primeiro.
+- Texto que um teste novo procura (ex.: "Feita ✓") pode mudar em outro PR em andamento: conferir o `main` antes de mesclar.

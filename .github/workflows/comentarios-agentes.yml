@@ -62,7 +62,10 @@ jobs:
                (`quadro:pergunta`, `quadro:testando`, `quadro:aprovar-entrega`, `quadro:pronto`, `quadro:feito`,
                `aguardando-aprovacao`). Cada mudança de situação termina com o rótulo certo, para o cartão andar.
             4. NÃO pode: escrever ou editar código, abrir PR, mesclar, aplicar `aprovada` ou `ideia` (isso é o comando
-               `/aprovar` ou `/ideia` da dona, tratado em outro workflow). Se ela pedir mesclar, diga que só ela mescla.
+               `/aprovar` ou `/ideia` da dona, tratado em outro workflow). Mesclar não é feito por este canal, mas a dona
+               autorizou (29/11) que o time mescle o PR dela já aprovado quando a CI estiver verde (`docs/PROCESSO_AI_SDLC.md`).
+               Se ela pedir mesclar, confira o estado do PR com `gh pr view`/`gh pr checks`, diga em que pé ele está e que a
+               mescla será feita pela sessão do time no chat; nunca diga "só você mescla". Confira a data do PR antes de citá-la.
             5. Nunca escreva nome de criança, dados de família, segredos ou conteúdo de backup. O repositório é público.
             6. Termine sempre com um comentário postado. Terminar sem comentar é falha.
           claude_args: >-

@@ -81,7 +81,20 @@
 > marco (a mesma lista da ficha impressa), duração real (1 a 240 min), engajamento (Pouco, Normal, Animado,
 > Empolgado, com ícones de traço, sem emoji) e anotações de até 500 caracteres. A ficha grava só a **observação** (evento de histórico com origem
 > "sessão" e o id da sessão) e **nunca muda o estado do marco**. O selo é derivado do histórico e aparece na
-> jornada; sessões registradas mostram "Feita ✓" no início e no plano semanal. O backup agora leva as anotações.
+> jornada; sessões registradas mostram "Registrada ✓" no início e no plano semanal (antes "Feita ✓", trocado em #142
+> porque "feito" no plano é só um lembrete); a sessão sem registro mostra "Falta registrar" (antes "Para registrar").
+> O backup agora leva as anotações.
+>
+> **Todas as sessões (#142, PRE-6):** `#/sessoes`, ligada de "Registrar sessão" e do Início ("Ver todas as sessões"),
+> lista todas as sessões por mês (data local, mais recente primeiro), com filtro por criança (`?crianca=ID`), o selo
+> "Registrada ✓" ou "Falta registrar" e "Excluir" com confirmação. Tocar na sessão abre o registro. Excluir apaga a
+> sessão e as observações dela, nunca o estado do marco (ADR 0030). Tudo fica no aparelho.
+>
+> **Registrar pelo plano da semana (#142, PRE-5):** em todo dia com atividade que ainda não passou, o plano mostra
+> "Registrar como foi" (botão primário) e "Marcar como feito" (secundário, só um lembrete), com um texto dizendo isso.
+> "Registrar como foi" funciona antes de marcar e sem sessão ligada ao dia: a rota `#/semana/ID/dia/DIA/registrar`
+> abre a ficha com uma sessão **rascunho em memória**; nada é gravado até "Salvar registro", e cancelar não cria
+> sessão. Salvar grava sessão e observações numa transação e marca o dia como feito. Nunca muda o estado do marco.
 
 > **Sem família de exemplo (ADR 0040, #181):** o app não oferece dados fictícios; as boas-vindas só levam a
 > "Começar". A família fictícia (Ana e Theo) existe apenas como dado de teste. A cópia de segurança com o antigo
@@ -160,7 +173,7 @@ Cada marco de Línguas vale para uma ou mais trilhas (`idiomas: ["en","fr","la"]
 
 **Regras das trilhas:**
 - **Inglês e francês:** a partir dos 3 anos, começando pela parte oral (escuta, fala, canções). Leitura e escrita a partir dos 6, depois que a criança estiver lendo em português.
-- **Latim:** a partir dos 6 anos. A trilha só é sugerida quando a criança tem marcos iniciais de **LG.LEI** em andamento, para não competir com a alfabetização em português. É muito usado nas vertentes Clássica e Charlotte Mason, mas fica disponível para todas.
+- **Latim:** a partir dos 6 anos. A trilha só é sugerida quando a criança tem marcos iniciais de **LG.LEI** em andamento, para não competir com a alfabetização em português. É muito usado nas vertentes Clássica e Charlotte Mason, mas fica disponível para todas. **Nesta versão o Latim não é oferecido no cadastro nem aparece na jornada (D17, #143), até haver conteúdo publicado;** dados já guardados com Latim são preservados.
 - **No máximo 2 trilhas ativas** por criança. Ao ativar a 3ª, o app avisa ("aprender muitas línguas ao mesmo tempo costuma diluir o progresso") e o pai pode confirmar mesmo assim.
 - O onboarding pergunta **quais línguas o educador domina** e só oferece essas.
 

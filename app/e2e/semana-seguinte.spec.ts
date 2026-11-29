@@ -118,7 +118,7 @@ test('criança de 2 anos recebe folha de imprensa, mesmo em Montessori; o seleto
 }) => {
   await page.clock.setFixedTime(em(16, 9));
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();
   await page.getByRole('button', { name: 'Continuar' }).click();

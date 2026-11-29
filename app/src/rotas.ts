@@ -11,6 +11,7 @@ import { paginaRegistrarBusca } from './pages/registrar-busca';
 import { paginaSessaoRegistrar } from './pages/sessao-registrar';
 import { paginaSessaoRegistrada } from './pages/sessao-registrada';
 import { paginaSessao } from './pages/sessao';
+import { paginaSessoes } from './pages/sessoes';
 import { paginaConfig } from './pages/config';
 import { paginaBiblioteca } from './pages/biblioteca';
 import { paginaConteudo } from './pages/conteudo';
@@ -35,12 +36,14 @@ export const ROTAS: Record<string, FabricaPagina> = {
   '/sessao/:id/registrar': paginaSessaoRegistrar,
   '/sessao/:id/registrada': paginaSessaoRegistrada,
   '/sessao/:id': paginaSessao,
+  '/sessoes': paginaSessoes,
   '/config': paginaConfig,
   '/biblioteca': paginaBiblioteca,
   '/acervo': paginaAcervo,
   '/sondagem/:id': paginaSondagem,
   '/atividades': paginaAtividades,
   '/atividade/:id': paginaAtividade,
+  '/semana/:id/dia/:dia/registrar': paginaSessaoRegistrar,
   '/semana/:id': paginaSemana,
   '/guia': paginaGuia,
   '/privacidade': paginaPrivacidade,

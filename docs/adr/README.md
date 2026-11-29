@@ -49,5 +49,6 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0040](0040-remover-familia-de-exemplo.md) | Remover a família de exemplo do app (dados fictícios só em teste) | Aceito |
 | [0041](0041-estoria-so-de-codigo-sem-aprovacao.md) | Estória só de código não passa pelos portões da dona | Aceito |
 | [0042](0042-previa-por-pr-no-cloudflare-pages.md) | Prévia por PR no Cloudflare Pages | Aceito |
+| [0043](0043-processo-to-be-da-retro-194.md) | Processo proposto pela retro #194: mock antes do código, perguntas com prazo e mescla com portão duro | Aceito |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.

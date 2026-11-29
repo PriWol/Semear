@@ -33,7 +33,7 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
         </p>
         <p class="nota">Seus dados ficam guardados só neste aparelho.</p>
         <div class="acoes">
-          <a class="botao primario grande" href="#/familia">Começar</a>
+          <a class="botao primario grande" href="#/familia">Cadastrar a família</a>
         </div>
       </section>
       <section class="cartao como-funciona" aria-labelledby="como-funciona">
@@ -256,7 +256,7 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
               ${figuraGravura('gladiolo')}
               <h2>Ainda não há crianças por aqui</h2>
               <p>Cadastre a primeira para posicioná-la na jornada e preparar a sessão.</p>
-              <a class="botao primario" href="#/crianca/nova">Adicionar a primeira criança</a>
+              <a class="botao primario" href="#/crianca/nova">Cadastrar a criança</a>
             </section>`
           : html`<div class="grade-cartoes">${cartoes}</div>`
       }
@@ -284,7 +284,8 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
                   </a>
                 </li>`;
               })}
-            </ul>`
+            </ul>
+            <p><a class="link-discreto" href="#/sessoes">Ver todas as sessões</a></p>`
           : html`<p class="nota">Nenhuma sessão ainda. Prepare a primeira!</p>`
       }
     `,

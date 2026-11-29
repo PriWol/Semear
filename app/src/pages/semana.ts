@@ -15,6 +15,7 @@ import {
   materiaisDaSemana,
   NOME_DIA,
   planejarSemana,
+  rascunhoSessaoDoDia,
   removerAtividade,
   semanaPadrao,
   trocarAtividade,
@@ -94,8 +95,12 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
     <button class="botao primario" type="submit">Planejar semana</button>
   </form>`;
 
-  // O dia está "Feita ✓" se foi marcado à mão OU se a sessão dele já foi registrada pela ficha (#11).
+  // O dia está "Registrada ✓" se foi marcado à mão OU se a sessão dele já foi registrada pela ficha (#11).
   const sessoesDaCrianca = await ctx.repo.sessoes(crianca.id);
+  const linkRegistrar = (d: PlanoSemana['dias'][number], ligada: Sessao | undefined) =>
+    ligada
+      ? `#/sessao/${ligada.id}/registrar`
+      : `#/semana/${crianca.id}/dia/${d.dia}/registrar?semana=${qual}`;
   const diaCard = (d: PlanoSemana['dias'][number]) => {
     const feita = diaFeito(d, sessoesDaCrianca);
     const sessaoDoDia = d.sessaoId ? sessoesDaCrianca.find((s) => s.id === d.sessaoId) : undefined;
@@ -129,13 +134,18 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
         : registrada
           ? // Desmarcar apagaria a sessão e a observação dela: com registro, só se corrige.
             html`<a class="botao" href="#/sessao/${sessaoDoDia.id}/registrar">Corrigir registro</a>`
-          : html`${
-              sessaoDoDia && d.feito
-                ? html`<a class="botao" href="#/sessao/${sessaoDoDia.id}/registrar">Registrar</a> `
-                : ''
-            }<button class="botao ${d.feito ? '' : 'primario'}" type="button" data-acao="feito" data-dia="${d.dia}">
+          : html`<div class="acoes">${
+              d.atividadeIds.length === 0
+                ? ''
+                : // Primário: é o que guarda algo de valor; "Marcar como feito" é só um lembrete (Designer, #142).
+                  html`<a class="botao primario" href="${linkRegistrar(d, sessaoDoDia)}">Registrar como foi</a>`
+            }<button class="botao ${d.feito || d.atividadeIds.length > 0 ? '' : 'primario'}" type="button" data-acao="feito" data-dia="${d.dia}">
             ${d.feito ? 'Desmarcar' : 'Marcar como feito'}
-          </button>`
+          </button></div>${
+            d.atividadeIds.length === 0
+              ? ''
+              : html`<p class="nota">Marcar como feito é só um lembrete: não grava o que ${crianca.nome} fez. Para anotar como foi, use “Registrar como foi”.</p>`
+          }`
     }
   </section>`;
   };
@@ -254,24 +264,14 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
             }
             novo = marcarFeito(plano, dia, false);
           } else {
-            // Registra a sessão do dia no histórico, como se tivesse sido preparada pelo gerador.
+            // Registra a sessão do dia no histórico, como se tivesse sido preparada pelo gerador. Se uma
+            // sessão com o id do dia já existe (gravada por "Registrar como foi" sem ligar o dia), só liga.
             const existentes = (await ctx.repo.sessoes()).map((s) => s.codigo);
-            const [a, m, dd] = d.data.split('-').map(Number) as [number, number, number];
-            const sessao: Sessao = {
-              id: novoId(),
-              codigo: gerarCodigoSessao(crianca.nome, new Date(a, m - 1, dd), existentes),
-              criancaId: crianca.id,
-              criadaEm: agora,
-              duracaoMin: d.atividadeIds.reduce(
-                (t, id) => t + (atividadeDe(id)?.duracaoMin ?? 0),
-                0,
-              ),
-              foco: 'equilibrado',
-              atividadeIds: d.atividadeIds,
-              livroId: d.livroId,
-            };
-            await ctx.repo.salvarSessao(sessao);
-            novo = marcarFeito(plano, dia, true, sessao.id);
+            const rascunho = rascunhoSessaoDoDia(ctx.idx, plano, dia, crianca, agora, existentes);
+            if (rascunho && !(await ctx.repo.sessao(rascunho.id)))
+              await ctx.repo.salvarSessao(rascunho);
+            // Dia sem atividade não tem o que registrar: fica só o lembrete, sem sessão.
+            novo = marcarFeito(plano, dia, true, rascunho?.id);
           }
         }
         if (novo) await ctx.repo.salvarPlano(novo);

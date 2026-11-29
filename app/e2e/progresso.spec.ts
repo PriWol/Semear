@@ -43,7 +43,8 @@ async function gerarSessaoDaAna(page: Page): Promise<string> {
 }
 
 const grupoDoMarco = (page: Page, marco: string) =>
-  page.getByRole('group', { name: new RegExp(marco.replaceAll('.', '\\.')) });
+  // O código do marco fica só no title da legend (TEL-8); o nome acessível é o título.
+  page.locator('fieldset.reg-marco').filter({ has: page.locator(`legend[title^="${marco}"]`) });
 
 const marcoNaJornada = (page: Page, id: string) => page.locator(`li.marco[data-marco="${id}"]`);
 
@@ -105,7 +106,9 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
   );
   await page.getByRole('link', { name: 'Voltar ao início' }).click();
   await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
-  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+    'Registrada ✓',
+  );
 
   // Agora são 2 sessões diferentes com Consolidado: o selo aparece, e o estado continua "Em desenvolvimento".
   await abrirJornadaDaAna(page);
@@ -216,15 +219,19 @@ test('"Marcar como feito" no plano da semana é só um atalho: não conta para o
   const dias = page.locator('section.dia-plano');
   await expect(dias).toHaveCount(3);
   await dias.first().getByRole('button', { name: 'Marcar como feito' }).click();
-  await expect(page.locator('section.dia-plano').first()).toContainText('Feita ✓');
+  await expect(page.locator('section.dia-plano').first()).toContainText('Registrada ✓');
 
-  // A sessão criada pelo atalho não está registrada: continua sem "Feita ✓" no início e sem selo.
+  // A sessão criada pelo atalho não está registrada: continua sem "Registrada ✓" no início e sem selo.
   await page.getByRole('link', { name: 'Início' }).click();
-  await expect(page.locator('.lista-sessoes li').first()).not.toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li').first()).not.toContainText('Registrada ✓');
+  // Asserção positiva: sem ela, o "not" passaria mesmo se o texto do selo mudasse de novo (#142).
+  await page.getByRole('link', { name: 'Ver todas as sessões' }).click();
+  await expect(page.locator('.sessoes-item').first()).toContainText('Falta registrar');
+  await page.getByRole('link', { name: 'Início' }).click();
   await abrirJornadaDaAna(page);
   await expect(page.locator('.selo-pronto')).toHaveCount(0);
 
-  // Registrando a sessão do dia, o plano continua mostrando "Feita ✓" e não oferece mais "Desmarcar"
+  // Registrando a sessão do dia, o plano continua mostrando "Registrada ✓" e não oferece mais "Desmarcar"
   // (desmarcar apagaria a sessão e a observação dela).
   await page.getByRole('link', { name: 'Início' }).click();
   await page.locator('.lista-sessoes li').first().getByRole('link').click();
@@ -232,7 +239,7 @@ test('"Marcar como feito" no plano da semana é só um atalho: não conta para o
   await page.getByRole('button', { name: 'Salvar registro' }).click();
   await voltarAoInicioDepoisDeRegistrar(page);
   await anaCartao(page).getByRole('link', { name: 'Planejar semana' }).click();
-  await expect(page.locator('section.dia-plano').first()).toContainText('Feita ✓');
+  await expect(page.locator('section.dia-plano').first()).toContainText('Registrada ✓');
   await expect(
     page.locator('section.dia-plano').first().getByRole('button', { name: 'Desmarcar' }),
   ).toHaveCount(0);
@@ -293,7 +300,9 @@ test('a anotação aparece como texto literal e só o obrigatório já salva', a
   await grupoDoMarco(page, 'LG.FON.04').getByLabel('Em desenvolvimento').check();
   await page.getByRole('button', { name: 'Salvar registro' }).click();
   await voltarAoInicioDepoisDeRegistrar(page);
-  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+    'Registrada ✓',
+  );
 
   // Corrige com uma anotação que parece HTML.
   await page.locator('.lista-sessoes li', { hasText: codigo }).getByRole('link').click();
@@ -339,7 +348,9 @@ test('guardar e trazer a cópia mantém o registro; um arquivo inválido mostra 
   await page.getByLabel(/Anotações/).fill('Anotação do backup');
   await page.getByRole('button', { name: 'Salvar registro' }).click();
   await voltarAoInicioDepoisDeRegistrar(page);
-  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+    'Registrada ✓',
+  );
 
   await abrirAjustes(page);
   const [download] = await Promise.all([
@@ -368,7 +379,9 @@ test('guardar e trazer a cópia mantém o registro; um arquivo inválido mostra 
   await expect(page.locator('#erro-copia')).toContainText('Arquivo de backup inválido');
   expect(mensagens).toEqual([]); // nada de alert() do navegador
   await page.getByRole('link', { name: 'Início' }).click();
-  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+    'Registrada ✓',
+  );
 
   // Restaurar o backup bom: apaga tudo e importa; o registro continua lá.
   await abrirAjustes(page);
@@ -378,7 +391,9 @@ test('guardar e trazer a cópia mantém o registro; um arquivo inválido mostra 
   await page.locator('#importar').setInputFiles(arquivo);
   await confirmarTrazerCopia(page);
   await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
-  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText('Feita ✓');
+  await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+    'Registrada ✓',
+  );
   await page.locator('.lista-sessoes li', { hasText: codigo }).getByRole('link').click();
   await expect(page.locator('.reg-anotacoes')).toHaveText('Anotação do backup');
 });

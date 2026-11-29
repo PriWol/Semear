@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 // Estória #173 (A): protege o caminho curto da primeira sessão no celular. Família nova (sem o exemplo),
-// do "Começar" até a prévia com "Imprimir / salvar PDF". O orçamento conta botões e links tocados;
+// do "Cadastrar a família" até a prévia com "Imprimir / salvar PDF". O orçamento conta botões e links tocados;
 // digitar não conta. Se uma tela nova entrar no caminho, o teste falha e mostra cada toque.
 
 const ORCAMENTO_DE_TOQUES = 7;
@@ -58,9 +58,9 @@ test('primeira sessão de uma família nova em até 7 toques, sem rolagem latera
   };
 
   await page.goto('./');
-  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Cadastrar a família' })).toBeVisible();
   await conferirTela('Boas-vindas');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
 
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await conferirTela('Família');

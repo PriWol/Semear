@@ -326,6 +326,18 @@ aparelho (AM/PM) e não dá para forçar 24 h; a validação fica em `horaDe24h`
 
 ---
 
+### Agrupar e filtrar listas com funções puras
+A tela "Todas as sessões" (#142) não mexe na lista dentro da tela: `domain/historico-sessoes.ts` tem `filtrarPorCrianca` e
+`agruparPorMes`, que recebem a lista e devolvem uma lista nova, sem tocar na original. Assim dá para testar com 35
+sessões embaralhadas sem abrir navegador. O mês vem da data **local** do aparelho (não de `slice` na data em UTC), senão
+uma sessão das 23h30 cairia no mês seguinte. Filtrar antes de agrupar faz o mês sem sessões da criança sumir sozinho.
+
+### Rascunho em memória, gravado só ao salvar
+"Registrar como foi" num dia do plano (#142) pode abrir a ficha de uma sessão que ainda não existe. Em vez de criar a
+sessão ao tocar (e deixar uma sessão vazia se a mãe cancelar), `rascunhoSessaoDoDia` (função pura em `domain/semana.ts`)
+só **monta** a sessão, com id fixo (plano + dia) para abrir duas vezes não gerar duas. Quem grava é
+`registrarSessaoNova`, no repositório, numa transação única com as observações: se algo falha, nada fica pela metade.
+
 ## 6. Glossário rápido
 
 | Termo | Significado |
@@ -382,3 +394,4 @@ aparelho (AM/PM) e não dá para forçar 24 h; a validação fica em `horaDe24h`
 | **Transação** | Grupo de gravações do banco que acontece inteiro ou não acontece. |
 | **Ícone SVG inline** | Desenho vetorial escrito dentro do HTML; com `fill="currentColor"` herda a cor do texto. O app copia só os ~26 ícones Phosphor (MIT) que usa em `ui/icones.ts`, sem pacote nem rede; decorativo leva `aria-hidden`, sozinho leva `aria-label` (ADR 0034). |
 | **Notificação local** | Aviso agendado pelo próprio aplicativo no aparelho, sem servidor. Usado no lembrete diário das atividades de hoje (ADR 0028). |
+| **Modo `?dev`** | Acrescentar `?dev` ao endereço (`.../Semear/?dev`) mostra nos Ajustes "Detalhes técnicos" e "Cobertura do conteúdo", que a família não precisa ver (D22). `ui/dev.ts` guarda o modo só na aba (`sessionStorage`), sem dado da família. |
