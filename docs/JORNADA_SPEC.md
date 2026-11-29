@@ -89,6 +89,12 @@
 > lista todas as sessões por mês (data local, mais recente primeiro), com filtro por criança (`?crianca=ID`), o selo
 > "Registrada ✓" ou "Falta registrar" e "Excluir" com confirmação. Tocar na sessão abre o registro. Excluir apaga a
 > sessão e as observações dela, nunca o estado do marco (ADR 0030). Tudo fica no aparelho.
+>
+> **Registrar pelo plano da semana (#142, PRE-5):** em todo dia com atividade que ainda não passou, o plano mostra
+> "Registrar como foi" (botão primário) e "Marcar como feito" (secundário, só um lembrete), com um texto dizendo isso.
+> "Registrar como foi" funciona antes de marcar e sem sessão ligada ao dia: a rota `#/semana/ID/dia/DIA/registrar`
+> abre a ficha com uma sessão **rascunho em memória**; nada é gravado até "Salvar registro", e cancelar não cria
+> sessão. Salvar grava sessão e observações numa transação e marca o dia como feito. Nunca muda o estado do marco.
 
 > **Sem família de exemplo (ADR 0040, #181):** o app não oferece dados fictícios; as boas-vindas só levam a
 > "Começar". A família fictícia (Ana e Theo) existe apenas como dado de teste. A cópia de segurança com o antigo

@@ -43,6 +43,7 @@ export const ROTAS: Record<string, FabricaPagina> = {
   '/sondagem/:id': paginaSondagem,
   '/atividades': paginaAtividades,
   '/atividade/:id': paginaAtividade,
+  '/semana/:id/dia/:dia/registrar': paginaSessaoRegistrar,
   '/semana/:id': paginaSemana,
   '/guia': paginaGuia,
   '/privacidade': paginaPrivacidade,
