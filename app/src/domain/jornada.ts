@@ -10,6 +10,7 @@ import type {
   Marco,
   RegistroMarco,
 } from './tipos';
+import { IDIOMAS_OFERECIDOS } from './tipos';
 import { linhaDoMarco, type IndiceConteudo } from './conteudo';
 
 /** Chave do estado de um marco: no domínio de Línguas, o mesmo marco existe por idioma. */
@@ -54,7 +55,7 @@ export function pistasDaCrianca(
     if (!dominio.comJornada) continue;
     for (const linha of linhasVisiveis(dominio, familia)) {
       if (dominio.trilhas) {
-        for (const idioma of crianca.trilhas) {
+        for (const idioma of crianca.trilhas.filter((i) => IDIOMAS_OFERECIDOS.includes(i))) {
           if (!linha.idiomas || linha.idiomas.includes(idioma))
             pistas.push({ linha, dominio, idioma });
         }

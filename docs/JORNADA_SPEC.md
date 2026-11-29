@@ -160,7 +160,7 @@ Cada marco de Línguas vale para uma ou mais trilhas (`idiomas: ["en","fr","la"]
 
 **Regras das trilhas:**
 - **Inglês e francês:** a partir dos 3 anos, começando pela parte oral (escuta, fala, canções). Leitura e escrita a partir dos 6, depois que a criança estiver lendo em português.
-- **Latim:** a partir dos 6 anos. A trilha só é sugerida quando a criança tem marcos iniciais de **LG.LEI** em andamento, para não competir com a alfabetização em português. É muito usado nas vertentes Clássica e Charlotte Mason, mas fica disponível para todas.
+- **Latim:** a partir dos 6 anos. A trilha só é sugerida quando a criança tem marcos iniciais de **LG.LEI** em andamento, para não competir com a alfabetização em português. É muito usado nas vertentes Clássica e Charlotte Mason, mas fica disponível para todas. **Nesta versão o Latim não é oferecido no cadastro nem aparece na jornada (D17, #143), até haver conteúdo publicado;** dados já guardados com Latim são preservados.
 - **No máximo 2 trilhas ativas** por criança. Ao ativar a 3ª, o app avisa ("aprender muitas línguas ao mesmo tempo costuma diluir o progresso") e o pai pode confirmar mesmo assim.
 - O onboarding pergunta **quais línguas o educador domina** e só oferece essas.
 

@@ -1,9 +1,10 @@
 import { lerFormulario, lista, NaoEncontrado, novoId, type FabricaPagina } from '../ui/app';
 import { html } from '../ui/html';
-import { IDIOMAS, LETRAS, type Crianca, type Idioma } from '../domain/tipos';
+import { IDIOMAS, IDIOMAS_OFERECIDOS, LETRAS, type Crianca, type Idioma } from '../domain/tipos';
 import { faixaEtaria } from '../domain/faixa';
 import { idadeEmAnos, MENSAGEM_NASCIMENTO, problemaDeNascimento } from '../domain/datas';
 import { camposAlterados } from '../domain/campos';
+import { MENSAGEM_NOME, nomeAparado, trilhasParaSalvar } from '../domain/criancas';
 import { ehLetra } from '../domain/letra';
 import { letraPadrao, NOME_LETRA } from '../domain/letra';
 import { abrirDialogo } from '../ui/dialogo';
@@ -14,7 +15,7 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
   if (!familia)
     return {
       titulo: 'Família',
-      conteudo: html`<p>Cadastre a família primeiro. <a href="#/familia">Começar</a></p>`,
+      conteudo: html`<p>Cadastre a família primeiro. <a href="#/familia">Cadastrar a família</a></p>`,
     };
   const id = params.id ?? 'nova';
   const existente = id === 'nova' ? null : await ctx.repo.crianca(id);
@@ -31,21 +32,25 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
     ? NOME_LETRA[letraPadrao(idadeEmAnos(c.nascimento, agora), familia)]
     : null;
   // Línguas que a criança já tem, mesmo que a família tenha desmarcado depois: não somem sem aviso.
+  // O Latim não é oferecido (D17), mas continua guardado: `trilhasParaSalvar` o preserva ao salvar.
+  const daFamilia = familia.idiomasEducador.filter((i) => IDIOMAS_OFERECIDOS.includes(i));
   const idiomasOferecidos = [
-    ...familia.idiomasEducador,
-    ...c.trilhas.filter((i) => !familia.idiomasEducador.includes(i)),
+    ...daFamilia,
+    ...c.trilhas.filter((i) => IDIOMAS_OFERECIDOS.includes(i) && !daFamilia.includes(i)),
   ];
 
   return {
     titulo: existente ? c.nome : 'Nova criança',
     conteudo: html` <h1>${existente ? `Editar ${c.nome}` : 'Adicionar criança'}</h1>
-      <form class="cartao formulario formulario-colunas" id="form-crianca">
+      <form class="cartao formulario formulario-colunas" id="form-crianca" novalidate>
         <label
-          >Nome <input name="nome" required maxlength="40" pattern=".*\\S.*" value="${c.nome}"
+          >Nome
+          <input name="nome" maxlength="40" aria-describedby="erro-nome" value="${c.nome}"
         /></label>
+        <p class="alerta erro" id="erro-nome" role="alert" hidden></p>
         <label>
           Data de nascimento
-          <input name="nascimento" type="date" required value="${c.nascimento}" />
+          <input name="nascimento" type="date" value="${c.nascimento}" />
           <span class="nota">O Semear é pensado para crianças de 2 a 8 anos.</span>
         </label>
         <p class="alerta" id="aviso-faixa" role="status" hidden>
@@ -69,7 +74,7 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
           ${
             idiomasOferecidos.length
               ? html`<p class="nota">
-                    Recomendamos no máximo 2 ao mesmo tempo. Latim a partir dos 6 anos.
+                    Recomendamos no máximo 2 ao mesmo tempo.
                   </p>
                   ${idiomasOferecidos.map(
                     (i) =>
@@ -101,6 +106,13 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
       const campoNascimento = raiz.querySelector<HTMLInputElement>('[name=nascimento]');
       const avisoFaixa = raiz.querySelector<HTMLElement>('#aviso-faixa');
       const erroNascimento = raiz.querySelector<HTMLElement>('#erro-nascimento');
+      const campoNome = raiz.querySelector<HTMLInputElement>('[name=nome]');
+      const erroNome = raiz.querySelector<HTMLElement>('#erro-nome');
+      // Digitar limpa o erro do nome (e o `aria-invalid`), como o da data some ao mudar a data.
+      campoNome?.addEventListener('input', () => {
+        if (erroNome) erroNome.hidden = true;
+        campoNome.removeAttribute('aria-invalid');
+      });
       const atualizarAvisoFaixa = () => {
         if (!avisoFaixa || !campoNascimento) return;
         const faixa = faixaEtaria(campoNascimento.value, agora);
@@ -114,14 +126,23 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
         ?.addEventListener('submit', async (ev) => {
           ev.preventDefault();
           const d = lerFormulario(ev.currentTarget as HTMLFormElement);
-          const nome = String(d.nome ?? '').trim();
-          if (!nome) return;
+          const nome = nomeAparado(String(d.nome ?? ''));
+          // `novalidate`: a mensagem é nossa, em português, junto ao campo (TEL-6), e não o balão do navegador.
+          if (!nome) {
+            if (erroNome) {
+              erroNome.textContent = MENSAGEM_NOME;
+              erroNome.hidden = false;
+            }
+            campoNome?.setAttribute('aria-invalid', 'true');
+            campoNome?.focus();
+            return;
+          }
           const nova: Crianca = {
             ...c,
             nome,
             nascimento: String(d.nascimento ?? ''),
             letra: ehLetra(d.letra) ? d.letra : null,
-            trilhas: lista(d.trilhas) as Idioma[],
+            trilhas: trilhasParaSalvar(c.trilhas, lista(d.trilhas) as Idioma[]),
           };
           // Bloqueia só o impossível (futuro, mais de 18 anos, data que não existe), com a mensagem na tela.
           const problema = problemaDeNascimento(nova.nascimento, agora);

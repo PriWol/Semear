@@ -80,7 +80,12 @@ export const paginaAtividade: FabricaPagina = async (ctx, params) => {
             crianca
               ? ''
               : html`<p class="alerta">
-                  Cadastre uma criança para imprimir. <a href="#/familia">Começar</a>
+                  Cadastre uma criança para imprimir.
+                  ${
+                    familia
+                      ? html`<a href="#/crianca/nova">Cadastrar a criança</a>`
+                      : html`<a href="#/familia">Cadastrar a família</a>`
+                  }
                 </p>`
           }
         </section>

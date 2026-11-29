@@ -92,12 +92,6 @@
   font-weight: 700;
   color: var(--s-principal);
 }
-.reg-marco legend .reg-titulo {
-  display: block;
-  font-family: var(--s-fonte-texto);
-  font-weight: 400;
-  color: var(--s-tinta);
-}
 .reg-opcoes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
