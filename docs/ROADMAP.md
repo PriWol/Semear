@@ -26,7 +26,8 @@ flowchart LR
   ponta a ponta (e2e) simulando o uso no computador e no celular.
 - **Sem prévia por PR, por enquanto** (proposta de 14/10/2026, a ser decidida na #40 e registrada em ADR): cada mudança é testada no site publicado, logo depois do merge, então um bug chega ao site antes do teste manual. O rollback é reverter o merge no `main`, mas **dados já gravados no IndexedDB por uma versão ruim não voltam com o revert**; por isso toda mudança de formato de dados precisa de migração testada. Além disso, o IndexedDB recusa abrir um banco de versão mais nova com o app antigo (`VersionError`), então, antes de testar uma fase com migração, faça o **backup** pela tela do app, e o ADR da #40 deve exigir migrações que o app anterior consiga ler e descrever como o service worker do PWA é atualizado depois de um revert.
 - **Seus testes** (manuais, no site publicado): cada fase tem um roteiro curto, abaixo. A **família de
-  exemplo** (Fase 0) deixa você testar tudo em 1 minuto, sem digitar dados.
+  exemplo** (Fase 0) deixava testar tudo em 1 minuto; ela saiu do app em 29/11/2026 (ADR 0040), e os roteiros abaixo
+  que a citam pedem agora o cadastro de uma família (ou uma cópia de teste restaurada em Ajustes).
 - As fases 0 a 3 listam os testes automáticos novos que entram com elas. Nas fases 4 a 6, eles estão nos critérios de
   aceite de cada estória e serão detalhados quando a fase chegar.
 

@@ -1,6 +1,6 @@
 # 0013. Família de exemplo com marcador por registro
 
-- **Status:** Aceito
+- **Status:** Aceito. Substituído em parte pelo [0040](0040-remover-familia-de-exemplo.md): o exemplo saiu do app.
 - **Data:** 2026-10-14
 
 ## Contexto

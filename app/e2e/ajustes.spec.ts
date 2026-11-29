@@ -44,11 +44,11 @@ test('a tela tem o nome Ajustes, a rota antiga continua e os seis grupos vêm na
   // Sem família: o grupo diz o que fazer em vez de sumir.
   await expect(page.getByRole('link', { name: 'Cadastrar a família' })).toBeVisible();
   await expect(page.getByText('Cadastre a família para escolher o aviso diário.')).toBeVisible();
-  // Sem exemplo, não há "Apagar o exemplo".
+  // O app não tem mais família de exemplo (ADR 0040): só há "Apagar todos os dados".
   await expect(page.getByRole('button', { name: 'Apagar o exemplo' })).toHaveCount(0);
 });
 
-test('com a família de exemplo: resumo da família, links de apoio e Cuidado por último', async ({
+test('com família cadastrada: resumo da família, links de apoio e Cuidado por último', async ({
   page,
 }) => {
   await comExemplo(page);
@@ -62,15 +62,14 @@ test('com a família de exemplo: resumo da família, links de apoio e Cuidado po
     await expect(sobre.getByRole('link', { name: nome })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Biblioteca' }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Acervo gratuito' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Apagar o exemplo' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Apagar o exemplo/i })).toHaveCount(0);
   // O texto longo da cópia mora num bloco recolhido.
   const detalhe = page.locator('details', { hasText: 'O que tem na cópia?' });
   await expect(detalhe).not.toHaveAttribute('open', '');
   await detalhe.getByText('O que tem na cópia?').click();
   await expect(detalhe).toContainText('não é protegido por senha');
-  // O grupo Cuidado é o último e explica a diferença entre os dois apagares.
+  // O grupo Cuidado é o último e traz uma só ação de apagar.
   const cuidado = page.locator('section', { has: page.getByRole('heading', { name: 'Cuidado' }) });
-  await expect(cuidado).toContainText('remove só a família de exemplo');
   await expect(cuidado).toContainText('inclusive o que você cadastrou');
   const ultimoGrupo = page.locator('main section.cartao').last();
   await expect(ultimoGrupo.getByRole('heading', { name: 'Cuidado' })).toBeVisible();
@@ -158,21 +157,6 @@ test('"Guardar uma cópia primeiro" baixa o arquivo e mantém a caixa aberta', a
   await expect(caixa).toContainText('Cópia guardada.');
   await caixa.getByRole('button', { name: 'Cancelar' }).click();
   await expect(page.getByText(/Última cópia: hoje/)).toBeVisible();
-});
-
-test('Apagar o exemplo usa a confirmação simples, sem digitar nada', async ({ page }) => {
-  const nativos = vigiarDialogosNativos(page);
-  await comExemplo(page);
-  await page.getByRole('button', { name: 'Apagar o exemplo' }).click();
-  const caixa = page.getByRole('dialog', { name: 'Apagar o exemplo?' });
-  await expect(caixa.getByRole('textbox')).toHaveCount(0);
-  await caixa.getByRole('button', { name: 'Cancelar' }).click();
-  await expect(page.getByText('Família Marina · 2 crianças')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Apagar o exemplo' }).click();
-  await caixa.getByRole('button', { name: 'Apagar o exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Como funciona' })).toBeVisible();
-  expect(nativos).toEqual([]);
 });
 
 test('Trazer uma cópia guardada: botão por teclado, arquivo válido restaura, inválido mostra erro no cartão', async ({

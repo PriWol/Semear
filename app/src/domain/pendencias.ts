@@ -2,8 +2,8 @@
 import type { Familia } from './tipos';
 
 /**
- * Família sem nome do educador: acontece depois de "Apagar exemplo" mantendo uma criança real, quando o
- * nome fictício é zerado (ADR 0013, adendo). Nunca mostramos "Marina" no lugar.
+ * Família sem nome do educador: acontece quando o cadastro chega sem o nome (ex.: uma cópia antiga importada,
+ * ADR 0040). O app nunca inventa um nome no lugar.
  */
 export function familiaSemNome(familia: Pick<Familia, 'educador'>): boolean {
   return familia.educador.trim() === '';

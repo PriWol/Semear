@@ -4,16 +4,13 @@ import type { Crianca } from './tipos';
 
 export const DIAS_LEMBRETE_BACKUP = 30;
 
-/**
- * Só crianças de verdade pedem backup: a família de exemplo (#39) é fictícia e some com um toque.
- * Assim, uma criança cadastrada durante o exemplo já conta, sem depender de nenhuma data gravada.
- */
+/** Sem criança cadastrada não há o que guardar; depois de 30 dias sem cópia (ou nunca), o Início lembra. */
 export function precisaLembreteBackup(
-  criancas: Pick<Crianca, 'exemplo'>[],
+  criancas: Pick<Crianca, 'id'>[],
   ultimoBackup: string | null,
   agora: string,
 ): boolean {
-  if (!criancas.some((c) => !c.exemplo)) return false;
+  if (criancas.length === 0) return false;
   return !ultimoBackup || diasEntre(ultimoBackup, agora) > DIAS_LEMBRETE_BACKUP;
 }
 

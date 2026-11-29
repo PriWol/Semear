@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../src/conteudo';
 import { criarIndice } from '../src/domain/conteudo';
-import { criarExemplo } from '../src/domain/exemplo';
 import { abrirRepositorio, validarBackup, type Repositorio } from '../src/dados/repositorio';
 import type { Sessao } from '../src/domain/tipos';
 import { AGORA, crianca } from './fabricas';
+import { criarFamiliaDeTeste, semearFamiliaDeTeste } from './suporte/familia-teste';
 
 const sessao = (id: string, extra: Partial<Sessao> = {}): Sessao => ({
   id,
@@ -64,7 +64,7 @@ describe('validarBackup: observação de sessão', () => {
   });
 });
 
-describe('backup com observações do exemplo', () => {
+describe('backup com observações de sessões', () => {
   const idx = criarIndice(carregarConteudo());
   const HOJE = new Date(2026, 9, 14, 12);
   let repo: Repositorio;
@@ -73,8 +73,8 @@ describe('backup com observações do exemplo', () => {
     repo = await abrirRepositorio(`backup-exemplo-${++n}`);
   });
 
-  it('importar e depois apagar o exemplo remove só o que é do exemplo', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, HOJE));
+  it('remover as crianças da família de teste depois de importar deixa só o que é da criança real', async () => {
+    await semearFamiliaDeTeste(repo, criarFamiliaDeTeste(idx, HOJE));
     const real = sessao('s-real', { criancaId: 'real', registradaEm: AGORA });
     const exportado = JSON.parse(JSON.stringify(await repo.exportar(AGORA)));
     exportado.criancas.push(crianca({ id: 'real', nome: 'Lia' }));
@@ -92,7 +92,8 @@ describe('backup com observações do exemplo', () => {
       true,
     );
 
-    await repo.apagarExemplo();
+    await repo.removerCrianca('exemplo-ana');
+    await repo.removerCrianca('exemplo-theo');
     const depois = await repo.exportar(AGORA);
     expect(depois.sessoes.map((s) => s.id)).toEqual(['s-real']);
     expect(depois.historico.map((e) => e.sessaoId)).toEqual(['s-real']);

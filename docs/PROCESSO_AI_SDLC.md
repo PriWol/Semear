@@ -19,7 +19,7 @@ Agentes em `.claude/agents/`. O quadro é o GitHub Projects "Semear: fila da don
 
 Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Curador, e a mescla é sua, como sempre.
 
-> Repositório público: prints, vídeos e artefatos do CI são públicos. A evidência usa só a família de exemplo, nunca dados reais.
+> Repositório público: prints, vídeos e artefatos do CI são públicos. A evidência usa só dados fictícios de teste (cadastrados à mão ou de uma cópia de teste), nunca dados reais.
 
 ## Regras do acordo
 1. O agente só move o cartão para uma coluna sua com o trabalho pronto e um **resumo de 3 linhas**: o que mudou, o que conferir

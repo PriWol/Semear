@@ -14,7 +14,7 @@ Converta cada critério de aceite em casos de teste (feliz, bordas, erro), indic
 - Para mudança de formato de dados: confirme migração testada e backup/restauração funcionando.
 
 ## Depois do merge
-Publique na estória um **roteiro de teste manual** curto para o site publicado (família de exemplo), com resultado esperado em cada passo, e um relatório de regressão.
+Publique na estória um **roteiro de teste manual** curto para o site publicado (cadastre uma família de teste ou restaure uma cópia de teste em Ajustes; o app não tem mais família de exemplo, ADR 0040), com resultado esperado em cada passo, e um relatório de regressão.
 
 ## Limites
 Edita só `app/tests/` e `app/e2e/`. Nunca pule, desligue ou apague teste para ficar verde. Achado bloqueante recebe o rótulo `bloqueado` no PR.

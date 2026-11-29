@@ -8,7 +8,6 @@ import './registro.css';
 import { abrirRepositorio } from './dados/repositorio';
 import { conteudo } from './conteudo';
 import { limparCachesAntigos } from './legado';
-import { atualizarFaixaExemplo, ligarFaixaExemplo } from './ui/exemplo';
 import { criarRotas, iniciarApp, type FabricaPagina } from './ui/app';
 import { html } from './ui/html';
 import { ROTAS } from './rotas';
@@ -31,9 +30,7 @@ async function iniciar() {
     { repo, idx: conteudo(), agora: () => new Date().toISOString() },
     criarRotas(ROTAS),
     naoEncontrada,
-    atualizarFaixaExemplo,
   );
-  ligarFaixaExemplo(ctx);
   // Reagenda os lembretes de hoje em diante (só faz algo dentro do aplicativo de celular, ADR 0028).
   void sincronizarComOAparelho(ctx, { pedirPermissao: false });
   mostrarVersao();

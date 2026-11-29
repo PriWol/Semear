@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../src/conteudo';
 import { criarIndice } from '../src/domain/conteudo';
-import { criarExemplo } from '../src/domain/exemplo';
 import {
   arquivoGrandeDemais,
   LIMITES_BACKUP,
@@ -10,6 +9,7 @@ import {
 import { abrirRepositorio, validarBackup, type Repositorio } from '../src/dados/repositorio';
 import type { Sessao } from '../src/domain/tipos';
 import { AGORA, crianca, familia } from './fabricas';
+import { criarFamiliaDeTeste, semearFamiliaDeTeste } from './suporte/familia-teste';
 
 // D23 / SEG-2: a cópia importada é dado de fora; recusa o incoerente, mas nunca uma cópia antiga legítima.
 const idx = criarIndice(carregarConteudo());
@@ -128,8 +128,8 @@ describe('cópias antigas legítimas continuam entrando', () => {
     repo = await abrirRepositorio(`limites-${Math.random()}`);
   });
 
-  it('a família de exemplo exportada volta a entrar (com e sem planos)', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, new Date(AGORA)));
+  it('a família de teste exportada volta a entrar (com e sem planos)', async () => {
+    await semearFamiliaDeTeste(repo, criarFamiliaDeTeste(idx, new Date(AGORA)));
     const exportada = JSON.parse(JSON.stringify(await repo.exportar(AGORA))) as Record<
       string,
       unknown

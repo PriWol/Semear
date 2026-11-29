@@ -81,38 +81,6 @@ test('fora de 2 a 8 anos: aviso fixo no formulário, e ainda dá para salvar', a
   await irParaJornadaDepoisDeCadastrar(page, 'Caio');
 });
 
-test('apagar o exemplo mantendo criança real deixa o nome da família pendente, sem "Marina"', async ({
-  page,
-}) => {
-  await semearComExemplo(page);
-  await page.goto('./#/crianca/nova'); // dentro do exemplo, "Adicionar criança" continua livre
-  await page.getByLabel('Nome').fill('Lia');
-  await page.getByLabel('Data de nascimento').fill(`${new Date().getFullYear() - 5}-03-15`);
-  await page.getByRole('button', { name: 'Salvar' }).click();
-  await irParaJornadaDepoisDeCadastrar(page, 'Lia');
-
-  page.on('dialog', (d) => void d.accept()); // a faixa global do exemplo ainda usa o confirm()
-  await page.locator('#faixa-exemplo').getByRole('button', { name: 'Apagar exemplo' }).click();
-
-  // A tela da família abre com o nome vazio e um aviso fixo (não só o balão).
-  await expect(page.getByRole('heading', { name: 'Família' })).toBeVisible();
-  await expect(page.getByLabel('Seu nome (educador)')).toHaveValue('');
-  await expect(page.locator('#pendencia-nome')).toContainText('Falta o seu nome');
-
-  // O Início continua pedindo, e "Marina" não aparece em lugar nenhum.
-  await page.goto('./#/');
-  await expect(page.locator('#pendencia-nome')).toContainText('Complete o nome da família');
-  await expect(page.locator('.crianca-cartao')).toContainText('Lia');
-  await expect(page.locator('body')).not.toContainText('Marina');
-
-  // Apagar a criança real em seguida também não traz o nome fictício de volta.
-  await page.goto('./#/familia');
-  await page.getByLabel('Seu nome (educador)').fill('Priscila');
-  await page.getByRole('button', { name: 'Salvar' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Priscila!' })).toBeVisible();
-  await expect(page.locator('#pendencia-nome')).toHaveCount(0);
-});
-
 test('a criança padrão é a da sessão mais recente (preparar sessão e atividade avulsa)', async ({
   page,
 }) => {

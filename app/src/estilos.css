@@ -873,21 +873,6 @@ progress {
   }
 }
 
-/* ---------- Família de exemplo (#39) ---------- */
-.faixa-exemplo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-espaco-1) var(--s-espaco-3);
-  padding: var(--s-espaco-2) var(--s-espaco-4);
-  background: var(--s-alerta-claro);
-  color: var(--s-tinta);
-  text-align: center;
-}
-.faixa-exemplo[hidden] {
-  display: none;
-}
 /* Link no meio de uma frase não pode crescer em linha, mas o toque dele vale ao menos o alvo mínimo:
    o preenchimento vertical de um elemento em linha aumenta a área clicável sem mexer na entrelinha. */
 main :is(p, li) > a:not(.botao) {

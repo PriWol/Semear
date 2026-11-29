@@ -311,8 +311,6 @@ export interface Familia {
   criadaEm: string;
   /** lembrete diário das atividades de hoje (#95); ausente = desligado */
   lembrete?: { ativo: boolean; hora: string; incluirNome: boolean };
-  /** família de exemplo (#39): apagada junto com o exemplo */
-  exemplo?: true;
 }
 
 export interface Crianca {
@@ -325,8 +323,6 @@ export interface Crianca {
   trilhas: Idioma[];
   /** dias e duração do plano semanal, guardados para não escolher toda semana (#8) */
   rotina?: { dias: ('seg' | 'ter' | 'qua' | 'qui' | 'sex' | 'sab' | 'dom')[]; duracaoMin: number };
-  /** criança do exemplo (#39): só registros marcados são apagados com o exemplo */
-  exemplo?: true;
 }
 
 export interface RegistroMarco {
@@ -365,5 +361,4 @@ export interface Sessao {
   engajamento?: Engajamento;
   /** texto livre, no máximo 500 caracteres; sempre exibido como texto, nunca como HTML */
   anotacoes?: string;
-  exemplo?: true;
 }

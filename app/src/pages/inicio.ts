@@ -8,7 +8,6 @@ import { linhasParaRessondar } from '../domain/ressondagem';
 import { carregarSondagem } from '../conteudo';
 import { anos, dataCurta, ROTULO_FEITA, textoProgresso } from '../ui/rotulos';
 import { sessaoRegistrada } from '../domain/registro';
-import { criarExemplo } from '../domain/exemplo';
 import { figuraGravura } from '../ui/gravura';
 import { familiaSemNome } from '../domain/pendencias';
 import { criancaPadrao } from '../domain/criancas';
@@ -35,14 +34,7 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
         <p class="nota">Seus dados ficam guardados só neste aparelho.</p>
         <div class="acoes">
           <a class="botao primario grande" href="#/familia">Começar</a>
-          <button class="botao grande" type="button" id="explorar-exemplo">
-            Explorar com uma família de exemplo
-          </button>
         </div>
-        <p class="nota">
-          O exemplo traz duas crianças fictícias já posicionadas, para você ver tudo funcionando.
-          Dá para apagar depois com um toque.
-        </p>
       </section>
       <section class="cartao como-funciona" aria-labelledby="como-funciona">
         <h2 id="como-funciona">Como funciona</h2>
@@ -66,23 +58,6 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
           <a href="#/termos">Termos de uso</a>.
         </p>
       </section>`,
-      montar(raiz) {
-        raiz
-          .querySelector<HTMLButtonElement>('#explorar-exemplo')
-          ?.addEventListener('click', async (ev) => {
-            const botao = ev.currentTarget as HTMLButtonElement;
-            botao.disabled = true; // evita carregar duas vezes num toque duplo
-            try {
-              const agora = ctx.agora();
-              await ctx.repo.carregarExemplo(criarExemplo(ctx.idx, new Date(agora)));
-              ctx.avisar('Família de exemplo carregada.');
-              ctx.ir('/');
-            } catch (erro) {
-              botao.disabled = false;
-              alert(erro instanceof Error ? erro.message : 'Não foi possível carregar o exemplo.');
-            }
-          });
-      },
     };
   }
 

@@ -1,13 +1,22 @@
-// Família de exemplo (#39): dados fictícios para demonstrar e testar o app sem cadastrar nada.
-// Função pura: recebe o conteúdo e a data de hoje, então as idades nunca "envelhecem".
-import type { IndiceConteudo } from './conteudo';
-import { dataLocalISO } from './datas';
-import { posicionarAqui } from './jornada';
-import { montarRegistro, observacoesDaSessao } from './registro';
-import { gerarCodigoSessao } from './sessao';
-import type { Atividade, Crianca, EstadosCrianca, EventoMarco, Familia, Sessao } from './tipos';
+// Família fictícia SÓ para testes (ADR 0040): o app não oferece mais "família de exemplo". Fica fora de `src/`,
+// então não entra no build publicado. Função pura: recebe o conteúdo e a data de hoje, então as idades nunca
+// "envelhecem". Ids (`exemplo-ana`…) e datas são os de antes, para os testes e os e2e não mudarem de comportamento.
+import type { Repositorio } from '../../src/dados/repositorio';
+import type { IndiceConteudo } from '../../src/domain/conteudo';
+import { dataLocalISO } from '../../src/domain/datas';
+import { posicionarAqui } from '../../src/domain/jornada';
+import { montarRegistro, observacoesDaSessao } from '../../src/domain/registro';
+import { gerarCodigoSessao } from '../../src/domain/sessao';
+import type {
+  Atividade,
+  Crianca,
+  EstadosCrianca,
+  EventoMarco,
+  Familia,
+  Sessao,
+} from '../../src/domain/tipos';
 
-export interface DadosExemplo {
+export interface DadosFamiliaTeste {
   familia: Familia;
   criancas: Crianca[];
   estados: { criancaId: string; estados: EstadosCrianca }[];
@@ -53,18 +62,17 @@ function nascimentoPara(hoje: Date, anos: number, meses: number): string {
   return dataLocalISO(new Date(ano, mes, Math.min(hoje.getDate(), ultimoDia)));
 }
 
-/** Nome fictício da família de exemplo: o "Apagar exemplo" o zera quando mantém uma criança real (D12). */
-export const EDUCADOR_EXEMPLO = 'Marina';
+/** Nome fictício da família de teste. */
+export const EDUCADOR_TESTE = 'Marina';
 
-export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
+export function criarFamiliaDeTeste(idx: IndiceConteudo, hoje: Date): DadosFamiliaTeste {
   const agora = hoje.toISOString();
   const familia: Familia = {
-    educador: EDUCADOR_EXEMPLO,
+    educador: EDUCADOR_TESTE,
     vertentePrincipal: 'Montessori',
     inspiracoes: ['Charlotte Mason'],
     idiomasEducador: [],
     criadaEm: agora,
-    exemplo: true,
   };
 
   const criancas: Crianca[] = MODELOS.map((m) => ({
@@ -73,7 +81,6 @@ export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
     nascimento: nascimentoPara(hoje, m.anos, m.meses),
     letra: null,
     trilhas: [],
-    exemplo: true,
   }));
 
   // A jornada foi posicionada há duas semanas, como faria uma família que já usa o app.
@@ -82,7 +89,7 @@ export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
     let atual: EstadosCrianca = {};
     for (const [linhaId, marcoId] of Object.entries(m.posicoes)) {
       const linha = idx.linha(linhaId);
-      // Se o conteúdo mudar e o marco sumir, a linha fica sem posição em vez de quebrar o exemplo.
+      // Se o conteúdo mudar e o marco sumir, a linha fica sem posição em vez de quebrar a família de teste.
       if (!linha || !idx.marco(marcoId)) continue;
       atual = { ...atual, ...posicionarAqui(idx, { linha }, marcoId, atual, posicionadoEm) };
     }
@@ -90,7 +97,7 @@ export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
   });
 
   // Primeiro as atividades dos marcos em que a criança está; depois as das mesmas linhas (revisão).
-  // Nunca uma atividade de outra trilha: quem usa o exemplo para entender o app veria uma incoerência.
+  // Nunca uma atividade de outra trilha: quem usa a família de teste para entender o app veria uma incoerência.
   const daCrianca = (m: Modelo): Atividade[] => {
     const dosMarcos = Object.values(m.posicoes).flatMap((marcoId) =>
       idx.atividadesDoMarco(marcoId),
@@ -130,13 +137,12 @@ export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
       foco: 'equilibrado',
       atividadeIds: [atividade.id],
       livroId: null,
-      exemplo: true,
     };
     if (!registrada) {
       sessoes.push(sessao);
       continue;
     }
-    // O registro do exemplo passa pelas mesmas regras do app: só observações, nenhum estado muda.
+    // O registro de teste passa pelas mesmas regras do app: só observações, nenhum estado muda.
     const ficha = observacoesDaSessao(sessao, idx);
     const registro = montarRegistro(
       sessao,
@@ -154,4 +160,23 @@ export function criarExemplo(idx: IndiceConteudo, hoje: Date): DadosExemplo {
   }
 
   return { familia, criancas, estados, sessoes, historico };
+}
+
+/**
+ * Grava a família de teste pelo repositório, só com os métodos públicos (o app não tem mais "carregar exemplo").
+ * Mesma ordem de antes: primeiro o posicionamento de cada criança, depois as observações das sessões registradas,
+ * que é a ordem que o selo "parece pronto" lê (§5.2).
+ */
+export async function semearFamiliaDeTeste(
+  repo: Repositorio,
+  dados: DadosFamiliaTeste,
+): Promise<void> {
+  await repo.salvarFamilia(dados.familia);
+  for (const c of dados.criancas) await repo.salvarCrianca(c);
+  for (const e of dados.estados) await repo.atualizarEstados(e.criancaId, e.estados);
+  for (const s of dados.sessoes) {
+    await repo.salvarSessao(s);
+    const eventos = dados.historico.filter((h) => h.sessaoId === s.id);
+    if (eventos.length > 0) await repo.registrarSessao(s, eventos);
+  }
 }
