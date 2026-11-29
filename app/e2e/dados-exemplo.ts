@@ -88,11 +88,31 @@ export async function semearComExemplo(
   /** muda a cópia antes de importar (ex.: acrescentar sessões); passa pela mesma validação do app */
   ajustar: (copia: Backup) => Backup = (copia) => copia,
 ): Promise<void> {
+  await semearComCopia(page, ajustar(await copiaDeExemplo(quando)));
+}
+
+/** Cópia só com as crianças e sessões dadas (sem estados nem histórico), para montar casos de borda do Início. */
+export async function copiaComCriancas(
+  quando: Date,
+  criancas: Backup['criancas'],
+  sessoes: Backup['sessoes'],
+): Promise<Backup> {
+  return {
+    ...(await copiaDeExemplo(quando)),
+    criancas,
+    estados: [],
+    historico: [],
+    sessoes,
+  };
+}
+
+/** Restaura uma cópia qualquer pelo caminho normal de Ajustes e termina no Início. */
+export async function semearComCopia(page: Page, copia: Backup): Promise<void> {
   // Pasta temporária com nome ASCII: o título do teste (com acento) no caminho do arquivo quebrava o seletor.
   const pasta = await mkdtemp(join(tmpdir(), 'semear-copia-'));
   try {
     const arquivo = join(pasta, 'copia-exemplo.json');
-    await writeFile(arquivo, JSON.stringify(ajustar(await copiaDeExemplo(quando))), 'utf-8');
+    await writeFile(arquivo, JSON.stringify(copia), 'utf-8');
 
     // Abre o app pelo início e vai a Ajustes pelo menu, como uma pessoa faria.
     await page.goto('./');
