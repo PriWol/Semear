@@ -81,7 +81,14 @@
 > marco (a mesma lista da ficha impressa), duração real (1 a 240 min), engajamento (Pouco, Normal, Animado,
 > Empolgado, com ícones de traço, sem emoji) e anotações de até 500 caracteres. A ficha grava só a **observação** (evento de histórico com origem
 > "sessão" e o id da sessão) e **nunca muda o estado do marco**. O selo é derivado do histórico e aparece na
-> jornada; sessões registradas mostram "Feita ✓" no início e no plano semanal. O backup agora leva as anotações.
+> jornada; sessões registradas mostram "Registrada ✓" no início e no plano semanal (antes "Feita ✓", trocado em #142
+> porque "feito" no plano é só um lembrete); a sessão sem registro mostra "Falta registrar" (antes "Para registrar").
+> O backup agora leva as anotações.
+>
+> **Todas as sessões (#142, PRE-6):** `#/sessoes`, ligada de "Registrar sessão" e do Início ("Ver todas as sessões"),
+> lista todas as sessões por mês (data local, mais recente primeiro), com filtro por criança (`?crianca=ID`), o selo
+> "Registrada ✓" ou "Falta registrar" e "Excluir" com confirmação. Tocar na sessão abre o registro. Excluir apaga a
+> sessão e as observações dela, nunca o estado do marco (ADR 0030). Tudo fica no aparelho.
 
 > **Sem família de exemplo (ADR 0040, #181):** o app não oferece dados fictícios; as boas-vindas só levam a
 > "Começar". A família fictícia (Ana e Theo) existe apenas como dado de teste. A cópia de segurança com o antigo

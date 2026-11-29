@@ -94,7 +94,7 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
     <button class="botao primario" type="submit">Planejar semana</button>
   </form>`;
 
-  // O dia está "Feita ✓" se foi marcado à mão OU se a sessão dele já foi registrada pela ficha (#11).
+  // O dia está "Registrada ✓" se foi marcado à mão OU se a sessão dele já foi registrada pela ficha (#11).
   const sessoesDaCrianca = await ctx.repo.sessoes(crianca.id);
   const diaCard = (d: PlanoSemana['dias'][number]) => {
     const feita = diaFeito(d, sessoesDaCrianca);

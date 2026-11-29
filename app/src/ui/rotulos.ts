@@ -28,8 +28,13 @@ export const ICONE_ENGAJAMENTO: Record<Engajamento, HtmlSeguro> = {
   ),
 };
 
-/** "Feita ✓": pílula igual no início, na busca e no plano semanal. */
-export const ROTULO_FEITA = 'Feita ✓';
+/**
+ * "Registrada ✓": pílula igual no início, na busca, na lista de sessões e no plano semanal. Não é "Feita":
+ * no plano, "feito" é só um lembrete, e o selo diz que o registro da sessão existe (#142).
+ */
+export const ROTULO_FEITA = 'Registrada ✓';
+/** O contrário do selo: calmo, sem culpa (nunca "atrasada"). */
+export const ROTULO_FALTA_REGISTRAR = 'Falta registrar';
 
 export const NOME_ESTADO: Record<EstadoMarco, string> = {
   'nao-observado': 'Não observado',

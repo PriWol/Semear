@@ -142,6 +142,31 @@ describe('registrarSessao: grava a observação sem mexer nos estados', () => {
     const arquivo: unknown = JSON.parse(JSON.stringify(await repo.exportar(AGORA)));
     expect(() => validarBackup(arquivo)).not.toThrow();
   });
+
+  it('excluir não muda o estado de nenhum marco, nem o de um marco observado como consolidado (ADR 0030)', async () => {
+    await repo.salvarFamilia(familia());
+    await repo.salvarCrianca(crianca());
+    await repo.salvarSessao(sessao('s1'));
+    await repo.registrarSessao(registrada('s1'), [evento('LG.FON.01', 'consolidado', 's1')]);
+    await repo.atualizarEstados('c1', {
+      'LG.FON.01': { estado: 'em-desenvolvimento', atualizadoEm: AGORA, origem: 'manual' },
+    });
+    const antes = await repo.estados('c1');
+    await repo.removerSessao('s1');
+    expect(await repo.estados('c1')).toEqual(antes);
+    expect(await repo.sessao('s1')).toBeNull();
+  });
+
+  it('excluir um id que não existe não lança e não altera nada', async () => {
+    await repo.salvarFamilia(familia());
+    await repo.salvarCrianca(crianca());
+    await repo.salvarSessao(sessao('s1'));
+    await repo.registrarSessao(registrada('s1'), [evento('LG.FON.01', 'consolidado', 's1')]);
+    const antes = await repo.exportar(AGORA);
+    await expect(repo.removerSessao('nao-existe')).resolves.toBeUndefined();
+    expect(await repo.exportar(AGORA)).toEqual(antes);
+    expect(() => validarBackup(JSON.parse(JSON.stringify(antes)) as unknown)).not.toThrow();
+  });
 });
 
 describe('banco e backup anteriores ao registro: sem subir a versão', () => {
