@@ -74,6 +74,11 @@ jobs:
           path: dist
       - name: Enviar para o Cloudflare Pages
         run: |
+          # Colar um segredo costuma levar um espaço ou uma quebra de linha no fim (o wrangler recusa o Account ID assim).
+          CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN//[[:space:]]/}"
+          CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID//[[:space:]]/}"
+          PROJETO="${PROJETO//[[:space:]]/}"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$PROJETO" ]; then
             echo "::warning::Prévia não configurada (faltam CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID ou a variável CLOUDFLARE_PROJETO)."
             exit 0
