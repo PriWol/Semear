@@ -58,8 +58,9 @@ test('com família cadastrada: resumo da família, links de apoio e Cuidado por 
     '#/familia',
   );
   const sobre = page.locator('#sobre');
-  for (const nome of ['Novidades', 'Privacidade', 'Termos de uso', 'Cobertura do conteúdo'])
+  for (const nome of ['Novidades', 'Privacidade', 'Termos de uso'])
     await expect(sobre.getByRole('link', { name: nome })).toBeVisible();
+  await expect(sobre.getByRole('link', { name: 'Cobertura do conteúdo' })).toHaveCount(0); // só com ?dev (D22)
   await expect(page.getByRole('link', { name: 'Biblioteca' }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Acervo gratuito' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Apagar o exemplo/i })).toHaveCount(0);
@@ -139,7 +140,7 @@ test('Apagar tudo: Cancelar e Esc mantêm os dados; só APAGAR libera o botão',
   await expect(apagar).toBeEnabled();
   await apagar.click();
   await expect(page.getByRole('heading', { name: 'Como funciona' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Cadastrar a família' })).toBeVisible();
   expect(nativos).toEqual([]);
 });
 

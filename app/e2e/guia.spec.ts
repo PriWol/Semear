@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // #30: o cadastro da família leva ao guia, que explica as cinco vertentes.
 test('o cadastro leva ao guia com as cinco vertentes e como combiná-las', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await expect(page.getByRole('heading', { name: /família/i })).toBeVisible();
   await page.getByRole('link', { name: 'Não sei qual escolher' }).click();
 

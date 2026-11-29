@@ -48,5 +48,6 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0039](0039-e2e-instavel-visivel.md) | Teste e2e instável fica visível no resumo do CI | Proposto |
 | [0040](0040-remover-familia-de-exemplo.md) | Remover a família de exemplo do app (dados fictícios só em teste) | Aceito |
 | [0041](0041-estoria-so-de-codigo-sem-aprovacao.md) | Estória só de código não passa pelos portões da dona | Aceito |
+| [0043](0043-processo-to-be-da-retro-194.md) | Processo proposto pela retro #194: mock antes do código, perguntas com prazo e mescla com portão duro | Aceito |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.

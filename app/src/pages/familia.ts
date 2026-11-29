@@ -2,8 +2,16 @@ import type { FabricaPagina } from '../ui/app';
 import { lerFormulario, lista } from '../ui/app';
 import { html, textoRico } from '../ui/html';
 import { carregarGuia } from '../conteudo';
-import { IDIOMAS, VERTENTES, type Familia, type Idioma, type Vertente } from '../domain/tipos';
+import {
+  IDIOMAS,
+  IDIOMAS_OFERECIDOS,
+  VERTENTES,
+  type Familia,
+  type Idioma,
+  type Vertente,
+} from '../domain/tipos';
 import { familiaSemNome } from '../domain/pendencias';
+import { trilhasParaSalvar } from '../domain/criancas';
 import { camposAlterados } from '../domain/campos';
 
 export const DESCRICAO_VERTENTE: Record<Vertente, string> = {
@@ -91,7 +99,7 @@ export const paginaFamilia: FabricaPagina = async (ctx) => {
         <fieldset>
           <legend>Línguas estrangeiras que você domina</legend>
           <p class="nota">Mostramos só as línguas que você marcar.</p>
-          ${(Object.keys(IDIOMAS) as Idioma[]).map(
+          ${IDIOMAS_OFERECIDOS.map(
             (i) =>
               html`<label class="opcao">
                 <input
@@ -131,7 +139,10 @@ export const paginaFamilia: FabricaPagina = async (ctx) => {
             vertentePrincipal: principal,
             // a principal não conta como inspiração
             inspiracoes: (lista(d.inspiracoes) as Vertente[]).filter((v) => v !== principal),
-            idiomasEducador: lista(d.idiomasEducador) as Idioma[],
+            idiomasEducador: trilhasParaSalvar(
+              f.idiomasEducador,
+              lista(d.idiomasEducador) as Idioma[],
+            ),
           };
           // Família já existente: grava só o que esta tela mudou, na mesma transação (QA1-03).
           if (atual) await ctx.repo.atualizarFamilia(camposAlterados(atual, nova));
