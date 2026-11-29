@@ -1,6 +1,6 @@
 import { escolherAtividade } from './proposta';
 import { expect, test, type Page } from '@playwright/test';
-import { semearComExemplo } from './dados-exemplo';
+import { copiaComCriancas, semearComCopia, semearComExemplo } from './dados-exemplo';
 
 // Estórias #142 e #143: "Hoje com X" no Início (D19), "Tudo foi bem" (D10), resumo e Desfazer (D20),
 // próximo passo depois de cadastrar (D21), linhas "em breve" recolhidas e caixas próprias no lugar do confirm().
@@ -319,3 +319,196 @@ for (const largura of [320, 390]) {
     expect(externos).toEqual([]);
   });
 }
+
+// Estória #174: caminhos do Desfazer e do "Hoje com X" que ficaram sem teste depois da #165.
+test.describe('Desfazer: bordas (#174)', () => {
+  const botaoDesfazer = (page: Page) =>
+    page.getByRole('button', { name: /Desfazer este registro/ });
+  const avisoDeFalha = (page: Page) =>
+    page.locator('#aviso-texto', { hasText: 'Não foi possível desfazer' });
+
+  /** Gera a sessão da Ana, marca LG.FON.04 e salva; termina no resumo. */
+  async function registrarAna(page: Page, resposta = 'Consolidado'): Promise<string> {
+    const codigo = await gerarSessaoDaAna(page);
+    await page.getByRole('link', { name: 'Registrar', exact: true }).click();
+    await grupoDoMarco(page, 'LG.FON.04').getByLabel(resposta, { exact: true }).check();
+    await page.getByRole('button', { name: 'Salvar registro' }).click();
+    await expect(page.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+    return codigo;
+  }
+
+  /** Marcos que a jornada da Ana mostra como marcados (aria-pressed), por marco. */
+  async function estadosNaJornada(page: Page): Promise<string[]> {
+    await page.goto('./#/jornada/exemplo-ana');
+    await expect(page.locator('li.marco[data-marco="LG.FON.04"]')).toBeVisible();
+    return page.locator('li.marco').evaluateAll((itens) =>
+      itens.map((li) => {
+        const marcados = [...li.querySelectorAll('button[aria-pressed="true"]')];
+        return `${li.getAttribute('data-marco')}: ${marcados.map((b) => b.textContent?.trim()).join(',')}`;
+      }),
+    );
+  }
+
+  test('clique tardio: o toque depois dos 10 s é recusado mesmo com o botão ainda na tela', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await semearComExemplo(page);
+    const codigo = await registrarAna(page);
+    await expect(botaoDesfazer(page)).toBeVisible();
+    // Congela os temporizadores (a contagem não tira o botão) e só então adianta a data do aparelho.
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.clock.setSystemTime(new Date(Date.now() + 11_000));
+    await expect(botaoDesfazer(page)).toBeVisible();
+    await botaoDesfazer(page).click();
+    await expect(avisoDeFalha(page)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+    await expect(page.locator('#resumo-observados')).toHaveText('1 marco observado');
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+      'Registrada ✓',
+    );
+  });
+
+  test('o repositório recusa quando outra aba registrou de novo: nada é apagado', async ({
+    page,
+    context,
+  }) => {
+    await semearComExemplo(page);
+    const codigo = await registrarAna(page);
+    const urlDoResumo = page.url();
+
+    // Aba B: a mesma sessão é registrada de novo (muda registradaEm) enquanto a aba A segue no resumo.
+    const abaB = await context.newPage();
+    await abaB.goto(urlDoResumo.replace('/registrada', '/registrar'));
+    await grupoDoMarco(abaB, 'LG.FON.04').getByLabel('Em desenvolvimento').check();
+    await abaB.getByRole('button', { name: 'Salvar alterações' }).click();
+    await abaB.getByRole('button', { name: 'Substituir o registro' }).click();
+    await expect(abaB.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+    await abaB.close();
+
+    await expect(botaoDesfazer(page)).toBeVisible(); // ainda dentro dos 10 s
+    await botaoDesfazer(page).click();
+    await expect(avisoDeFalha(page)).toBeVisible();
+    await expect(page.locator('#aviso-texto')).not.toContainText('Registro desfeito');
+    await expect(page.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+      'Registrada ✓',
+    );
+  });
+
+  test('substituir o registro e desfazer devolve a ficha ao 1º registro, sem mudar o estado do marco', async ({
+    page,
+  }) => {
+    await semearComExemplo(page);
+    const antes = await estadosNaJornada(page);
+    await page.goto('./');
+    const codigo = await registrarAna(page, 'Em desenvolvimento');
+    const urlDoResumo = page.url();
+
+    // 2º registro: troca a resposta e confirma "Substituir o registro".
+    await page.goto(urlDoResumo.replace('/registrada', '/registrar'));
+    await grupoDoMarco(page, 'LG.FON.04').getByLabel('Consolidado', { exact: true }).check();
+    await page.getByRole('button', { name: 'Salvar alterações' }).click();
+    await page.getByRole('button', { name: 'Substituir o registro' }).click();
+    await expect(page.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+
+    await botaoDesfazer(page).click();
+    // Volta à ficha com a resposta do 1º registro marcada, e a sessão segue "Registrada ✓".
+    await expect(page.getByRole('heading', { name: 'Como foi a sessão?' })).toBeVisible();
+    await expect(grupoDoMarco(page, 'LG.FON.04').getByLabel('Em desenvolvimento')).toBeChecked();
+    await page.getByRole('link', { name: 'Cancelar' }).click();
+    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+      'Registrada ✓',
+    );
+    // Registrar, substituir e desfazer nunca mexem no estado do marco (ADR 0030).
+    expect(await estadosNaJornada(page)).toEqual(antes);
+  });
+
+  test('recarregar o resumo: a página abre, sem Desfazer, e o registro vale', async ({ page }) => {
+    const erros: string[] = [];
+    page.on('pageerror', (e) => erros.push(e.message));
+    await semearComExemplo(page);
+    const antes = await estadosNaJornada(page);
+    await page.goto('./');
+    const codigo = await registrarAna(page);
+    await expect(botaoDesfazer(page)).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Sessão registrada' })).toBeVisible();
+    await expect(page.locator('#resumo-observados')).toHaveText('1 marco observado');
+    await expect(botaoDesfazer(page)).toHaveCount(0);
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await expect(page.locator('.lista-sessoes li', { hasText: codigo })).toContainText(
+      'Registrada ✓',
+    );
+    expect(await estadosNaJornada(page)).toEqual(antes);
+    expect(erros).toEqual([]);
+  });
+});
+
+test.describe('"Hoje com X": sem sessões e nas pontas da faixa (#174)', () => {
+  const nascimentoHa = (anos: number) => `${new Date().getFullYear() - anos}-01-01`;
+  const filha = (id: string, nome: string, anos: number) => ({
+    id,
+    nome,
+    nascimento: nascimentoHa(anos),
+    letra: null,
+    trilhas: [],
+  });
+
+  test('sem nenhuma sessão, a primeira criança é a de hoje e o botão já a prepara', async ({
+    page,
+  }) => {
+    const agora = new Date();
+    await semearComCopia(page, await copiaComCriancas(agora, [filha('so-uma', 'Lia', 5)], []));
+    const hoje = cartaoDeHoje(page);
+    await expect(hoje.getByRole('heading', { name: 'Hoje com Lia' })).toBeVisible();
+    await expect(page.locator('.lista-sessoes li')).toHaveCount(0);
+    await hoje.getByRole('button', { name: 'Preparar sessão de hoje' }).click();
+    await expect(page.getByRole('heading', { name: /Sessão S-/ })).toBeVisible();
+    await expect(page.locator('#previa')).toBeVisible();
+  });
+
+  for (const idade of [2, 8]) {
+    for (const largura of [320, 390]) {
+      test(`criança de ${idade} anos em ${largura} px: sugestão da idade e sem rolagem lateral`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: largura, height: 800 });
+        const agora = new Date();
+        const sessao = {
+          id: 's-ponta',
+          codigo: 'S-0101-A1',
+          criancaId: 'ponta',
+          criadaEm: agora.toISOString(),
+          duracaoMin: 40,
+          foco: 'equilibrado' as const,
+          atividadeIds: [],
+          livroId: null,
+        };
+        await semearComCopia(
+          page,
+          await copiaComCriancas(agora, [filha('ponta', 'Zeca', idade)], [sessao]),
+        );
+        const hoje = cartaoDeHoje(page);
+        await expect(hoje.getByRole('heading', { name: 'Hoje com Zeca' })).toBeVisible();
+        await expect(hoje).toContainText(`${idade} anos`);
+        // Com conteúdo para a faixa, a sugestão vem pronta; sem ele, sobra só "Preparar sessão" (sem lista vazia).
+        const sugestoes = await hoje.locator('.hoje-sugestao li').count();
+        if (sugestoes > 0) {
+          await expect(hoje.getByRole('button', { name: 'Preparar sessão de hoje' })).toBeVisible();
+        } else {
+          await expect(hoje.locator('.hoje-sugestao')).toHaveCount(0);
+          await expect(hoje.getByRole('link', { name: 'Preparar sessão de Zeca' })).toBeVisible();
+        }
+        const [rolagem, visivel] = await page.evaluate(() => [
+          document.documentElement.scrollWidth,
+          document.documentElement.clientWidth,
+        ]);
+        expect(rolagem).toBeLessThanOrEqual(visivel!);
+      });
+    }
+  }
+});
