@@ -81,6 +81,8 @@ jobs:
           # Os valores vêm de segredo/variável do repositório; o número do PR é inteiro vindo do evento.
           [[ "$PR" =~ ^[0-9]+$ ]] || { echo "::error::número de PR inválido"; exit 1; }
           [[ "$PROJETO" =~ ^[a-z0-9-]+$ ]] || { echo "::error::nome de projeto inválido"; exit 1; }
+          # Cria o projeto na primeira vez (o token com "Cloudflare Pages: Edit" pode criar); se já existe, segue.
+          npx --yes wrangler@4.161.0 pages project create "$PROJETO" --production-branch main || echo "Projeto já existe, seguindo."
           npx --yes wrangler@4.161.0 pages deploy dist --project-name "$PROJETO" --branch "pr-$PR" --commit-dirty=true
           echo "ENDERECO=https://pr-$PR.$PROJETO.pages.dev" >> "$GITHUB_ENV"
       - name: Avisar no PR

@@ -20,7 +20,7 @@ Agentes em `.claude/agents/`. O quadro é o GitHub Projects "Semear: fila da don
 **Prévia para testar (ADR 0042):** todo PR de branch do repositório ganha um endereço próprio (`pr-N.<projeto>.pages.dev`, no Cloudflare Pages),
 comentado no PR pelo `previa-pr.yml`. Abra, use e confira os critérios **antes** de mesclar; é outra origem do navegador, com dados vazios
 e separados do site publicado. O QA e o Designer citam o endereço no relatório e nos prints. Configuração única da dona: conta grátis no
-Cloudflare, projeto Pages, token com a permissão **Cloudflare Pages: Edit**, segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no
+Cloudflare (o projeto Pages é criado pelo próprio workflow no primeiro PR), token com a permissão **Cloudflare Pages: Edit**, segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no
 Environment `previa` e a variável `CLOUDFLARE_PROJETO` (nome do projeto). Sem isso, o fluxo só avisa e não falha.
 
 Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Curador, e a mescla é sua, como sempre.
