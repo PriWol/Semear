@@ -35,9 +35,9 @@ describe('linhas visíveis', () => {
 });
 
 describe('pistas da criança', () => {
-  it('ignora domínios sem jornada e cria uma pista por idioma em Línguas', () => {
-    const pistas = pistasDaCrianca(idx, familia(), crianca({ trilhas: ['en', 'la'] }));
-    expect(pistas.map(idPista)).toEqual(['LG.FON', 'MA.SEN', 'LI.VOC@en', 'LI.VOC@la']);
+  it('ignora domínios sem jornada e cria uma pista por idioma oferecido em Línguas (sem Latim, D17)', () => {
+    const pistas = pistasDaCrianca(idx, familia(), crianca({ trilhas: ['en', 'fr', 'la'] }));
+    expect(pistas.map(idPista)).toEqual(['LG.FON', 'MA.SEN', 'LI.VOC@en', 'LI.VOC@fr']);
   });
   it('sem trilhas, Línguas não aparece', () => {
     expect(pistasDaCrianca(idx, familia(), crianca()).map(idPista)).toEqual(['LG.FON', 'MA.SEN']);

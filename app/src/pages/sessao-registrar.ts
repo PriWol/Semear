@@ -145,9 +145,8 @@ export const paginaSessaoRegistrar: FabricaPagina = async (ctx, params) => {
                 ? ''
                 : ficha.map(
                     (o, i) => html`<fieldset class="reg-marco">
-                    <legend>
-                      <b>${o.marcoId}</b>${o.idioma ? ` · ${IDIOMAS[o.idioma]}` : ''}${o.revisao ? ' (revisão)' : ''}
-                      <span class="reg-titulo">${ctx.idx.marco(o.marcoId)?.titulo ?? ''}</span>
+                    <legend title="${o.marcoId}${o.revisao ? ' (revisão)' : ''}">
+                      <span class="reg-titulo">${ctx.idx.marco(o.marcoId)?.titulo ?? ''}</span>${o.idioma ? html` · ${IDIOMAS[o.idioma]}` : ''}
                     </legend>
                     <div class="reg-opcoes">
                       ${ESTADOS.map(

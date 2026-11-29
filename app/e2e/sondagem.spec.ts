@@ -4,7 +4,7 @@ import { irParaJornadaDepoisDeCadastrar } from './cadastro';
 // #17: a sondagem tem etapa base e etapa de ajuste, e grava a posição na jornada.
 test('sondagem: etapa base, ajuste só na linha indefinida e posição gravada', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();
   await page.getByRole('button', { name: 'Continuar' }).click();
@@ -48,7 +48,7 @@ test('ressondagem: o início avisa depois de 8 semanas e a folha traz só essas 
   page,
 }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();
   await page.getByRole('button', { name: 'Continuar' }).click();

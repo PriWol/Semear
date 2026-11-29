@@ -14,7 +14,7 @@ test('o app e a prévia do pacote rodam sem violar a CSP', async ({ page }) => {
 
   await page.goto('./');
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
-  await page.getByRole('link', { name: 'Começar' }).click();
+  await page.getByRole('link', { name: 'Cadastrar a família' }).click();
   await page.getByLabel('Seu nome (educador)').fill('Maria');
   await page.getByRole('radio', { name: /Montessori/ }).check();
   await page.getByRole('button', { name: 'Continuar' }).click();

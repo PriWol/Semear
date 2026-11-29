@@ -25,7 +25,8 @@ async function gerarSessaoDaAna(page: Page): Promise<string> {
 }
 
 const grupoDoMarco = (page: Page, marco: string) =>
-  page.getByRole('group', { name: new RegExp(marco.replaceAll('.', '\\.')) });
+  // O código do marco fica só no title da legend (TEL-8); o nome acessível é o título.
+  page.locator('fieldset.reg-marco').filter({ has: page.locator(`legend[title^="${marco}"]`) });
 
 test.describe('Início: "Hoje com X" (D19)', () => {
   test('prepara e abre a sessão em 2 toques, com a prévia antes de imprimir', async ({ page }) => {

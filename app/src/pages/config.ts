@@ -17,6 +17,7 @@ import {
 } from '../nativo/sincronizar';
 import { baixarArquivo } from './sessao';
 import { VERSAO } from '../versao';
+import { modoDev } from '../ui/dev';
 import { numeroCurto } from '../ui/versao';
 import { CREDITO_GRAVURAS } from '../gravuras';
 import { abrirDialogo, paragrafo } from '../ui/dialogo';
@@ -28,6 +29,7 @@ export const paginaConfig: FabricaPagina = async (ctx) => {
   const persistente = (await navigator.storage?.persisted?.()) ?? false;
   const familia = await ctx.repo.familia();
   const criancas = await ctx.repo.criancas();
+  const emDev = modoDev(); // D22: curadoria só com ?dev
   const lembrete = familia?.lembrete ?? LEMBRETE_PADRAO;
   const noAplicativo = ponteDoAparelho(window as never) !== null;
   const copia = resumoUltimaCopia(ultimo, ctx.agora());
@@ -219,19 +221,23 @@ export const paginaConfig: FabricaPagina = async (ctx) => {
             <li><a href="#/novidades">Novidades</a></li>
             <li><a href="#/privacidade">Privacidade</a></li>
             <li><a href="#/termos">Termos de uso</a></li>
-            <li><a href="#/conteudo">Cobertura do conteúdo</a></li>
+            ${emDev ? html`<li><a href="#/conteudo">Cobertura do conteúdo</a></li>` : ''}
           </ul>
           <details class="ajustes-detalhe" id="creditos-gravuras">
             <summary>Créditos das gravuras</summary>
             <p>${CREDITO_GRAVURAS}</p>
           </details>
-          <details class="ajustes-detalhe">
-            <summary>Detalhes técnicos</summary>
-            <p>
-              Versão completa <b>${VERSAO.numero}</b> · publicada em ${dataCurta(VERSAO.data)} ·
-              código <code>${VERSAO.commit}</code>
-            </p>
-          </details>
+          ${
+            emDev
+              ? html`<details class="ajustes-detalhe">
+                  <summary>Detalhes técnicos</summary>
+                  <p>
+                    Versão completa <b>${VERSAO.numero}</b> · publicada em ${dataCurta(VERSAO.data)} ·
+                    código <code>${VERSAO.commit}</code>
+                  </p>
+                </details>`
+              : ''
+          }
         </section>
 
         </aside>
