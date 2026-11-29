@@ -18,7 +18,7 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0010](0010-modelo-de-negocio-livre-familia.md)                          | Modelo de negócio: plano Livre + assinatura por família               | Aceito                                   |
 | [0011](0011-colecao-editorial-tesouro-marina.md)                         | Coleção editorial impressa em `tesouro-marina/`, fora do app          | Aceito                                   |
 | [0012](0012-versao-visivel-e-atualizacao-com-aviso.md)                   | Versão visível no app e atualização com aviso                         | Aceito                                   |
-| [0013](0013-familia-de-exemplo-com-marcador-por-registro.md)             | Família de exemplo com marcador por registro                          | Aceito                                   |
+| [0013](0013-familia-de-exemplo-com-marcador-por-registro.md)             | Família de exemplo com marcador por registro                          | Aceito, em parte substituído pelo 0040 |
 | [0014](0014-direcao-visual-caderno-de-botanica.md)                       | Direção visual "Caderno de botânica" e tokens compartilhados          | Aceito                                   |
 | [0015](0015-tesouro-na-biblioteca-do-app-e-atividades-complementares.md) | Tesouro na biblioteca do app e atividades complementares              | Aceito                                   |
 | [0016](0016-acervo-gratuito-catalogo-offline.md)                         | Acervo gratuito como catálogo curado offline                          | Aceito                                   |
@@ -46,5 +46,7 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0037](0037-conferencia-profissional-como-dado.md) | Conferência profissional como dado, com selo único na tela | Aceito |
 | [0038](0038-quadro-de-verificacoes-humanas.md) | Quadro de verificações humanas e retro semanal | Proposto |
 | [0039](0039-e2e-instavel-visivel.md) | Teste e2e instável fica visível no resumo do CI | Proposto |
+| [0040](0040-remover-familia-de-exemplo.md) | Remover a família de exemplo do app (dados fictícios só em teste) | Aceito |
+| [0041](0041-estoria-so-de-codigo-sem-aprovacao.md) | Estória só de código não passa pelos portões da dona | Aceito |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.

@@ -50,8 +50,7 @@ export const paginaPrivacidade: FabricaPagina = async () => ({
       </ul>
       <p>
         Os dados ficam só neste navegador deste aparelho. Quem usa este aparelho e este navegador
-        consegue abri-los: o app não tem senha. A família de exemplo traz dados fictícios, não de
-        pessoas reais.
+        consegue abri-los: o app não tem senha.
       </p>
     </section>
     <section class="cartao texto-corrido">

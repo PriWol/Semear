@@ -72,8 +72,6 @@ export function iniciarApp(
   base: Omit<Contexto, 'ir' | 'atualizar' | 'avisar'>,
   rotas: Rota[],
   naoEncontrada: FabricaPagina,
-  /** roda depois de cada página (ex.: atualizar a faixa do exemplo, #39) */
-  depoisDeRenderizar?: (ctx: Contexto) => Promise<void>,
 ): Contexto {
   const aviso = document.getElementById('aviso');
   let timer: number | undefined;
@@ -146,13 +144,6 @@ export function iniciarApp(
         <p>${erro instanceof Error ? erro.message : String(erro)}</p>
         <p><a href="#/">Voltar ao início</a></p>
       </div>`.valor;
-    }
-    // Fora do try: um erro só na faixa do exemplo não pode trocar uma página já montada pela tela de erro,
-    // e a faixa também vale quando a página dá erro ou redireciona.
-    try {
-      await depoisDeRenderizar?.(ctx);
-    } catch (erro) {
-      console.error(erro);
     }
   }
 

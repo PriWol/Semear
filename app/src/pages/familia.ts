@@ -3,7 +3,6 @@ import { lerFormulario, lista } from '../ui/app';
 import { html, textoRico } from '../ui/html';
 import { carregarGuia } from '../conteudo';
 import { IDIOMAS, VERTENTES, type Familia, type Idioma, type Vertente } from '../domain/tipos';
-import { avisoExemplo, ligarAvisoExemplo } from '../ui/exemplo';
 import { familiaSemNome } from '../domain/pendencias';
 import { camposAlterados } from '../domain/campos';
 
@@ -31,12 +30,11 @@ export const paginaFamilia: FabricaPagina = async (ctx) => {
   return {
     titulo: 'Família',
     conteudo: html` <h1>${primeiraVez ? 'Vamos conhecer sua família' : 'Família'}</h1>
-      ${atual?.exemplo ? avisoExemplo() : ''}
       ${
         atual && familiaSemNome(atual)
           ? html`<p class="alerta" id="pendencia-nome" role="note">
               <b>Falta o seu nome.</b> Escreva como quer ser chamada ou chamado: ele aparece no
-              Início. Os dados fictícios do exemplo já saíram.
+              Início.
             </p>`
           : ''
       }
@@ -121,7 +119,6 @@ export const paginaFamilia: FabricaPagina = async (ctx) => {
       </aside>
       </div>`,
     montar(raiz) {
-      ligarAvisoExemplo(raiz, ctx);
       raiz
         .querySelector<HTMLFormElement>('#form-familia')
         ?.addEventListener('submit', async (ev) => {

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { semearComExemplo } from './dados-exemplo';
 
 // Largura da página no computador (#176, opção B): o conteúdo acompanha a janela até o teto de
 // --s-largura-app (100rem = 1600 px) e o texto corrido continua com ~65 caracteres por linha.
@@ -21,9 +22,7 @@ const TELAS: { nome: string; rota: string }[] = [
 
 async function comExemplo(page: Page, largura: number) {
   await page.setViewportSize({ width: largura, height: 900 });
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Explorar com uma família de exemplo' }).click();
-  await expect(page.getByRole('heading', { name: 'Olá, Marina!' })).toBeVisible();
+  await semearComExemplo(page);
 }
 
 /** Largura de `65ch` na fonte do elemento, medida com uma sonda invisível. */

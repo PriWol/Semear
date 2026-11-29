@@ -19,9 +19,12 @@ import { LIMITES_BACKUP, problemaDeCoerencia, problemaDeQuantidade } from '../do
 import { horaValida } from '../domain/lembretes';
 import { ehLetra } from '../domain/letra';
 import { DIAS, type PlanoSemana } from '../domain/semana';
-import { EDUCADOR_EXEMPLO, type DadosExemplo } from '../domain/exemplo';
 
 export const VERSAO_BACKUP = 1;
+
+/** Recusa de cópias feitas com a antiga família de exemplo (ADR 0040). */
+export const MENSAGEM_COPIA_DE_EXEMPLO =
+  'Esta cópia vem da antiga família de exemplo e não pode ser importada.';
 
 // O evento do histórico mora no domínio (tipos.ts); reexportado aqui para quem já importava daqui.
 export type { EventoMarco };
@@ -94,14 +97,6 @@ export interface Repositorio {
   /** substitui todos os dados pelos do backup */
   importar(backup: Backup): Promise<void>;
   apagarTudo(): Promise<void>;
-
-  /** grava a família de exemplo (#39); recusa se já existe uma família no aparelho */
-  carregarExemplo(dados: DadosExemplo): Promise<void>;
-  /**
-   * remove SÓ os registros marcados como exemplo: o que a pessoa cadastrou continua no aparelho.
-   * Se ela cadastrou crianças, a família é mantida (sem o marcador) para elas não ficarem órfãs.
-   */
-  apagarExemplo(): Promise<{ familiaMantida: boolean }>;
 }
 
 interface Esquema extends DBSchema {
@@ -371,81 +366,6 @@ function criarRepositorio(db: IDBPDatabase<Esquema>, agora: () => Date): Reposit
       await Promise.all(LOJAS.map((l) => tx.objectStore(l).clear()));
       await tx.done;
     },
-
-    async carregarExemplo(dados) {
-      const tx = db.transaction(LOJAS, 'readwrite');
-      // A checagem fica dentro da transação: dois toques seguidos não gravam o exemplo duas vezes.
-      if (lerFamilia(await tx.objectStore('config').get(CHAVE_FAMILIA))) {
-        tx.done.catch(() => undefined); // o abort abaixo rejeita tx.done de propósito
-        tx.abort();
-        throw new Error('Já existe uma família neste aparelho: o exemplo não foi carregado.');
-      }
-      await tx.objectStore('config').put(dados.familia, CHAVE_FAMILIA);
-      for (const c of dados.criancas) await tx.objectStore('criancas').put(c);
-      for (const e of dados.estados) {
-        await tx.objectStore('estados').put(e);
-        for (const [chave, registro] of Object.entries(e.estados)) {
-          await tx.objectStore('historico').add({ criancaId: e.criancaId, chave, registro });
-        }
-      }
-      for (const s of dados.sessoes) await tx.objectStore('sessoes').put(s);
-      // Depois dos eventos do posicionamento: a ordem do histórico é o que o selo "parece pronto" lê.
-      for (const h of dados.historico) await tx.objectStore('historico').add(h);
-      await tx.done;
-    },
-
-    async apagarExemplo() {
-      let familiaMantida = false;
-      const tx = db.transaction(LOJAS, 'readwrite');
-      // Nunca clear(): uma criança real cadastrada durante o exemplo não tem o marcador e fica.
-      const doExemplo = (await tx.objectStore('criancas').getAll()).filter((c) => c.exemplo);
-      for (const c of doExemplo) {
-        await tx.objectStore('criancas').delete(c.id);
-        await tx.objectStore('estados').delete(c.id);
-        for (const loja of ['historico', 'sessoes', 'planos'] as const) {
-          let cursor = await tx.objectStore(loja).index('porCrianca').openCursor(c.id);
-          while (cursor) {
-            await cursor.delete();
-            cursor = await cursor.continue();
-          }
-        }
-      }
-      const sessoesDoExemplo = new Set<string>();
-      let cursor = await tx.objectStore('sessoes').openCursor();
-      while (cursor) {
-        if (cursor.value.exemplo) {
-          sessoesDoExemplo.add(cursor.value.id);
-          await cursor.delete();
-        }
-        cursor = await cursor.continue();
-      }
-      // As observações das sessões do exemplo saem junto (#11), nunca as de sessões reais.
-      let evento = await tx.objectStore('historico').openCursor();
-      while (evento) {
-        const sessaoId = evento.value.sessaoId;
-        if (sessaoId !== undefined && sessoesDoExemplo.has(sessaoId)) await evento.delete();
-        evento = await evento.continue();
-      }
-      const familia = lerFamilia(await tx.objectStore('config').get(CHAVE_FAMILIA));
-      if (familia?.exemplo) {
-        // Sobrou criança que a pessoa cadastrou? Então a família passa a ser dela: apagar a família
-        // deixaria essas crianças órfãs (invisíveis na tela). Ela fica, sem o marcador.
-        const restaram = (await tx.objectStore('criancas').count()) > 0;
-        if (restaram) {
-          const real: Familia = { ...familia };
-          delete real.exemplo;
-          // D12 (ADR 0013, adendo): o nome fictício não passa a ser o da família de verdade. Se a pessoa já
-          // trocou o nome durante o exemplo, ele fica; só o "Marina" de fábrica é zerado.
-          if (real.educador === EDUCADOR_EXEMPLO) real.educador = '';
-          await tx.objectStore('config').put(real, CHAVE_FAMILIA);
-          familiaMantida = true;
-        } else {
-          await tx.objectStore('config').delete(CHAVE_FAMILIA);
-        }
-      }
-      await tx.done;
-      return { familiaMantida };
-    },
   };
 }
 
@@ -465,8 +385,6 @@ export function validarBackup(dado: unknown, hoje: Date = new Date()): asserts d
   const ehVertente = (v: unknown) => (VERTENTES as readonly unknown[]).includes(v);
   const ehIdioma = (v: unknown) => ehTexto(v) && Object.hasOwn(IDIOMAS, v);
   const ehData = (v: unknown) => ehTexto(v) && dataValida(v);
-  // O marcador do exemplo só pode faltar ou ser true (#39).
-  const marcadorOk = (v: Record<string, unknown>) => v.exemplo === undefined || v.exemplo === true;
   const ehLembrete = (v: unknown) =>
     ehObjeto(v) &&
     typeof v.ativo === 'boolean' &&
@@ -536,19 +454,17 @@ export function validarBackup(dado: unknown, hoje: Date = new Date()): asserts d
       !listaDe(f.inspiracoes, ehVertente) ||
       !listaDe(f.idiomasEducador, ehIdioma) ||
       !ehTexto(f.criadaEm) ||
-      !(f.lembrete === undefined || ehLembrete(f.lembrete)) ||
-      !marcadorOk(f)
+      !(f.lembrete === undefined || ehLembrete(f.lembrete))
     ) {
       falha('dados da família incompletos ou desconhecidos');
     }
   }
-  // Registros de exemplo só fazem sentido junto da família de exemplo: sem ela, a faixa "Apagar exemplo"
-  // não aparece e Ana e Theo ficariam misturados aos dados reais, sem como apagá-los em bloco.
-  const familiaDeExemplo = ehObjeto(f) && f.exemplo === true;
-  const temExemplo = [...(b.criancas as unknown[]), ...(b.sessoes as unknown[])].some(
-    (r) => ehObjeto(r) && r.exemplo === true,
-  );
-  if (temExemplo && !familiaDeExemplo) falha('registros de exemplo sem a família de exemplo');
+  // ADR 0040: a família de exemplo saiu do app. Uma cópia feita enquanto ela existia traz o marcador `exemplo`
+  // em algum registro; recusamos com uma mensagem clara em vez de aceitar ou tirar o campo em silêncio.
+  const registros = [f, ...(b.criancas as unknown[]), ...(b.sessoes as unknown[])];
+  if (registros.some((r) => ehObjeto(r) && 'exemplo' in r)) {
+    throw new Error(MENSAGEM_COPIA_DE_EXEMPLO);
+  }
   for (const c of b.criancas as unknown[]) {
     if (!ehObjeto(c) || !ehTexto(c.id) || !ehTexto(c.nome)) falha('criança sem id ou nome');
     const cr = c as Record<string, unknown>;
@@ -562,7 +478,6 @@ export function validarBackup(dado: unknown, hoje: Date = new Date()): asserts d
     }
     if (cr.letra !== null && !ehLetra(cr.letra)) falha(`letra desconhecida (${String(cr.nome)})`);
     if (!listaDe(cr.trilhas, ehIdioma)) falha(`línguas desconhecidas (${String(cr.nome)})`);
-    if (!marcadorOk(cr)) falha(`marcador de exemplo inválido (${String(cr.nome)})`);
     if (cr.rotina !== undefined && !ehRotina(cr.rotina))
       falha(`rotina inválida (${String(cr.nome)})`);
   }
@@ -598,7 +513,6 @@ export function validarBackup(dado: unknown, hoje: Date = new Date()): asserts d
       !listaDe(s.atividadeIds, ehTexto) ||
       !(s.livroId === null || ehTexto(s.livroId)) ||
       !(s.tipo === undefined || s.tipo === 'avulsa') ||
-      !marcadorOk(s) ||
       // Campos do registro (#11): opcionais, então backups anteriores continuam valendo.
       !(s.registradaEm === undefined || ehInstante(s.registradaEm)) ||
       !(s.duracaoReal === undefined || ehDuracaoReal(s.duracaoReal)) ||

@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../src/conteudo';
 import { criarIndice } from '../src/domain/conteudo';
-import { criarExemplo } from '../src/domain/exemplo';
 import {
   montarRegistro,
   observacoesDaSessao,
@@ -9,14 +8,15 @@ import {
   sessaoRegistrada,
 } from '../src/domain/registro';
 import { abrirRepositorio, validarBackup, type Repositorio } from '../src/dados/repositorio';
-import { AGORA, crianca } from './fabricas';
+import { AGORA } from './fabricas';
+import { criarFamiliaDeTeste, semearFamiliaDeTeste } from './suporte/familia-teste';
 
-// Família de exemplo com registro de sessão (#11, ADR 0013): conteúdo REAL, como em tests/exemplo.test.ts.
+// Família de teste com registro de sessão (#11, ADR 0040): conteúdo REAL, como em tests/familia-teste.test.ts.
 const idx = criarIndice(carregarConteudo());
 const HOJE = new Date(2026, 9, 14, 12);
 
-describe('família de exemplo: sessões registradas e uma por registrar', () => {
-  const d = criarExemplo(idx, HOJE);
+describe('família de teste: sessões registradas e uma por registrar', () => {
+  const d = criarFamiliaDeTeste(idx, HOJE);
   const registradas = d.sessoes.filter((s) => sessaoRegistrada(s));
   const abertas = d.sessoes.filter((s) => !sessaoRegistrada(s));
 
@@ -41,7 +41,7 @@ describe('família de exemplo: sessões registradas e uma por registrar', () => 
     for (const e of d.historico) expect(idx.marco(e.chave)).toBeDefined();
   });
 
-  it('o registro não muda o estado de nenhum marco do exemplo (§5.2)', () => {
+  it('o registro não muda o estado de nenhum marco da família de teste (§5.2)', () => {
     for (const { estados } of d.estados) {
       expect(Object.values(estados).every((r) => r.origem === 'posicionamento')).toBe(true);
     }
@@ -71,15 +71,15 @@ describe('família de exemplo: sessões registradas e uma por registrar', () => 
   });
 });
 
-describe('repositório: o registro do exemplo', () => {
+describe('repositório: o registro da família de teste', () => {
   let repo: Repositorio;
   let k = 0;
   beforeEach(async () => {
-    repo = await abrirRepositorio(`exemplo-registro-${++k}`);
+    repo = await abrirRepositorio(`familia-teste-registro-${++k}`);
   });
 
-  it('carregar grava as observações depois do posicionamento, na ordem que o selo lê', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, HOJE));
+  it('semear grava as observações depois do posicionamento, na ordem que o selo lê', async () => {
+    await semearFamiliaDeTeste(repo, criarFamiliaDeTeste(idx, HOJE));
     const h = await repo.historico('exemplo-ana');
     const primeiraDeSessao = h.findIndex((e) => e.registro.origem === 'sessao');
     expect(primeiraDeSessao).toBeGreaterThan(0);
@@ -89,49 +89,8 @@ describe('repositório: o registro do exemplo', () => {
     );
   });
 
-  it('"Apagar exemplo" remove também as observações, mesmo as de uma sessão registrada depois', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, HOJE));
-    const aberta = (await repo.sessoes('exemplo-ana')).find((s) => !sessaoRegistrada(s))!;
-    const ficha = observacoesDaSessao(aberta, idx);
-    const r = montarRegistro(
-      aberta,
-      ficha,
-      { estados: Object.fromEntries(ficha.map((o) => [o.chave, 'consolidado'])) },
-      HOJE.toISOString(),
-    );
-    await repo.registrarSessao(r.sessao, r.eventos);
-    await repo.apagarExemplo();
-    expect((await repo.exportar(AGORA)).historico).toEqual([]);
-  });
-
-  it('"Apagar exemplo" não toca nas observações de uma sessão real', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, HOJE));
-    await repo.salvarCrianca(crianca({ id: 'real', nome: 'Lia' }));
-    await repo.salvarSessao({
-      id: 's-real',
-      codigo: 'S-1014-L1',
-      criancaId: 'real',
-      criadaEm: AGORA,
-      duracaoMin: 20,
-      foco: 'equilibrado',
-      atividadeIds: [],
-      livroId: null,
-      registradaEm: AGORA,
-    });
-    const obs = {
-      criancaId: 'real',
-      chave: 'LG.FON.01',
-      sessaoId: 's-real',
-      registro: { estado: 'consolidado' as const, atualizadoEm: AGORA, origem: 'sessao' as const },
-    };
-    await repo.registrarSessao((await repo.sessao('s-real'))!, [obs]);
-    await repo.apagarExemplo();
-    expect(await repo.historico('real')).toEqual([obs]);
-    expect((await repo.exportar(AGORA)).historico).toEqual([obs]);
-  });
-
-  it('o backup do exemplo com as observações continua válido', async () => {
-    await repo.carregarExemplo(criarExemplo(idx, HOJE));
+  it('o backup da família de teste com as observações continua válido', async () => {
+    await semearFamiliaDeTeste(repo, criarFamiliaDeTeste(idx, HOJE));
     const arquivo: unknown = JSON.parse(JSON.stringify(await repo.exportar(AGORA)));
     expect(() => validarBackup(arquivo)).not.toThrow();
   });

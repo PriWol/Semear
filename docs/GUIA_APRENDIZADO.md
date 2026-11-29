@@ -158,6 +158,12 @@ com idade típica mais de 1,5 ano acima da criança) só avisa, não bloqueia. (
 
 ## 3. Qualidade: testes e automação
 
+### Dados fictícios só nos testes
+O app já teve uma "família de exemplo" (ADR 0013); a dona decidiu tirá-la (ADR 0040). Os testes ainda precisam de uma
+família pronta, então ela vive em `app/tests/suporte/`, **fora de `src/`**: o que está em `src/` vai para o site
+publicado, o que está em `tests/` não. O e2e a entrega ao app como uma cópia de segurança de teste, pelo mesmo caminho
+que uma pessoa usaria (Ajustes, "Trazer uma cópia guardada"), então a validação de importação roda de verdade.
+
 ### Pirâmide de testes
 | Nível | O que testa | Quantos | Velocidade | Ferramenta |
 |---|---|---|---|---|

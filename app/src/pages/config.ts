@@ -20,7 +20,6 @@ import { VERSAO } from '../versao';
 import { numeroCurto } from '../ui/versao';
 import { CREDITO_GRAVURAS } from '../gravuras';
 import { abrirDialogo, paragrafo } from '../ui/dialogo';
-import { sairDoExemplo } from '../ui/exemplo';
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
@@ -239,22 +238,8 @@ export const paginaConfig: FabricaPagina = async (ctx) => {
         <section class="cartao ajustes-cuidado" aria-labelledby="aj-cuidado">
           <h2 id="aj-cuidado">Cuidado</h2>
           <p>
-            Estas ações não têm volta. Antes, guarde uma cópia dos seus dados. Há duas: uma tira só a
-            família de exemplo; a outra tira tudo.
+            Esta ação não tem volta. Antes, guarde uma cópia dos seus dados.
           </p>
-          ${
-            familia?.exemplo
-              ? html`<div class="ajustes-acao">
-                <p>
-                  <b>Apagar o exemplo</b> remove só a família de exemplo e as sessões dela. O que você
-                  cadastrou fica.
-                </p>
-                <button class="botao perigo" type="button" id="apagar-exemplo-ajustes">
-                  Apagar o exemplo
-                </button>
-              </div>`
-              : ''
-          }
           <div class="ajustes-acao">
             <p>
               <b>Apagar todos os dados</b> remove a família, as crianças, as sessões e os avisos deste
@@ -372,23 +357,6 @@ export const paginaConfig: FabricaPagina = async (ctx) => {
             ctx.avisar('Aviso salvo.');
           }
         });
-
-      raiz.querySelector('#apagar-exemplo-ajustes')?.addEventListener('click', () =>
-        // Confirmação simples: o que a pessoa cadastrou continua (ADR 0013).
-        sairDoExemplo(ctx, '/', async () => {
-          const escolha = await abrirDialogo({
-            titulo: 'Apagar o exemplo?',
-            texto: paragrafo(
-              'Saem a família de exemplo, a Ana, o Theo e as sessões deles. O que você cadastrou continua neste aparelho.',
-            ),
-            botoes: [
-              { valor: 'apagar', rotulo: 'Apagar o exemplo', tipo: 'perigo' },
-              { valor: 'cancelar', rotulo: 'Cancelar', tipo: 'neutro' },
-            ],
-          });
-          return escolha === 'apagar';
-        }),
-      );
 
       raiz.querySelector('#apagar')?.addEventListener('click', async () => {
         let guardou = false;

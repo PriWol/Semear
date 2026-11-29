@@ -6,7 +6,6 @@ import { idadeEmAnos, MENSAGEM_NASCIMENTO, problemaDeNascimento } from '../domai
 import { camposAlterados } from '../domain/campos';
 import { ehLetra } from '../domain/letra';
 import { letraPadrao, NOME_LETRA } from '../domain/letra';
-import { avisoExemplo, ligarAvisoExemplo } from '../ui/exemplo';
 import { abrirDialogo } from '../ui/dialogo';
 import { baixarArquivo } from './sessao';
 
@@ -40,7 +39,6 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
   return {
     titulo: existente ? c.nome : 'Nova criança',
     conteudo: html` <h1>${existente ? `Editar ${c.nome}` : 'Adicionar criança'}</h1>
-      ${familia.exemplo ? avisoExemplo() : ''}
       <form class="cartao formulario formulario-colunas" id="form-crianca">
         <label
           >Nome <input name="nome" required maxlength="40" pattern=".*\\S.*" value="${c.nome}"
@@ -100,7 +98,6 @@ export const paginaCrianca: FabricaPagina = async (ctx, params) => {
         </div>
       </form>`,
     montar(raiz) {
-      ligarAvisoExemplo(raiz, ctx);
       const campoNascimento = raiz.querySelector<HTMLInputElement>('[name=nascimento]');
       const avisoFaixa = raiz.querySelector<HTMLElement>('#aviso-faixa');
       const erroNascimento = raiz.querySelector<HTMLElement>('#erro-nascimento');

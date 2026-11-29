@@ -27,14 +27,6 @@ describe('gravação por campos alterados', () => {
     expect(final?.lembrete).toEqual({ ativo: true, hora: '07:30', incluirNome: false });
   });
 
-  it('a aba que ficou aberta não devolve o marcador de exemplo apagado pela outra', async () => {
-    await abaA.salvarFamilia(familia({ exemplo: true }));
-    await abaA.salvarCrianca(crianca({ id: 'real' }));
-    await abaB.apagarExemplo(); // família mantida, sem marcador
-    await abaA.atualizarFamilia({ educador: 'Priscila' });
-    expect((await abaB.familia())?.exemplo).toBeUndefined();
-  });
-
   it('atualizarFamilia sem família no aparelho recusa em vez de criar uma incompleta', async () => {
     await expect(abaA.atualizarFamilia({ educador: 'X' })).rejects.toThrow(/família/);
     expect(await abaA.familia()).toBeNull();

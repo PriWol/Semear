@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VERSAO_BACKUP, type Backup } from '../src/dados/repositorio';
 import { criarIndice, type IndiceConteudo } from '../src/domain/conteudo';
-import { criarExemplo } from '../src/domain/exemplo';
+import { criarFamiliaDeTeste } from '../tests/suporte/familia-teste';
 import { estaPublicavel } from '../src/domain/revisao';
 import type {
   Atividade,
@@ -53,7 +53,7 @@ async function indiceDoConteudo(): Promise<IndiceConteudo> {
 
 /** Cópia de segurança (formato do app) com a família Marina: Ana de 5 anos, Theo de 7, 3 sessões (1 por registrar). */
 export async function copiaDeExemplo(quando: Date): Promise<Backup> {
-  const dados = criarExemplo(await indiceDoConteudo(), quando);
+  const dados = criarFamiliaDeTeste(await indiceDoConteudo(), quando);
   return {
     app: 'semear',
     versao: VERSAO_BACKUP,
@@ -62,7 +62,7 @@ export async function copiaDeExemplo(quando: Date): Promise<Backup> {
     criancas: dados.criancas,
     estados: dados.estados,
     // Primeiro o posicionamento de cada marco, depois as observações das sessões registradas: a ordem do
-    // histórico é o que o selo "parece pronto" lê (mesma ordem que `carregarExemplo` grava).
+    // histórico é o que o selo "parece pronto" lê (mesma ordem de `semearFamiliaDeTeste`).
     historico: [
       ...dados.estados.flatMap((e) =>
         Object.entries(e.estados).map(([chave, registro]) => ({
