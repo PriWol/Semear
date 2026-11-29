@@ -83,6 +83,10 @@ jobs:
             echo "::warning::Prévia não configurada (faltam CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID ou a variável CLOUDFLARE_PROJETO)."
             exit 0
           fi
+          # Confere o formato SEM imprimir o valor: um segredo colado errado (ex.: o comando "curl" do Cloudflare, que
+          # leva o token junto) nunca pode aparecer no log público. A mensagem diz só qual campo está errado.
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]] || { echo "::error::CLOUDFLARE_ACCOUNT_ID não parece um Account ID (32 letras e números, sem espaço). Corrija o segredo no Environment previa."; exit 1; }
+          [[ "$CLOUDFLARE_API_TOKEN" =~ ^[A-Za-z0-9_-]{20,}$ ]] || { echo "::error::CLOUDFLARE_API_TOKEN não parece um token (só o código do token, sem espaço nem comando). Corrija o segredo no Environment previa."; exit 1; }
           # Os valores vêm de segredo/variável do repositório; o número do PR é inteiro vindo do evento.
           [[ "$PR" =~ ^[0-9]+$ ]] || { echo "::error::número de PR inválido"; exit 1; }
           [[ "$PROJETO" =~ ^[a-z0-9-]+$ ]] || { echo "::error::nome de projeto inválido"; exit 1; }
