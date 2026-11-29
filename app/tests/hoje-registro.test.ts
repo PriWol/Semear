@@ -222,3 +222,53 @@ describe('repositório: desfazerRegistro (só o registro recém-feito)', () => {
     expect(await repo.sessao('s1')).toBeNull();
   });
 });
+
+// Estória #174: sequência de registros e estado do marco (ADR 0030).
+describe('repositório: vários registros em sequência (#174)', () => {
+  let repo: Repositorio;
+  let n = 0;
+  beforeEach(async () => {
+    repo = await abrirRepositorio(`desfazer-seq-${++n}`);
+    await repo.salvarCrianca(crianca());
+    await repo.salvarSessao(sessao());
+  });
+
+  const registrar = async (agora: string, estado: 'em-desenvolvimento' | 'consolidado') => {
+    const anteriores = observacoesRegistradas('s1', await repo.historico('c1'));
+    const atual = (await repo.sessao('s1'))!;
+    const r = montarRegistro(
+      atual,
+      ficha,
+      { estados: { [ficha[0]!.chave]: estado } },
+      agora,
+      anteriores,
+    );
+    await repo.registrarSessao(r.sessao, r.eventos);
+    return { anterior: atual, registradaEm: agora };
+  };
+
+  it('desfazer o 3º registro devolve a sessão já registrada do 2º e mantém as observações dos dois primeiros', async () => {
+    await registrar('2026-10-15T09:00:00.000Z', 'em-desenvolvimento');
+    await registrar('2026-10-15T09:30:00.000Z', 'consolidado');
+    const terceiro = await registrar('2026-10-15T10:00:00.000Z', 'em-desenvolvimento');
+    expect(terceiro.anterior.registradaEm).toBe('2026-10-15T09:30:00.000Z');
+    expect(await repo.desfazerRegistro(terceiro.anterior, terceiro.registradaEm)).toBe(true);
+    expect((await repo.sessao('s1'))?.registradaEm).toBe('2026-10-15T09:30:00.000Z');
+    expect((await repo.historico('c1')).map((e) => e.registro.estado)).toEqual([
+      'em-desenvolvimento',
+      'consolidado',
+    ]);
+  });
+
+  it('registrar, substituir e desfazer nunca mudam o estado do marco', async () => {
+    const marcoId = ficha[0]!.marcoId;
+    const antes = await repo.estados('c1');
+    await registrar('2026-10-15T09:00:00.000Z', 'consolidado');
+    expect(await repo.estados('c1')).toEqual(antes);
+    const segundo = await registrar('2026-10-15T09:30:00.000Z', 'em-desenvolvimento');
+    expect(await repo.estados('c1')).toEqual(antes);
+    await repo.desfazerRegistro(segundo.anterior, segundo.registradaEm);
+    expect(await repo.estados('c1')).toEqual(antes);
+    expect((await repo.estados('c1'))[marcoId]).toBeUndefined();
+  });
+});

@@ -3,11 +3,12 @@ import { abrirRepositorio, type Repositorio } from '../src/dados/repositorio';
 import type { Contexto } from '../src/ui/app';
 import { paginaRegistrarBusca } from '../src/pages/registrar-busca';
 import { paginaSessaoRegistrar } from '../src/pages/sessao-registrar';
+import { paginaInicio } from '../src/pages/inicio';
 import { paginaJornada } from '../src/pages/jornada';
 import { paginaPrivacidade } from '../src/pages/privacidade';
 import { montarRegistro, observacoesDaSessao } from '../src/domain/registro';
 import type { Sessao } from '../src/domain/tipos';
-import { AGORA, crianca, familia, indiceBase } from './fabricas';
+import { AGORA, crianca, ESTADOS_NEUTROS, familia, indiceBase } from './fabricas';
 
 // As telas de registro (#11) desenhadas a partir de um banco de verdade (IndexedDB simulado).
 const idx = indiceBase();
@@ -250,4 +251,61 @@ describe('privacidade', () => {
     expect(conteudo.valor).toContain('anotações de texto livre');
     expect(conteudo.valor).toContain('as anotações que você escreveu nas sessões');
   });
+});
+
+// Estória #174: o cartão "Hoje com X" do Início nos casos de borda, com o repositório de verdade.
+describe('Início: "Hoje com X" sem sugestão, sem sessões e nas pontas da faixa', () => {
+  // Criança já posicionada: sem posição o conteúdo mínimo não propõe nada, e o caso "sem sugestão" não
+  // distinguiria "sem atividades" de "ainda sem posição".
+  beforeEach(async () => {
+    await repo.atualizarEstados('c1', ESTADOS_NEUTROS);
+  });
+  const inicio = async (conteudo = idx) =>
+    (await paginaInicio({ ...ctx(), idx: conteudo }, {})).conteudo.valor;
+
+  it('sem sugestão (nenhuma atividade): só "Preparar sessão", sem botão de hoje nem lista vazia', async () => {
+    await repo.salvarSessao(sessao('s1', 14));
+    const h = await inicio(indiceBase({ atividades: [] }));
+    expect(h).toContain('Hoje com Ana');
+    expect(h).toContain('href="#/sessao/nova?crianca=c1"');
+    expect(h).toContain('aria-label="Preparar sessão de Ana"');
+    expect(h).not.toContain('id="preparar-hoje"');
+    expect(h).not.toContain('Preparar sessão de hoje');
+    expect(h).not.toContain('hoje-sugestao');
+    expect(h).not.toContain('Sugestão de hoje');
+  });
+
+  it('com sugestão, o botão de hoje e a lista aparecem (contraprova do caso sem sugestão)', async () => {
+    await repo.salvarSessao(sessao('s1', 14));
+    const h = await inicio();
+    expect(h).toContain('id="preparar-hoje"');
+    expect(h).toContain('Sugestão de hoje · cerca de');
+  });
+
+  it('sem nenhuma sessão, a primeira criança já é a de hoje', async () => {
+    const h = await inicio();
+    expect(h).toContain('Hoje com Ana');
+    expect(h).toContain('data-crianca="c1"');
+  });
+
+  it('com sessão só de criança removida, cai na primeira criança', async () => {
+    await repo.salvarSessao(sessao('s1', 14, { criancaId: 'fantasma' }));
+    expect(await inicio()).toContain('Hoje com Ana');
+  });
+
+  it.each([2, 8])(
+    'criança de %i anos: cartão de hoje com a idade certa e uma ação principal',
+    async (anos) => {
+      const nascimento = new Date(Date.parse(AGORA));
+      nascimento.setUTCFullYear(nascimento.getUTCFullYear() - anos);
+      await repo.salvarCrianca(
+        crianca({ id: 'c1', nome: 'Ana', nascimento: nascimento.toISOString().slice(0, 10) }),
+      );
+      await repo.salvarSessao(sessao('s1', 14));
+      const h = await inicio();
+      expect(h).toContain('Hoje com Ana');
+      expect(h).toContain(`${anos} anos`);
+      expect(h).toMatch(/id="preparar-hoje"|aria-label="Preparar sessão de Ana"/);
+    },
+  );
 });
