@@ -13,6 +13,8 @@ on:
   issues:
     types: [labeled]
   # Comandos da dona nos comentários: `/ideia` (PM) e `/aprovar` (desenvolvimento). Só ela, só em issue (não em PR).
+  # Aprovação solta (retro #194): o comentário INTEIRO sendo "aprovada", "aprovado" ou "aprovo", em estória com o rótulo
+  # `aguardando-aprovacao`, vale como `/aprovar`. Comparação exata do texto, sem interpretar frase: comentário longo nunca vira comando.
   issue_comment:
     types: [created]
 
@@ -61,7 +63,10 @@ jobs:
       (github.event_name == 'issues' && github.event.label.name == 'aprovada' && github.event.sender.type != 'Bot') ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request == null &&
        github.event.comment.user.login == github.repository_owner && github.event.comment.user.type == 'User' &&
-       github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/aprovar'))
+       github.event.comment.author_association == 'OWNER' &&
+       (startsWith(github.event.comment.body, '/aprovar') ||
+        (contains(github.event.issue.labels.*.name, 'aguardando-aprovacao') &&
+         contains(fromJSON('["aprovada","aprovado","aprovo","aprovada\n","aprovado\n","aprovo\n","aprovada\r\n","aprovado\r\n","aprovo\r\n"]'), github.event.comment.body)))))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
