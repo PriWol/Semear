@@ -8,13 +8,13 @@ Agentes em `.claude/agents/`. O quadro é o GitHub Projects "Semear: fila da don
 |---|---|---|---|
 | 1 | **Backlog** | **Você** | Problema descrito no modelo do formulário "Problema" |
 | 2 | **Detalhando** | PM | Estória com problema, critérios de aceite e **Como testar** |
-| 3 | **Aprovar estória** | **Você** | Você aprova (rótulo `aprovada`) ou devolve com comentário |
+| 3 | **Aprovar estória** | **Você** | Estória `ui` vem com **mock** (celular e desktop, até 2 opções). Você aprova (rótulo `aprovada`, ou comenta só "aprovada") ou devolve com comentário |
 | 4 | **Em desenvolvimento** | Dev A/B, Designer, QA, Curador, Segurança | PR revisado, e2e verde, plano e testes feitos |
-| 5 | **Pergunta para você** | **Você** | Você responde; o cartão volta à coluna 4 |
+| 5 | **Pergunta para você** | **Você** | Pergunta com opções A/B/C, a recomendação do time e prazo de 3 dias. Você responde; o cartão volta à coluna 4 |
 | 6 | **Testando** | QA | Relatório com a prova de cada critério |
 | 7 | **Aprovar entrega** | **Você** | Você confere critérios, prints, vídeos e relatório |
-| 8 | **Pronto para mesclar** | **Você** | Você mescla o PR |
-| 9 | **Em produção** | **Você** | Você confere o site publicado e conclui |
+| 8 | **Pronto para mesclar** | Time (automático) | O time mescla quando as condições da regra 6 valem; sai da sua fila (retro #194) |
+| 9 | **Em produção** | Time (automático) | O time confere o site publicado e conclui |
 | | **Feito** | | |
 
 Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Curador, e a mescla é sua, como sempre.
@@ -29,11 +29,22 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
    do CI e, quando houver, print ou vídeo). Critério sem teste não passa na estória.
 4. Você devolve com um comentário; o agente responsável retoma dali e o cartão volta à coluna certa.
 5. Máximo de **3 cartões** em "Aprovar entrega". O resto espera em "Testando".
-6. **Mesclagem só sua.** O e2e ("Testes ponta a ponta") precisa estar verde para o cartão chegar a "Pronto para mesclar".
+6. **Mescla (retro #194, aprovada em 29/11).** Depois que você aprovou a estória, o time mescla o PR quando **todas** as condições
+   valem, conferidas de novo na hora de mesclar: CI verde, incluindo "Testes ponta a ponta"; os 4 revisores sem `bloqueado`; e a sua
+   aprovação da estória (rótulo `aprovada` ou `so-codigo`). **Push novo no PR anula a aprovação:** o time confere o diff antes de mesclar.
+   **Nunca mescla sozinho** (só com o seu OK no próprio PR): `.github/` (workflows, segredos, token), CSP, dependência nova, backup e
+   importação, `dados/` e ADR de decisão de produto.
 7. Depois de mesclar, o cartão vai para "Em produção". Se o site tiver problema, o cartão volta para "Em desenvolvimento" com o
    rollback do DevOps (reverter o merge) e a estória ganha o critério que faltou.
 8. Estória com rótulo `decisao`, quando a decisão for sua, fica em "Pergunta para você" e só fecha depois que a resposta
    estiver registrada na própria estória.
+9. **Mock antes do código (experimento 1).** Estória `ui` só vai a "Aprovar estória" com um desenho anexado ao cartão (print ou
+   protótipo em `prototipos/`, em celular e desktop, até 2 opções). O Designer produz o mock em "Detalhando".
+10. **Perguntas que você responde em uma linha (experimento 2).** Toda pergunta vem com opções A/B/C, a recomendação do time e o prazo
+    de 3 dias. As perguntas do dia saem juntas num resumo único. Passado o prazo sem resposta, **o time segue com a recomendação marcada**.
+    Exceção: saúde, privacidade e dados nunca andam sozinhos; esses esperam a sua resposta.
+11. **Aprovação por comentário.** Um comentário seu que seja só "aprovada", "aprovado" ou "aprovo", em estória que está em "Aprovar
+    estória", vale como `/aprovar`. Comentário com mais palavras não vale: o agente pergunta antes.
 
 ## Como o cartão se move (rótulos)
 | Rótulo na estória | Coluna |
@@ -135,7 +146,7 @@ Comandos que **disparam** agentes que escrevem (só ela, só em issue, no `ciclo
 | `/ideia` | O PM detalha a estória e a leva a "Aprovar estória" |
 | `/aprovar` | Começa o desenvolvimento (mesmo efeito do rótulo `aprovada`); não abre PR se já existir um para a estória |
 
-Mesclar continua sendo só dela.
+Mesclar segue a regra 6 do quadro (aprovação dela e CI verde; `.github/` e ADR de produto só com o OK dela no PR).
 
 ## Estória só de código (sem aprovação da dona)
 Decisão da dona em 28/11/2026: estória que mexe **só em código interno** não espera a aprovação dela (nem da estória, nem da entrega).
@@ -149,7 +160,7 @@ refatoração que não muda o que a família vê, documentação técnica.
 ou migração (`dados`); privacidade ou CSP; dependência nova; `.github/` (workflows, segredos, token); ADR de decisão de produto.
 Na dúvida, o PM trata como estória normal e pergunta.
 
-**Mescla (decisão da dona em 28/11/2026):** uma vez que ela aprovou a estória, o time pode mesclar o PR quando a CI e os revisores estiverem verdes. Estória "só código" não precisa de aprovação prévia. PR sem aprovação dela (conteúdo, dados, CSP, workflows, ADR de produto) continua só com ela (ADR 0038).
+**Mescla (decisão da dona em 29/11/2026):** estória "só código" não precisa de aprovação prévia; o time mescla o PR quando a CI e os revisores estão verdes (regra 6 do quadro). Quem toca a lista de "não é só código" acima segue a aprovação dela.
 
 ## Configuração única (ações suas no GitHub)
 1. Segredo `CLAUDE_CODE_OAUTH_TOKEN` (ou `ANTHROPIC_API_KEY`) em Settings → Secrets → Actions.
