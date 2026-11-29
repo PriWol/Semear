@@ -99,3 +99,10 @@ Opção 3, com estas regras:
   O prazo é conferido na tela e de novo no toque (`dentroDoPrazoDeDesfazer`); a sessão anterior fica só na memória da
   página, então recarregar ou sair encerra a janela. É a mesma exceção já aceita para excluir sessão (decisão 4 de
   20/11): evita observações de um toque errado ficarem no histórico e no backup.
+
+## Adendo (29/11/2026): registrar um dia do plano sem sessão prévia (estória #142, PRE-5)
+- **`registrarSessaoNova(sessao, eventos)`** grava a sessão e as observações numa única transação, para o caso de
+  "Registrar como foi" num dia do plano que ainda não tem sessão. A sessão vem de um rascunho em memória
+  (`rascunhoSessaoDoDia`), então cancelar não deixa sessão órfã. Recusa sessão que já existe (para corrigir vale
+  `registrarSessao`) e evento de outra sessão ou criança, abortando tudo. Como `registrarSessao`, **nunca abre a loja
+  `estados`**: só o pai muda o estado do marco.

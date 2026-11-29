@@ -77,6 +77,13 @@ export interface Repositorio {
    */
   registrarSessao(sessao: Sessao, eventos: EventoMarco[]): Promise<void>;
   /**
+   * Registra uma sessão que ainda não foi gravada (#142, "Registrar como foi" num dia do plano): sessão e
+   * observações entram numa única transação, então cancelar ou falhar não deixa sessão sem registro. Recusa
+   * sessão que já existe (para corrigir vale `registrarSessao`) e evento de outra sessão ou criança.
+   * NÃO toca em `estados` (ADR 0030).
+   */
+  registrarSessaoNova(sessao: Sessao, eventos: EventoMarco[]): Promise<void>;
+  /**
    * "Desfazer" logo depois de registrar (D20): devolve a sessão a `anterior` e remove SÓ as observações que
    * aquele registro acrescentou (as de `registradaEm`). Recusa (devolve false) se a sessão já não está como
    * aquele registro a deixou (registrada de novo em outra aba, ou removida): nunca apaga o que é mais novo.
@@ -268,6 +275,29 @@ function criarRepositorio(db: IDBPDatabase<Esquema>, agora: () => Date): Reposit
       } catch (erro) {
         // Como em importar: um erro dentro da transação não a desfaz sozinho; sem o abort, a sessão já
         // gravada ficaria sem as observações.
+        tx.done.catch(() => undefined); // o abort rejeita tx.done de propósito
+        try {
+          tx.abort();
+        } catch {
+          // a transação já terminou (abortada pelo próprio navegador)
+        }
+        throw erro;
+      }
+    },
+
+    async registrarSessaoNova(sessao, eventos) {
+      const tx = db.transaction(['sessoes', 'historico'], 'readwrite');
+      try {
+        if (await tx.objectStore('sessoes').get(sessao.id)) {
+          throw new Error('Esta sessão já existe: o registro não foi salvo.');
+        }
+        if (eventos.some((e) => e.sessaoId !== sessao.id || e.criancaId !== sessao.criancaId)) {
+          throw new Error('Há um evento que não pertence a esta sessão: o registro não foi salvo.');
+        }
+        await tx.objectStore('sessoes').add(sessao);
+        for (const e of eventos) await tx.objectStore('historico').add(e);
+        await tx.done;
+      } catch (erro) {
         tx.done.catch(() => undefined); // o abort rejeita tx.done de propósito
         try {
           tx.abort();

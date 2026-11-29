@@ -10,6 +10,7 @@ const CASOS = [
   { rota: '/semana/xxxx', titulo: 'Não encontramos essa criança' },
   { rota: '/sessao/xxxx', titulo: 'Não encontramos essa sessão' },
   { rota: '/sessao/xxxx/registrar', titulo: 'Não encontramos essa sessão' },
+  { rota: '/semana/xxxx/dia/seg/registrar', titulo: 'Não encontramos essa criança' },
 ];
 
 for (const { rota, titulo } of CASOS) {
