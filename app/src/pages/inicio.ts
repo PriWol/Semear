@@ -284,7 +284,8 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
                   </a>
                 </li>`;
               })}
-            </ul>`
+            </ul>
+            <p><a class="link-discreto" href="#/sessoes">Ver todas as sessões</a></p>`
           : html`<p class="nota">Nenhuma sessão ainda. Prepare a primeira!</p>`
       }
     `,

@@ -1,7 +1,7 @@
 import type { FabricaPagina } from '../ui/app';
 import { html } from '../ui/html';
 import { acharSessaoPorCodigo, sessaoRegistrada, ultimasSessoes } from '../domain/registro';
-import { dataCurta, ROTULO_FEITA } from '../ui/rotulos';
+import { dataCurta, ROTULO_FALTA_REGISTRAR, ROTULO_FEITA } from '../ui/rotulos';
 
 /** Quantas sessões recentes a busca mostra como atalho. */
 const ATALHOS = 6;
@@ -67,12 +67,13 @@ export const paginaRegistrarBusca: FabricaPagina = async (ctx, params) => {
               ${
                 sessaoRegistrada(s)
                   ? html`<span class="selo-feita">${ROTULO_FEITA}</span>`
-                  : html`<span class="reg-pendente">Para registrar</span>`
+                  : html`<span class="reg-pendente">${ROTULO_FALTA_REGISTRAR}</span>`
               }
             </a>
           </li>`;
         })}
       </ul>
+      <p><a class="link-discreto" href="#/sessoes">Ver todas as sessões</a></p>
     `,
     montar(raiz) {
       const form = raiz.querySelector<HTMLFormElement>('#form-busca');

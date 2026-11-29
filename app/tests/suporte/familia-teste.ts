@@ -105,7 +105,7 @@ export function criarFamiliaDeTeste(idx: IndiceConteudo, hoje: Date): DadosFamil
     const dasLinhas = Object.keys(m.posicoes).flatMap((linhaId) => idx.atividadesDaLinha(linhaId));
     return [...new Set([...dosMarcos, ...dasLinhas])];
   };
-  // Duas sessões já registradas e uma por registrar: dá para ver o "Feita ✓", o registro por correção e,
+  // Duas sessões já registradas e uma por registrar: dá para ver o "Registrada ✓", o registro por correção e,
   // registrando mais uma sessão da Ana, o selo "parece pronto" (§5.2).
   const planos: {
     modelo: Modelo;

@@ -346,3 +346,34 @@ textarea.reg-campo {
   padding-bottom: var(--s-espaco-2);
   border-bottom: var(--s-borda) solid var(--s-linha);
 }
+
+/* ---------- Todas as sessões (#142) ---------- */
+.sessoes-filtro {
+  display: grid;
+  gap: var(--s-espaco-1);
+  max-width: var(--s-medida-leitura);
+  margin-bottom: var(--s-espaco-4);
+}
+.sessoes-mes {
+  margin-top: var(--s-espaco-5);
+}
+.sessoes-mes h2 {
+  margin: 0 0 var(--s-espaco-3); /* fonte e tamanho do h2 vêm do estilo global (tokens de título) */
+}
+/* Link da sessão e "Excluir" são irmãos: o botão fica separado do link para não gerar toque errado. */
+.sessoes-item {
+  display: grid;
+  gap: var(--s-espaco-3);
+  justify-items: start;
+}
+.sessoes-item a {
+  justify-self: stretch;
+  overflow-wrap: anywhere;
+}
+.sessoes-item .botao {
+  min-height: var(--s-alvo-toque);
+}
+.sessoes-item .selo-pronto,
+.sessoes-item .selo-feita {
+  justify-self: start;
+}
