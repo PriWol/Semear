@@ -1,0 +1,62 @@
+{
+  "id": "atv-lg-ora-palavra-do-dia",
+  "titulo": "Palavra nova do dia",
+  "marcos": ["LG.ORA.04", "LG.ORA.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 10,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["palavra nova", "vocabulário", "cartaz", "dia"],
+  "objetivo": "A criança conhece e usa uma palavra nova no dia.",
+  "passos": [
+    {
+      "titulo": "Escolher a palavra",
+      "minutos": 2,
+      "texto": "Escolha uma palavra do dia (ex.: “brilhante”, “enorme”, “aroma”) ligada a algo que vocês vão ver ou fazer."
+    },
+    {
+      "titulo": "Mostrar e brincar",
+      "minutos": 4,
+      "texto": "Dê um exemplo vivo: “O sol está **brilhante**.” Peça que a criança mostre algo brilhante na casa. Faça um gesto para a palavra.",
+      "fala": "O que é brilhante?"
+    },
+    {
+      "titulo": "Usar de novo",
+      "minutos": 3,
+      "texto": "No fim do dia, pergunte: “Qual foi a palavra do dia?” Ajude se precisar. Vale dizer a frase com ela."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Repete a palavra com sentido", "Usa a palavra sozinha numa frase"],
+    "emDesenvolvimento": ["Repete sem entender ainda", "Usa depois de ouvir de novo"]
+  },
+  "ajustes": {
+    "dificil": "Escolha uma palavra concreta que ela possa tocar ou ver.",
+    "facil": "Escolha palavras mais abstratas (“curioso”, “paciente”) e peça uma frase dela."
+  },
+  "materiais": [
+    {
+      "item": "Algo ligado à palavra do dia",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Repete a palavra com sentido",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Usa a palavra sozinha numa frase",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (a palavra e como a usou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

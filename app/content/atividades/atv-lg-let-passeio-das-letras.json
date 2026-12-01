@@ -1,0 +1,70 @@
+{
+  "id": "atv-lg-let-passeio-das-letras",
+  "titulo": "Passeio das letras",
+  "marcos": ["LG.LET.01", "LG.LET.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "cuidados": "Atenção: no passeio, a criança sempre de mão dada com um adulto, longe de ruas e carros. Não deixe lápis ou giz na boca. Sem cobrança: se a criança não quiser procurar letras, apenas passeie e leia em voz alta.",
+  "palavrasChave": ["passeio", "placas", "letras", "rua", "escrita"],
+  "objetivo": "A criança percebe a escrita ao redor e começa a achar letras conhecidas.",
+  "passos": [
+    {
+      "titulo": "Sair",
+      "minutos": 2,
+      "texto": "Passeio curto pela casa, pelo quintal ou pela rua. Diga: “Hoje vamos ver onde mora a escrita.”"
+    },
+    {
+      "titulo": "Ler apontando",
+      "minutos": 6,
+      "texto": "Pare em placas, lojas e rótulos e leia em voz alta, apontando com o dedo. Pergunte: “Tem alguma letra do seu nome aqui?”",
+      "fala": "Onde tem escrito?"
+    },
+    {
+      "titulo": "Registrar",
+      "minutos": 4,
+      "texto": "De volta, a criança desenha uma placa que viu e você escreve a palavra embaixo."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Aponta lugares onde há escrita",
+      "Acha uma letra do próprio nome numa placa ou rótulo"
+    ],
+    "emDesenvolvimento": ["Aponta sem saber o que é", "Só olha e escuta a leitura"]
+  },
+  "ajustes": {
+    "dificil": "Fique na casa e use só rótulos de cozinha.",
+    "facil": "Peça que procure quantas vezes a letra do nome aparece."
+  },
+  "materiais": [
+    {
+      "item": "Papel e lápis de cor",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Aponta lugares onde há escrita",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Acha uma letra do próprio nome numa placa ou rótulo",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (onde achou escrita, qual letra achou)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Desenhe uma placa que você viu"
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "atv-lg-let-cartaz-do-meu-nome",
+  "titulo": "Cartaz do meu nome",
+  "marcos": ["LG.LET.02", "LG.LET.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["nome", "cartaz", "letras", "decorar", "etiqueta"],
+  "objetivo": "A criança reconhece a letra inicial do nome e acha as outras letras do nome em um cartaz.",
+  "passos": [
+    {
+      "titulo": "Escrever",
+      "minutos": 3,
+      "texto": "Escreva o nome da criança em letras de forma grandes numa folha."
+    },
+    {
+      "titulo": "Olhar de perto",
+      "minutos": 4,
+      "texto": "Aponte a primeira letra: “O seu nome começa com esta.” Conte quantas letras tem. Peça que ela ache, na folha, a letra que você disser.",
+      "fala": "Qual é a letra do seu nome?"
+    },
+    {
+      "titulo": "Decorar",
+      "minutos": 5,
+      "texto": "A criança decora o cartaz com desenhos e cores. Pendure em um lugar que ela veja todo dia."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Reconhece a primeira letra do nome no cartaz",
+      "Acha outra letra do nome quando você pede"
+    ],
+    "emDesenvolvimento": ["Só decora o cartaz", "Reconhece só com ajuda"]
+  },
+  "ajustes": {
+    "dificil": "Aponte só a primeira letra e deixe o resto para outro dia.",
+    "facil": "Peça que copie a primeira letra ao lado do cartaz."
+  },
+  "materiais": [
+    {
+      "item": "Papel grande",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis de cor, giz de cera ou caneta grossa de uso do adulto",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Reconhece a primeira letra do nome no cartaz",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Acha outra letra do nome quando você pede",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (letras que reconheceu)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Meu nome",
+      "legenda": "O adulto escreve o nome em letra de forma."
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

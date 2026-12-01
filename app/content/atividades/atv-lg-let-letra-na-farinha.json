@@ -1,0 +1,74 @@
+{
+  "id": "atv-lg-let-letra-na-farinha",
+  "titulo": "Minha letra na bandeja de farinha",
+  "marcos": ["LG.LET.02"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "preparoMin": 3,
+  "cuidados": "Atenção: farinha só com adulto por perto: pode causar engasgo ou sujar os olhos. Bandeja funda o suficiente, sem peças pequenas, e a criança sentada. Sem cobrança: se ela só quiser mexer na farinha, tudo bem.",
+  "palavrasChave": ["letra do nome", "farinha", "bandeja", "traçar", "sensorial"],
+  "objetivo": "A criança reconhece a primeira letra do nome e a traça em material sensorial.",
+  "passos": [
+    {
+      "titulo": "Preparar",
+      "minutos": 2,
+      "texto": "Espalhe uma camada fina de farinha de trigo na bandeja. Escreva num cartão a primeira letra do nome da criança, bem grande."
+    },
+    {
+      "titulo": "Mostrar a letra",
+      "minutos": 3,
+      "texto": "Mostre o cartão: “Esta é a letra do seu nome. É o A de Ana.” Passe o dedo da criança sobre a letra do cartão.",
+      "fala": "Esta é a sua letra."
+    },
+    {
+      "titulo": "Traçar",
+      "minutos": 5,
+      "texto": "A criança desenha na farinha do jeito que quiser. Se ela quiser tentar a letra, ajude passando o dedo junto."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Aponta a letra do nome no cartão",
+      "Tenta traçar a letra ou um rabisco na farinha"
+    ],
+    "emDesenvolvimento": ["Só mexe na farinha", "Reconhece só com ajuda"]
+  },
+  "ajustes": {
+    "dificil": "Mostre só o cartão e brinque de fazer risquinhos na farinha.",
+    "facil": "Peça que escolha entre duas letras qual é a do nome dela."
+  },
+  "materiais": [
+    {
+      "item": "Uma bandeja",
+      "deCasa": true
+    },
+    {
+      "item": "Farinha de trigo",
+      "deCasa": true
+    },
+    {
+      "item": "Um cartão com a letra",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Aponta a letra do nome no cartão",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Tenta traçar a letra ou um rabisco na farinha",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (se reconheceu a letra, como traçou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

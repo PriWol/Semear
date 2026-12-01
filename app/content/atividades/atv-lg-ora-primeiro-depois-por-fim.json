@@ -1,0 +1,82 @@
+{
+  "id": "atv-lg-ora-primeiro-depois-por-fim",
+  "titulo": "Primeiro, depois, por fim: Os Três Porquinhos",
+  "marcos": ["LG.ORA.05"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [4, 6],
+  "duracaoMin": 15,
+  "preparoMin": 2,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["reconto", "sequência", "contos", "porquinhos", "começo meio fim"],
+  "objetivo": "A criança reconta um conto tradicional em ordem, usando “primeiro”, “depois” e “no fim”.",
+  "passos": [
+    {
+      "titulo": "Contar",
+      "minutos": 5,
+      "texto": "Conte de cabeça o conto tradicional dos Três Porquinhos, de domínio público, com voz e gestos, em versão curta. Três casinhas: palha, madeira, tijolos.",
+      "fala": "Quer ouvir a história?"
+    },
+    {
+      "titulo": "Mostrar a sequência",
+      "minutos": 4,
+      "texto": "Desenhem juntos, em três quadros: a casa de palha, a de madeira, a de tijolos. Ajude a criança a ordenar: “Qual veio primeiro? E depois?”"
+    },
+    {
+      "titulo": "Recontar",
+      "minutos": 5,
+      "texto": "A criança reconta usando os quadros. Se esquecer, pergunte “e depois?”. Aceite as palavras dela.",
+      "fala": "Conta você agora!"
+    },
+    {
+      "titulo": "Fechar",
+      "minutos": 1,
+      "texto": "Diga: “Primeiro… depois… por fim.” Elogie o jeito de contar."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Reconta na ordem certa com os desenhos",
+      "Usa “primeiro”, “depois” ou “por fim”"
+    ],
+    "emDesenvolvimento": ["Reconta só com ajuda a cada passo", "Troca a ordem de um quadro"]
+  },
+  "ajustes": {
+    "dificil": "Conte só dois quadros (palha e tijolos) e peça que reconte.",
+    "facil": "Sem os quadros: peça que reconte de memória e invente um final diferente."
+  },
+  "materiais": [
+    {
+      "item": "Papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis de cor ou giz de cera",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Reconta na ordem certa com os desenhos",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Usa “primeiro”, “depois” ou “por fim”",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (se recontou em ordem, palavras que usou)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Desenhe as três casinhas em ordem",
+      "legenda": "Primeiro, depois, por fim."
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

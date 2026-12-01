@@ -1,0 +1,72 @@
+{
+  "id": "atv-lg-let-letra-ou-desenho",
+  "titulo": "Letra ou desenho?",
+  "marcos": ["LG.LET.01"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 10,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente. Revistas e embalagens limpas, sem bordas cortantes.",
+  "palavrasChave": ["letras", "desenho", "escrita", "revistas", "rótulos"],
+  "objetivo": "A criança percebe que letras e desenhos são marcas diferentes.",
+  "passos": [
+    {
+      "titulo": "Procurar",
+      "minutos": 5,
+      "texto": "Com uma revista ou embalagens, pergunte: “Isto é letra ou desenho?” Deixe que a criança aponte para um e outro.",
+      "fala": "Isto é letra ou desenho?"
+    },
+    {
+      "titulo": "Explicar de leve",
+      "minutos": 3,
+      "texto": "Aponte uma palavra: “Aqui tem escrito leite.” Mostre a figura: “Aqui tem o desenho do leite.” Sem pedir que repita."
+    },
+    {
+      "titulo": "Fazer o seu",
+      "minutos": 2,
+      "texto": "A criança faz um desenho e você escreve uma palavra do lado. Mostre: “o desenho” e “a escrita”."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Diferencia letra de figura ao ser perguntada", "Aponta onde “tem escrito”"],
+    "emDesenvolvimento": ["Mistura as duas coisas, sem problema", "Aponta só as figuras"]
+  },
+  "ajustes": {
+    "dificil": "Use só duas ou três embalagens, com letras bem grandes.",
+    "facil": "Peça que ela procure palavras escritas em casa e conte quantas achou."
+  },
+  "materiais": [
+    {
+      "item": "Revistas ou embalagens limpas",
+      "deCasa": true
+    },
+    {
+      "item": "Papel e lápis de cor",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Diferencia letra de figura ao ser perguntada",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Aponta onde “tem escrito”",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (se apontou letras, o que perguntou)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Desenhe e eu escrevo",
+      "legenda": "O adulto escreve uma palavra ao lado do desenho."
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

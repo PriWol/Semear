@@ -1,0 +1,73 @@
+{
+  "id": "atv-lg-ora-cesta-de-nomes",
+  "titulo": "Cesta de nomes",
+  "marcos": ["LG.ORA.01"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [2, 3],
+  "duracaoMin": 10,
+  "preparoMin": 3,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Escolha só objetos maiores que o punho da criança e sem peças soltas: nada de peça pequena que caiba na boca. Sem cobrança: se ela não disser a palavra, diga você e siga a brincadeira.",
+  "palavrasChave": ["vocabulário", "nomes", "objetos", "cesta", "falar"],
+  "objetivo": "A criança conhece e diz o nome de objetos do dia a dia, tocando cada um.",
+  "passos": [
+    {
+      "titulo": "Montar a cesta",
+      "minutos": 2,
+      "texto": "Coloque na cesta de quatro a seis objetos da casa, grandes e seguros: colher de pau, escova de cabelo, copo de plástico, bola de pano, ursinho, uma meia."
+    },
+    {
+      "titulo": "Tirar um por um",
+      "minutos": 5,
+      "texto": "Sentem-se no chão. A criança tira um objeto, você diz o nome uma vez e mostra para que serve: “Escova. Pentear, assim.” Deixe que ela toque, cheire e use.",
+      "fala": "Que isso é?"
+    },
+    {
+      "titulo": "Guardar cantando",
+      "minutos": 3,
+      "texto": "Para guardar, diga o nome de cada coisa que volta para a cesta: “Tchau, escova. Tchau, copo.” Se a criança falar a palavra, mesmo pela metade, comemore."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Fala ou tenta falar o nome de pelo menos dois objetos",
+      "Aponta ou entrega o objeto quando você diz o nome"
+    ],
+    "emDesenvolvimento": [
+      "Só manipula os objetos: tudo bem, ouvir já é aprender",
+      "Repete o som inicial, sem a palavra inteira"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só dois ou três objetos e repita a mesma cesta todos os dias da semana.",
+    "facil": "Peça que a criança escolha um objeto e diga o nome antes de pegar, ou esconda um e pergunte “cadê?”."
+  },
+  "materiais": [
+    {
+      "item": "Uma cesta ou caixa",
+      "deCasa": true
+    },
+    {
+      "item": "Quatro a seis objetos seguros da casa, maiores que o punho da criança",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Fala ou tenta falar o nome de pelo menos dois objetos",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Aponta ou entrega o objeto quando você diz o nome",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (palavras novas, sons que tentou, o objeto de que mais gostou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

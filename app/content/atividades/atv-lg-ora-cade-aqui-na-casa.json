@@ -1,0 +1,65 @@
+{
+  "id": "atv-lg-ora-cade-aqui-na-casa",
+  "titulo": "Cadê? Aqui! Passeio pela casa",
+  "marcos": ["LG.ORA.01", "LG.ORA.02"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [2, 3],
+  "duracaoMin": 10,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Escolha só objetos maiores que o punho da criança e sem peças soltas: nada de peça pequena que caiba na boca. Sem cobrança: se ela não disser a palavra, diga você e siga a brincadeira.",
+  "palavrasChave": ["casa", "passeio", "nomear", "cadê", "frases"],
+  "objetivo": "A criança aponta e nomeia coisas e lugares da casa e começa a juntar duas palavras.",
+  "passos": [
+    {
+      "titulo": "Passear",
+      "minutos": 4,
+      "texto": "Andem pela casa. Pare em cada lugar e pergunte: “Cadê a pia?” Deixe que ela aponte. Diga: “Aqui! Pia.”",
+      "fala": "Cadê a pia?"
+    },
+    {
+      "titulo": "Dar uma tarefa",
+      "minutos": 4,
+      "texto": "Peça coisas simples: “Pega o sapato.” “Põe no cesto.” Depois, inverta: a criança pede a você e você obedece, com humor, usando frases de duas palavras: “mais água”, “sapato aqui”."
+    },
+    {
+      "titulo": "Fechar",
+      "minutos": 2,
+      "texto": "Faça um tchau para a casa, falando a frase curta: “Tchau, pia. Tchau, sofá.”"
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Aponta ou vai até o lugar que você nomeia",
+      "Junta duas palavras (“sapato aqui”, “mais água”)"
+    ],
+    "emDesenvolvimento": ["Só aponta, sem falar: já é compreensão", "Imita só o final da palavra"]
+  },
+  "ajustes": {
+    "dificil": "Visite só dois cômodos e nomeie poucas coisas.",
+    "facil": "Peça frases de três palavras (“quero água gelada”) e pergunte “onde?” e “para quê?”."
+  },
+  "materiais": [
+    {
+      "item": "Os cômodos e objetos da própria casa",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Aponta ou vai até o lugar que você nomeia",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Junta duas palavras (“sapato aqui”, “mais água”)",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (frases que disse, o que mais apontou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
