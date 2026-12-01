@@ -224,3 +224,23 @@ quanto tempo ficam guardados e onde. O `CLAUDE.md` (seção Privacidade) e o ADR
 #21 pipeline de produção (IA rascunha, pessoa revisa) → #22 Linguagem e Matemática com BNCC → #23 Línguas
 (inglês, francês, latim) → #24 banco de ilustrações (substitui os emojis das folhas; segue o visual da Fase 1).
 Cada lote de conteúdo é um PR próprio e entra no ar sem esperar as fases de software.
+
+### Cobertura por idade e vertente (#121)
+
+Gerada por `npm run relatorio:cobertura` (em `app/`), em 2026-12-01. Cada célula conta atividades **publicadas**
+cuja faixa de idade contém a idade; a coluna "Marcos" conta marcos aprovados com aquela `idadeTipica`. Hoje não há
+célula zerada: a lacuna é de profundidade (Religioso é a vertente com menos atividades; 8 anos é a idade com menos
+marcos e atividades). Um teste (`tests/cobertura-global.test.ts`) trava que nenhum marco aprovado fique sem atividade.
+Fora do relatório: as linhas LI.LEI, LI.ESR, LI.RAI, LI.GRA e latim ainda não têm marcos (item C da #121).
+
+| Idade | Marcos | Montessori | Waldorf | Clássico | Religioso | Charlotte Mason |
+|---|---|---|---|---|---|---|
+| 2 anos | 25 | 185 | 182 | 188 | 96 | 190 |
+| 3 anos | 26 | 246 | 240 | 250 | 124 | 257 |
+| 4 anos | 26 | 170 | 155 | 170 | 76 | 179 |
+| 5 anos | 31 | 185 | 162 | 181 | 90 | 195 |
+| 6 anos | 31 | 181 | 157 | 174 | 101 | 185 |
+| 7 anos | 27 | 143 | 122 | 146 | 99 | 148 |
+| 8 anos | 11 | 99 | 88 | 104 | 75 | 104 |
+
+Lacunas (célula com 0 atividades): nenhuma.
