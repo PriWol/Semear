@@ -71,6 +71,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Marca o início da execução
+        id: inicio
+        run: echo "quando=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       # Evita o segundo PR para a mesma estória (aconteceu em 26/11: #179 e #183 duplicaram #178 e #182).
       - name: Já existe PR aberto para esta estória?
         id: dup
@@ -122,3 +125,21 @@ jobs:
             Nunca mescle. Se faltar informação, comente na estória e pare.
           claude_args: >-
             --model claude-sonnet-5-5 --allowedTools "Edit,Write,Read,Grep,Glob,Bash(npm:*),Bash(npx:*),Bash(git:*),Bash(gh pr create:*),Bash(gh issue comment:*),Bash(gh issue view:*)"
+      # Retro #188: terminar sem PR e sem comentário na estória não é sucesso. O job falha e a estória recebe o aviso.
+      - name: Exigir entrega (PR ligado ou comentário na estória)
+        if: steps.dup.outputs.existe != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          INICIO: ${{ steps.inicio.outputs.quando }}
+        run: |
+          set -euo pipefail
+          prs=$(gh pr list --repo "$REPO" --state all --limit 100 --json body,createdAt \
+            | jq --arg n "$NUM" --arg ini "$INICIO" '[.[] | select(.createdAt >= $ini and ((.body // "") | test("(closes|fixes|resolves|refs) #" + $n + "([^0-9]|$)"; "i")))] | length')
+          coment=$(gh api "repos/$REPO/issues/$NUM/comments?per_page=100" --jq "[.[] | select(.created_at >= \"$INICIO\")] | length")
+          if [ "$prs" = "0" ] && [ "$coment" = "0" ]; then
+            gh api -X POST "repos/$REPO/issues/$NUM/comments" -f body="O agente de desenvolvimento terminou **sem abrir PR e sem comentar** nesta estória. Isso conta como falha, não como entrega. Um humano ou uma nova execução (\`/aprovar\`) precisa retomar." > /dev/null
+            echo "::error::O agente terminou sem PR e sem comentário na estória #$NUM."
+            exit 1
+          fi
