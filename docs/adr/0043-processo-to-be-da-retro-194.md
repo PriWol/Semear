@@ -21,6 +21,10 @@ revisores. Os 8 agentes apontaram o mesmo conjunto de causas. A dona aprovou as 
    OK dela por tocar `.github/`).
 6. **Medir:** categoria dos achados dos revisores, cobertura de testes e tempo de cada job da CI (estórias só de código).
 
+7. **Decisão provisória reversível (retro #188, 01/12):** pergunta de baixo risco sem resposta em 4 horas segue com a recomendação,
+   marcada como provisória; a dona desfaz com um comentário. Nunca vale para mescla, `.github/`, tela, conteúdo pedagógico, saúde,
+   privacidade, dados ou ADR de produto.
+
 ## Consequências
 - Menos espera humana e menos retrabalho de interface; o custo é um desenho a mais antes do código.
 - Risco: mesclar código mudado depois da aprovação. Mitigação: push novo anula a aprovação e a conferência é refeita na mescla.

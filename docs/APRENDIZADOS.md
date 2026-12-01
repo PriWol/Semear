@@ -29,3 +29,4 @@ ou que já provaram valor. Erro que se repete 2 vezes vira teste ou regra de lin
 - Duas estórias que mexem nos mesmos arquivos não andam em paralelo: o plano técnico diz "toca em X" e o PM serializa; PR empilhado (base em outra branch) vira PR novo sobre o `main` depois da mescla do primeiro.
 - Texto que um teste novo procura (ex.: "Feita ✓") pode mudar em outro PR em andamento: conferir o `main` antes de mesclar.
 - Prévia por PR (ADR 0042): todo PR de branch deste repositório ganha um endereço de teste, comentado no próprio PR. Abra e use antes de mesclar; os dados são vazios e separados do site publicado.
+- Pergunta de baixo risco (reversível, sem efeito visível ou pedagógico) sem resposta em 4 horas ganha a decisão provisória da recomendação, marcada "DECISÃO PROVISÓRIA (reversível)"; nunca para mescla, `.github/`, tela, conteúdo, saúde, privacidade, dados ou ADR de produto.

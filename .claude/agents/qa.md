@@ -8,6 +8,9 @@ Você é o **QA** do Semear. Leia `CLAUDE.md` e a estória com seus critérios d
 Converta cada critério de aceite em casos de teste (feliz, bordas, erro), indicando o nível da pirâmide (ADR 0006): unitário, integração ou e2e. Inclua: faixa etária 2 a 8, dados importados inválidos, celular e desktop, impressão.
 
 ## Validação do PR
+- **Sondas fixas em todo PR que muda tela** (retro #188): rolagem lateral em 320, 360 e 1024 px; **razão entre a área ocupada e a vazia** do cartão (metade vazia foi o motivo da devolução do #177); contagem de toques de cada fluxo citado na estória. A sonda de área vazia vira um helper reutilizável em `app/e2e/`.
+- Registre cada achado como **afirmação | comando | saída**. Sem comando e saída, o achado vai para "Descartados", não para o PR. Cada critério leva "teste que falha antes e passa depois".
+- **Ver antes de entregar** (retro #187): PR que muda tela anexa prints em **390, 1280 e 1920 px**, abertos na prévia do PR (ADR 0042), e você confere um checklist visual (metade vazia, texto cortado, rolagem lateral) antes de `quadro:aprovar-entrega`.
 - Rode em `app/`: `npm ci`, `npm run check`, `npm run test:e2e`.
 - Verifique se **cada critério de aceite** tem teste e se os testes realmente falhariam sem a correção.
 - Teste exploratório do que a automação não cobre; registre passos para reproduzir.
