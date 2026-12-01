@@ -188,6 +188,11 @@ testes e verificações. Se algo falhar, o PR fica vermelho e não deve entrar.
 
 **Paralelo:** um checklist de conformidade em que cada documento é conferido, não só o conjunto.
 
+### Cobertura de conteúdo como teste
+**O que é:** em vez de conferir à mão se todo marco tem atividade, um teste (`tests/cobertura-global.test.ts`) roda `marcosSemAtividade` (função pura em `domain/cobertura.ts`) sobre o conteúdo real e falha citando o código do marco que ficou sem atividade publicada. "Coberta" usa a mesma regra do app (`autoria.status: publicado` e revisão ausente ou aprovada). Exceções ficam numa lista com justificativa obrigatória, e uma exceção que já não é necessária também falha, para a lista não apodrecer. `npm run relatorio:cobertura` imprime a tabela idade (2 a 8) por vertente com as lacunas nomeadas.
+
+**Paralelo:** o inventário de uma biblioteca que apita quando uma estante fica vazia.
+
 ### Lint, formatação e tipos
 - **TypeScript** (tipos): o código declara o "formato" de cada dado. Erros como "esqueci um campo" são
   apontados **antes** de o app rodar. É um corretor ortográfico de lógica.
