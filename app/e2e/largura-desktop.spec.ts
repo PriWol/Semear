@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { abrirFiltros } from './filtros';
 
 // Largura da página no computador (#176, opção B): o conteúdo acompanha a janela até o teto de
 // --s-largura-app (100rem = 1600 px) e o texto corrido continua com ~65 caracteres por linha.
@@ -116,6 +117,7 @@ test('em 1920 px a lista de Atividades usa mais de uma coluna e os filtros ficam
   );
   expect(new Set(esquerdas).size).toBeGreaterThan(1);
 
+  await abrirFiltros(page);
   const buscar = page.locator('#filtros-atividades label', { hasText: 'Buscar' });
   const area = page.locator('#filtros-atividades label', { hasText: 'Área' });
   const vertente = page.locator('#filtros-atividades label', { hasText: 'Vertente' });

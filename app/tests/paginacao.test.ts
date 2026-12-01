@@ -6,6 +6,7 @@ import {
   textoContagem,
   proximoLote,
   mostrarLimparFiltros,
+  contarFiltrosAtivos,
 } from '../src/domain/paginacao';
 
 const itens = Array.from({ length: 134 }, (_, i) => i);
@@ -52,5 +53,35 @@ describe('paginação da lista de atividades (#130)', () => {
     expect(mostrarLimparFiltros({ ...vazio, vertente: 'Waldorf' })).toBe(true);
     expect(mostrarLimparFiltros({ ...vazio, duracao: '20' })).toBe(true);
     expect(mostrarLimparFiltros({ ...vazio, idade: 'crianca' })).toBe(true);
+  });
+});
+
+describe('contarFiltrosAtivos (TEL-4): número no botão "Filtros"', () => {
+  it('vazio = 0; a busca e "Para quem imprimir" não contam', () => {
+    expect(contarFiltrosAtivos({})).toBe(0);
+    expect(contarFiltrosAtivos({ texto: 'feira' })).toBe(0);
+    expect(contarFiltrosAtivos({ texto: '   ' })).toBe(0);
+    expect(contarFiltrosAtivos({ crianca: 'c1' })).toBe(0);
+    expect(contarFiltrosAtivos({ dominio: '', idade: '' })).toBe(0);
+  });
+
+  it('conta área, vertente, duração e idade preenchidos', () => {
+    expect(contarFiltrosAtivos({ dominio: 'MA' })).toBe(1);
+    expect(contarFiltrosAtivos({ dominio: 'MA', idade: '5' })).toBe(2);
+    expect(
+      contarFiltrosAtivos({
+        texto: 'x',
+        crianca: 'c1',
+        dominio: 'MA',
+        vertente: 'Waldorf',
+        duracao: '20',
+        idade: 'crianca',
+      }),
+    ).toBe(4);
+  });
+
+  it('com algum filtro contado, "Limpar filtros" aparece', () => {
+    const v = { dominio: 'MA' };
+    expect(contarFiltrosAtivos(v) > 0 && mostrarLimparFiltros(v)).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buscarAtividades, dominioDaAtividade } from '../src/domain/busca';
+import { buscarAtividades, criancaParaIdade, dominioDaAtividade } from '../src/domain/busca';
 import { validarConteudo } from '../src/domain/conteudo';
 import { validarBackup } from '../src/dados/repositorio';
 import { atividade, conteudoBase, marco } from './fabricas';
@@ -116,5 +116,64 @@ describe('palavras-chave e sessão avulsa', () => {
     expect(() => validarBackup(base)).not.toThrow();
     const ruim = { ...base, sessoes: [{ ...base.sessoes[0], tipo: 'outra' }] };
     expect(() => validarBackup(ruim)).toThrow();
+  });
+});
+
+describe('criancaParaIdade (TEL-4): "Para quem imprimir" segue a idade escolhida', () => {
+  const agora = new Date(2026, 5, 15); // 15/06/2026
+  const c = (id: string, nascimento: string) => ({
+    id,
+    nome: id,
+    nascimento,
+    letra: null,
+    trilhas: [],
+  });
+  const dois = c('bia', '2024-01-10');
+  const oito = c('leo', '2018-03-01');
+  const lista = [dois, oito];
+
+  it('sem crianças, sem filtro ou "qualquer": nada', () => {
+    expect(criancaParaIdade([], '5', agora)).toBeUndefined();
+    expect(criancaParaIdade(lista, '', agora)).toBeUndefined();
+  });
+
+  it('acha a criança da idade, inclusive nos extremos 2 e 8', () => {
+    expect(criancaParaIdade(lista, '2', agora)?.id).toBe('bia');
+    expect(criancaParaIdade(lista, '8', agora)?.id).toBe('leo');
+  });
+
+  it('sem criança na idade: undefined (não mexe no select)', () => {
+    expect(criancaParaIdade(lista, '5', agora)).toBeUndefined();
+  });
+
+  it('mesma idade em duas crianças: a primeira', () => {
+    const outra = c('caio', '2024-02-02');
+    expect(criancaParaIdade([outra, dois], '2', agora)?.id).toBe('caio');
+  });
+
+  it('aniversário: 4 anos e 364 dias não é 5; no dia é', () => {
+    const quase = c('q', '2021-06-16');
+    expect(criancaParaIdade([quase], '4', agora)?.id).toBe('q');
+    expect(criancaParaIdade([quase], '5', agora)).toBeUndefined();
+    const hoje = c('h', '2021-06-15');
+    expect(criancaParaIdade([hoje], '5', agora)?.id).toBe('h');
+  });
+
+  it('"crianca" devolve a escolhida; id que não existe mais: undefined', () => {
+    expect(criancaParaIdade(lista, 'crianca', agora, 'leo')?.id).toBe('leo');
+    expect(criancaParaIdade(lista, 'crianca', agora, 'sumiu')).toBeUndefined();
+    expect(criancaParaIdade(lista, 'crianca', agora)).toBeUndefined();
+  });
+
+  it('nascimento inválido ou futuro (vindo de importação) é ignorado, sem exceção', () => {
+    const ruim = c('r', 'lixo');
+    const futuro = c('f', '2030-01-01');
+    expect(criancaParaIdade([ruim, futuro, oito], '8', agora)?.id).toBe('leo');
+  });
+
+  it('não muda a lista', () => {
+    const copia = [...lista];
+    criancaParaIdade(lista, '2', agora);
+    expect(lista).toEqual(copia);
   });
 });

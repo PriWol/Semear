@@ -384,8 +384,26 @@ label.opcao {
   gap: var(--s-espaco-3);
   font-weight: 400;
   min-height: var(--s-alvo-toque);
-  padding: var(--s-espaco-2) 0;
+  min-width: 0;
+  /* Linha inteira é o alvo de toque, com fundo e borda de controle (TEL-13). Repouso 2 px; marcada 3 px com o
+     preenchimento menor, para a linha não pular ao marcar. */
+  padding: var(--s-espaco-2) var(--s-espaco-3);
+  border: var(--s-borda-campo) solid var(--s-borda-controle);
+  border-radius: var(--s-raio-p);
+  background: var(--s-papel);
   cursor: pointer;
+}
+label.opcao:has(input:checked) {
+  padding: calc(var(--s-espaco-2) - (var(--s-borda-marcada) - var(--s-borda-campo)))
+    calc(var(--s-espaco-3) - (var(--s-borda-marcada) - var(--s-borda-campo)));
+  border-width: var(--s-borda-marcada);
+  border-color: var(--s-principal);
+  background: var(--s-principal-claro);
+  font-weight: 600;
+}
+label.opcao:has(:focus-visible) {
+  outline: var(--s-foco-largura) solid var(--s-foco);
+  outline-offset: var(--s-foco-recuo);
 }
 label.opcao input {
   flex: none;
@@ -396,8 +414,11 @@ label.opcao input {
 }
 .linha-opcoes {
   display: flex;
-  gap: var(--s-espaco-4);
+  gap: var(--s-espaco-3);
   flex-wrap: wrap;
+}
+.linha-opcoes > label.opcao {
+  flex: 1 1 auto;
 }
 .sublista {
   padding-left: var(--s-espaco-5);
@@ -990,10 +1011,53 @@ summary {
 /* Filtros de Atividades em linha: cada campo ocupa ao menos --s-largura-filtro-min; a busca fica na linha toda (#176). */
 #filtros-atividades {
   max-width: none;
-  grid-template-columns: repeat(auto-fit, minmax(var(--s-largura-filtro-min), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
 }
-#filtros-atividades label:has([type='search']) {
-  grid-column: 1 / -1;
+/* Os campos ficam num painel recolhido (TEL-4); o botão "Filtros (N)" mostra quantos estão ativos. */
+.filtros-campos {
+  display: grid;
+  gap: var(--s-espaco-3);
+  grid-template-columns: repeat(auto-fit, minmax(var(--s-largura-filtro-min), 1fr));
+  padding-top: var(--s-espaco-3);
+}
+#filtros-recolhidos > summary {
+  justify-content: space-between;
+  padding: var(--s-espaco-2) var(--s-espaco-3);
+  border: var(--s-borda-campo) solid var(--s-borda-controle);
+  border-radius: var(--s-raio-p);
+  background: var(--s-papel);
+  font-size: var(--s-texto-p);
+  font-weight: 600;
+}
+/* Seta que gira: o estado aberto/fechado não depende só de cor. */
+#filtros-recolhidos > summary::after {
+  content: '▾';
+}
+#filtros-recolhidos[open] > summary::after {
+  content: '▴';
+}
+#filtros-recolhidos > summary:focus-visible {
+  outline: var(--s-foco-largura) solid var(--s-foco);
+  outline-offset: var(--s-foco-recuo);
+}
+/* Com filtro ativo o botão ganha o estado de "selecionado" do resto do app: fundo e borda mais grossa. */
+#filtros-recolhidos[data-ativos]:not([data-ativos='0']) > summary {
+  border: var(--s-borda-marcada) solid var(--s-principal);
+  padding-block: calc(var(--s-espaco-2) - (var(--s-borda-marcada) - var(--s-borda-campo)));
+  background: var(--s-principal-claro);
+}
+/* Computador: busca e botão na mesma linha; aberto, o painel desce para a linha de baixo. */
+@media (min-width: 48rem) {
+  #filtros-atividades {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #filtros-recolhidos[open] {
+    grid-column: 1 / -1;
+  }
+  #filtros-atividades label:has([type='search']) {
+    align-self: end;
+  }
 }
 #filtros label {
   min-width: 0;
@@ -1088,6 +1152,29 @@ summary {
 }
 .lista-atividades h2 a {
   color: inherit;
+}
+/* Cartão inteiro tocável (TEL-4): o link do título se estica sobre o cartão; um só link por cartão, sem
+   interativo aninhado. O botão Imprimir fica acima dele para continuar clicável. */
+.lista-atividades > li {
+  position: relative;
+}
+.lista-atividades h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.lista-atividades .imprimir-cartao {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--s-espaco-3);
+}
+/* O anel de foco vai no cartão inteiro, não só no título (sem anel duplo). */
+.lista-atividades h2 a:focus-visible {
+  outline: none;
+}
+.lista-atividades > li:has(h2 a:focus-visible) {
+  outline: var(--s-foco-largura) solid var(--s-foco);
+  outline-offset: var(--s-foco-recuo);
 }
 
 /* ---------- Paginação da lista de atividades (#130) ---------- */
