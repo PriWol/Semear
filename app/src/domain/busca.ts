@@ -1,7 +1,8 @@
 // Busca de atividades (#13): roda inteira no aparelho. Função pura.
 import { normalizar } from './acervo';
+import { idadeEmAnos } from './datas';
 import { marcosVisiveis, type IndiceConteudo } from './conteudo';
-import type { Atividade, Vertente } from './tipos';
+import type { Atividade, Crianca, Vertente } from './tipos';
 
 type Marcos = Pick<IndiceConteudo, 'marco'>;
 
@@ -75,4 +76,27 @@ export function buscarAtividades(
       (x, y) =>
         y.pontos - x.pontos || x.atividade.titulo.localeCompare(y.atividade.titulo, 'pt-BR'),
     );
+}
+
+/**
+ * Criança que corresponde à escolha do filtro de idade, para "Para quem imprimir" acompanhá-la.
+ * Número: a primeira criança com essa idade completa; "crianca" ("Idade de X"): a escolhida. Sem
+ * correspondência devolve `undefined` e a tela não mexe no campo. Nascimento inválido é ignorado.
+ */
+export function criancaParaIdade(
+  criancas: readonly Crianca[],
+  escolhaIdade: string,
+  agora: Date,
+  escolhidaId?: string,
+): Crianca | undefined {
+  if (escolhaIdade === 'crianca') return criancas.find((c) => c.id === escolhidaId);
+  if (!escolhaIdade) return undefined;
+  const alvo = Number(escolhaIdade);
+  return criancas.find((c) => {
+    try {
+      return Math.floor(idadeEmAnos(c.nascimento, agora)) === alvo;
+    } catch {
+      return false;
+    }
+  });
 }

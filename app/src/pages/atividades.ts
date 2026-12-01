@@ -4,10 +4,11 @@ import { html, type HtmlSeguro } from '../ui/html';
 import { icone } from '../ui/icones';
 import { idadeEmAnos } from '../domain/datas';
 import { marcosVisiveis } from '../domain/conteudo';
-import { buscarAtividades, dominioDaAtividade } from '../domain/busca';
+import { buscarAtividades, criancaParaIdade, dominioDaAtividade } from '../domain/busca';
 import {
   TAMANHO_PAGINA,
   fatiarPagina,
+  contarFiltrosAtivos,
   mostrarLimparFiltros,
   proximoLote,
   textoContagem,
@@ -52,7 +53,7 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
       </p>
       <p>${a.objetivo.replace(/\*+/g, '')}</p>
       ${folha ? html`<p class="nota">Primeira folha: ${folha.titulo}</p>` : ''}
-      <button class="botao primario" type="button" data-imprimir="${a.id}"
+      <button class="botao primario imprimir-cartao" type="button" data-imprimir="${a.id}"
         ${crianca ? '' : 'disabled'}>
         ${icone('printer')} Imprimir esta atividade
       </button>
@@ -81,6 +82,9 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
       }
       <form class="cartao formulario" id="filtros-atividades" role="search">
         <label>Buscar <input type="search" name="texto" placeholder="título, objetivo, marco ou tema" /></label>
+        <details id="filtros-recolhidos">
+          <summary>Filtros (0)</summary>
+          <div class="filtros-campos">
         ${
           criancas.length > 1
             ? html`<label
@@ -123,6 +127,8 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
             ${IDADES.map((i) => html`<option value="${i}">${i} anos</option>`)}
           </select></label
         >
+          </div>
+        </details>
       </form>
       <p id="contagem-atividades" class="nota" role="status" aria-live="polite"></p>
       <button class="link-botao" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
@@ -153,7 +159,14 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         idade: campo('idade')?.value ?? '',
       });
 
+      const painel = raiz.querySelector<HTMLElement>('#filtros-recolhidos');
+      const resumo = raiz.querySelector<HTMLElement>('#filtros-recolhidos > summary');
+
       const atualizarRodape = () => {
+        // O painel abre sempre fechado: o número no botão é o aviso de que há filtro ativo (TEL-4).
+        const ativos = contarFiltrosAtivos(valoresFiltro());
+        if (resumo) resumo.textContent = `Filtros (${ativos})`;
+        painel?.setAttribute('data-ativos', String(ativos));
         contagem.textContent = textoContagem(achadas.length, mostrando);
         limpar.hidden = !mostrarLimparFiltros(valoresFiltro());
         const lote = proximoLote(achadas.length, mostrando);
@@ -236,7 +249,19 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         /* sem armazenamento: segue sem restaurar */
       }
       atualizar();
-      form.addEventListener('input', () => {
+      form.addEventListener('input', (ev) => {
+        // Escolher a idade de uma criança já deixa "Para quem imprimir" nela. Só quando o evento vem do
+        // select de idade, para não desfazer uma escolha manual feita depois (TEL-4).
+        if (ev.target === campo('idade')) {
+          const quem = criancaParaIdade(
+            criancas,
+            campo('idade')?.value ?? '',
+            new Date(ctx.agora()),
+            crianca?.id,
+          );
+          const select = campo('crianca');
+          if (quem && select) select.value = quem.id;
+        }
         atualizar();
         guardarFiltros();
       });

@@ -1,5 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { abrirFiltros } from './filtros';
 
 // #13: buscar uma atividade (sem acento) e imprimir só ela, para uma criança escolhida.
 test('buscar → imprimir uma atividade avulsa', async ({ page }) => {
@@ -25,6 +26,7 @@ test('buscar → imprimir uma atividade avulsa', async ({ page }) => {
   // filtro por área
   // (a área Matemática tem mais de 20 atividades: a busca "feira" mantém a atividade na primeira página)
   await page.getByRole('searchbox').fill('feira');
+  await abrirFiltros(page);
   await page.getByLabel('Área').selectOption('MA');
   await expect(page.locator('[data-atividade="atv-feira-numeros"]')).toBeVisible();
   await expect(page.locator('[data-atividade="atv-caca-silabas"]')).toHaveCount(0);
@@ -54,6 +56,7 @@ test('buscar por idade', async ({ page }) => {
   await page.getByLabel('Buscar').fill('pintar com o dedo');
   const atividade = page.locator('[data-atividade="atv-cad-pintar-com-o-dedo"]');
   await expect(atividade).toBeVisible();
+  await abrirFiltros(page);
   await page.getByLabel('Idade').selectOption('3');
   await expect(atividade).toBeVisible();
   await page.getByLabel('Idade').selectOption('7');
@@ -158,6 +161,7 @@ test('lista paginada de 20 em 20, com contagem e limpar filtros', async ({ page 
   await expect(contagem).toHaveText(/^Mostrando 40 de \d+ atividades$/);
 
   // qualquer filtro volta aos primeiros 20 e oferece "Limpar filtros"
+  await abrirFiltros(page);
   await page.getByLabel('Duração').selectOption('60');
   await expect(page.getByRole('button', { name: 'Limpar filtros' })).toBeVisible();
   await expect(cartoes.first()).toBeVisible();
@@ -171,6 +175,7 @@ test('lista paginada de 20 em 20, com contagem e limpar filtros', async ({ page 
   await page.getByRole('button', { name: 'Limpar filtros' }).click();
   await expect(page.getByRole('searchbox')).toHaveValue('');
   await expect(page.getByLabel('Duração')).toHaveValue('');
+  await expect(page.getByText(/^Filtros \(0\)$/)).toBeVisible();
   await expect(cartoes).toHaveCount(20);
   await expect(contagem).toHaveText(/^Mostrando 20 de \d+ atividades$/);
   await expect(page.getByRole('button', { name: 'Limpar filtros' })).toBeHidden();
@@ -183,6 +188,141 @@ for (const largura of [320, 390]) {
     await page.getByRole('link', { name: 'Atividades', exact: true }).click();
     await page.getByRole('searchbox').fill('a');
     await expect(page.getByRole('button', { name: 'Limpar filtros' })).toBeVisible();
+    const rolagem = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(rolagem).toBeLessThanOrEqual(0);
+  });
+}
+
+// ---------- TEL-4 (#143): filtros recolhidos, cartão tocável, idade escolhe a criança ----------
+const resumo = (page: Page) => page.locator('#filtros-recolhidos > summary');
+const alturaDe = async (alvo: Locator) => (await alvo.boundingBox())?.height ?? 0;
+
+test('filtros abrem recolhidos, o contador acompanha e "Limpar filtros" volta a zero', async ({
+  page,
+}) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  await expect(page.getByRole('searchbox')).toBeVisible();
+  await expect(resumo(page)).toHaveText('Filtros (0)');
+  await expect(page.getByLabel('Área')).toBeHidden();
+
+  // busca e "Para quem imprimir" não contam
+  await page.getByRole('searchbox').fill('feira');
+  await expect(resumo(page)).toHaveText('Filtros (0)');
+
+  await abrirFiltros(page);
+  await page.getByLabel('Para quem imprimir').selectOption({ label: 'Theo' });
+  await expect(resumo(page)).toHaveText('Filtros (0)');
+  await page.getByLabel('Área').selectOption('MA');
+  await page.getByLabel('Idade').selectOption('5');
+  await expect(resumo(page)).toHaveText('Filtros (2)');
+
+  await page.getByRole('button', { name: 'Limpar filtros' }).click();
+  await expect(resumo(page)).toHaveText('Filtros (0)');
+  await expect(page.locator('#filtros-recolhidos')).toHaveAttribute('open', '');
+});
+
+test('com filtro guardado na sessão o painel volta fechado e o contador avisa', async ({
+  page,
+}) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  await abrirFiltros(page);
+  await page.getByLabel('Área').selectOption('MA');
+  await page.locator('.lista-atividades > li a').first().click();
+  await page
+    .getByRole('link', { name: /Voltar às atividades/ })
+    .first()
+    .click();
+  await expect(resumo(page)).toHaveText('Filtros (1)');
+  await expect(page.locator('#filtros-recolhidos')).not.toHaveAttribute('open', '');
+});
+
+test('o botão Filtros abre pelo teclado', async ({ page }) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  await resumo(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Área')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Área')).toBeHidden();
+});
+
+test('busca, campos e botão Filtros têm ao menos 48 px de altura', async ({ page }) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  expect(await alturaDe(page.getByRole('searchbox'))).toBeGreaterThanOrEqual(48);
+  expect(await alturaDe(resumo(page))).toBeGreaterThanOrEqual(48);
+  await abrirFiltros(page);
+  for (const nome of ['Para quem imprimir', 'Área', 'Vertente', 'Duração', 'Idade']) {
+    expect(await alturaDe(page.getByLabel(nome))).toBeGreaterThanOrEqual(48);
+  }
+});
+
+test('o cartão inteiro abre a atividade; o botão Imprimir só imprime', async ({ page }) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  const cartao = page.locator('[data-atividade="atv-caca-silabas"]');
+  await page.getByRole('searchbox').fill('silabas');
+  await expect(cartao).toBeVisible();
+  await expect(cartao.getByRole('link')).toHaveCount(1);
+
+  // toque numa área vazia (canto superior direito do cartão, fora do título e do botão)
+  const caixa = (await cartao.boundingBox())!;
+  await page.mouse.click(caixa.x + caixa.width - 8, caixa.y + 8);
+  await expect(page).toHaveURL(/#\/atividade\/atv-caca-silabas/);
+
+  await page.goBack();
+  await cartao.getByRole('button', { name: /Imprimir esta atividade/ }).click();
+  await expect(page.getByRole('heading', { name: /Sessão S-/ })).toBeVisible();
+  await expect(page).not.toHaveURL(/#\/atividade\//);
+});
+
+test('o foco por teclado contorna o cartão inteiro, sem anel duplo no título', async ({ page }) => {
+  await semearComExemplo(page);
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  const link = page.locator('.lista-atividades > li a').first();
+  await link.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  const { cartao, titulo } = await link.evaluate((a) => ({
+    cartao: getComputedStyle(a.closest('li')!).outlineStyle,
+    titulo: getComputedStyle(a).outlineStyle,
+  }));
+  expect(cartao).not.toBe('none');
+  expect(titulo).toBe('none');
+});
+
+test('Idade escolhe a criança certa em "Para quem imprimir"; escolha manual é respeitada', async ({
+  page,
+}) => {
+  await semearComExemplo(page); // Ana 5 anos, Theo 7
+  await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+  await abrirFiltros(page);
+  const quem = page.getByLabel('Para quem imprimir');
+  await page.getByLabel('Idade').selectOption('7');
+  await expect(quem).toHaveValue('exemplo-theo');
+  await page.getByLabel('Idade').selectOption('5');
+  await expect(quem).toHaveValue('exemplo-ana');
+  // idade sem criança: não mexe
+  await page.getByLabel('Idade').selectOption('3');
+  await expect(quem).toHaveValue('exemplo-ana');
+  // escolha manual não é sobrescrita por outro filtro
+  await quem.selectOption('exemplo-theo');
+  await page.getByLabel('Duração').selectOption('60');
+  await expect(quem).toHaveValue('exemplo-theo');
+});
+
+for (const largura of [320, 390]) {
+  test(`Atividades com o painel aberto sem rolagem horizontal em ${largura}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await semearComExemplo(page);
+    await page.getByRole('link', { name: 'Atividades', exact: true }).click();
+    await abrirFiltros(page);
     const rolagem = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

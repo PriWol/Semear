@@ -108,13 +108,11 @@ describe('largura da página no computador (#176, DESIGN.md "Largura e medida de
     }
   });
 
-  it('os filtros de Atividades ficam numa grade em linha, com a busca na linha toda', () => {
+  it('os filtros de Atividades ficam num painel recolhido, em grade em linha, com a busca à vista (TEL-4)', () => {
     expect(css).toMatch(
-      /#filtros-atividades\s*\{[^}]*repeat\(auto-fit, minmax\(var\(--s-largura-filtro-min\), 1fr\)\)/,
+      /\.filtros-campos\s*\{[^}]*repeat\(auto-fit, minmax\(var\(--s-largura-filtro-min\), 1fr\)\)/,
     );
-    expect(css).toMatch(
-      /#filtros-atividades label:has\(\[type='search'\]\)\s*\{\s*grid-column: 1 \/ -1/,
-    );
+    expect(css).toMatch(/#filtros-recolhidos\[open\]\s*\{\s*grid-column: 1 \/ -1/);
   });
 
   it('formulários e a lista de progresso do Início mantêm largura de leitura em janela larga', () => {
