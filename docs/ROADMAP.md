@@ -122,7 +122,7 @@ Protótipo: `prototipos/design/direcoes-visuais.html`.
 | #41 Aplicar o visual ao app | Todas as telas no estilo novo; navegação inferior no celular; ícones de linha no lugar dos emojis da interface |
 | #42 Aplicar o visual às folhas | Roteiro, folhas e ficha no estilo novo, em preto e branco, economizando tinta |
 | #2 Página principal (parte 1) | Cartão da criança com a próxima sessão sugerida e o progresso por domínio |
-| #15 Jornada do usuário | Documento do caminho do educador; vira o roteiro dos testes e2e |
+| #15 Jornada do usuário | Documento do caminho do educador ([`docs/JORNADA_USUARIO.md`](JORNADA_USUARIO.md)); vira o roteiro dos testes e2e |
 
 **Roteiro de teste:**
 1. Com a família de exemplo, passe por todas as telas no celular: início, jornada, preparar sessão, sessão, família e configurações.
