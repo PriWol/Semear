@@ -39,7 +39,47 @@ describe('formatarReferencia (ABNT)', () => {
   });
 });
 
+describe('formatarReferencia com páginas (#147)', () => {
+  it('acrescenta ", p. N" no fim da referência ABNT', () => {
+    expect(formatarReferencia(ref('x'), '83')).toBe(
+      'AUTORA, Ana. *Obra x*. São Paulo: Editora, 2000, p. 83.',
+    );
+  });
+
+  it('com link, a página fica antes do "Disponível em"', () => {
+    expect(formatarReferencia(ref('x', { link: 'https://exemplo.gov.br' }), '53 e 79–80')).toBe(
+      'AUTORA, Ana. *Obra x*. São Paulo: Editora, 2000, p. 53 e 79–80. Disponível em: https://exemplo.gov.br.',
+    );
+  });
+});
+
 describe('orientacaoParaFamilia', () => {
+  it('aceita citação com páginas, mantém string simples e não junta páginas diferentes (#147)', () => {
+    const idx = indiceComOrientacao(
+      orientacao({
+        referencias: [
+          'geral',
+          { id: 'geral', paginas: '83' },
+          { id: 'geral', paginas: '83' },
+          { id: 'geral', paginas: '90' },
+        ],
+        porVertente: {
+          Montessori: {
+            comoParticipar: 'Jogos.',
+            referencias: [{ id: 'mont', paginas: '5' }],
+          },
+        },
+      }),
+    );
+    const r = orientacaoParaFamilia(idx, 'LG.FON.01', familia({ vertentePrincipal: 'Montessori' }));
+    expect(r?.referencias.map((x) => [x.ref.id, x.paginas])).toEqual([
+      ['geral', undefined],
+      ['geral', '83'],
+      ['geral', '90'],
+      ['mont', '5'],
+    ]);
+  });
+
   it('devolve null quando o marco ainda não tem orientação', () => {
     const idx = indiceComOrientacao(undefined);
     expect(orientacaoParaFamilia(idx, 'LG.FON.01', familia())).toBeNull();
@@ -55,7 +95,7 @@ describe('orientacaoParaFamilia', () => {
     const r = orientacaoParaFamilia(idx, 'LG.FON.01', familia({ vertentePrincipal: 'Religioso' }));
     expect(r?.geral.porQueImporta).toBe('Porque sim.');
     expect(r?.vertentes).toEqual([]);
-    expect(r?.referencias.map((x) => x.id)).toEqual(['geral']);
+    expect(r?.referencias.map((x) => x.ref.id)).toEqual(['geral']);
   });
 
   it('mostra a vertente principal primeiro e depois as inspirações, só as que têm texto', () => {
@@ -78,7 +118,7 @@ describe('orientacaoParaFamilia', () => {
       { vertente: 'Montessori', principal: false, comoParticipar: 'Jogos de som.' },
     ]);
     // referências: geral, depois as das vertentes exibidas (Charlotte Mason não aparece)
-    expect(r?.referencias.map((x) => x.id)).toEqual(['geral', 'wal', 'mont']);
+    expect(r?.referencias.map((x) => x.ref.id)).toEqual(['geral', 'wal', 'mont']);
   });
 
   it('não repete a mesma referência', () => {
@@ -88,7 +128,7 @@ describe('orientacaoParaFamilia', () => {
       }),
     );
     const r = orientacaoParaFamilia(idx, 'LG.FON.01', familia());
-    expect(r?.referencias.map((x) => x.id)).toEqual(['geral', 'mont']);
+    expect(r?.referencias.map((x) => x.ref.id)).toEqual(['geral', 'mont']);
   });
 
   it('troca {idade} pela idade de introdução da própria vertente, no formato brasileiro', () => {

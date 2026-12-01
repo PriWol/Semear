@@ -79,11 +79,17 @@ export interface Referencia {
   link?: string;
 }
 
+/**
+ * Citação de uma obra do catálogo: só o id, ou o id com as páginas consultadas. A página é da citação, não
+ * da obra, e aparece só na referência (", p. 83."), nunca no corpo do texto (#147).
+ */
+export type CitacaoReferencia = string | { id: string; paginas: string };
+
 /** O que a vertente da família acrescenta à orientação geral de um marco. */
 export interface OrientacaoVertente {
   comoParticipar: string;
-  /** ids do catálogo de referências */
-  referencias: string[];
+  /** ids do catálogo de referências, com páginas opcionais */
+  referencias: CitacaoReferencia[];
 }
 
 /** Texto pedagógico de um marco para os pais (§ orientação para os pais). */
@@ -91,8 +97,8 @@ export interface OrientacaoPais {
   porQueImporta: string;
   comoParticipar: string;
   sinaisDeAtencao: string;
-  /** ids do catálogo de referências */
-  referencias: string[];
+  /** ids do catálogo de referências, com páginas opcionais */
+  referencias: CitacaoReferencia[];
   /** só as vertentes que têm algo a acrescentar; as demais veem apenas o texto geral */
   porVertente?: Partial<Record<Vertente, OrientacaoVertente>>;
 }

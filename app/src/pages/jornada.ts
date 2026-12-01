@@ -80,7 +80,9 @@ export const paginaJornada: FabricaPagina = async (ctx, params) => {
           o.referencias.length
             ? html`<h3>Para saber mais</h3>
                 <ul class="referencias">
-                  ${o.referencias.map((r) => html`<li>${textoRico(formatarReferencia(r))}</li>`)}
+                  ${o.referencias.map(
+                    (c) => html`<li>${textoRico(formatarReferencia(c.ref, c.paginas))}</li>`,
+                  )}
                 </ul>`
             : ''
         }

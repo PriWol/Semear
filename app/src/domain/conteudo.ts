@@ -178,9 +178,37 @@ function validarOrientacao(
         `Marco ${m.id}: texto da vertente ${vertente} com "referencias" que não é uma lista`,
       );
   }
-  for (const id of new Set(citadas)) {
+  const ids = new Set<string>();
+  for (const c of citadas) {
+    const id = validarCitacao(m.id, c, erros);
+    if (id !== undefined) ids.add(id);
+  }
+  for (const id of ids) {
     if (!idx.referencia(id)) erros.push(`Marco ${m.id}: referência "${id}" não existe no catálogo`);
   }
+}
+
+// Só números, espaço, vírgula, hífen, travessão e "e" ("53 e 79–80"); curto, para caber na linha da referência.
+const PAGINAS_VALIDAS = /^[0-9][0-9 ,\-–e]*$/;
+
+/**
+ * Citação de referência: texto (id) ou `{ id, paginas }`. Dado de fora, então recusa chave desconhecida e
+ * `paginas` com HTML ou fora do formato (#147). Devolve o id, ou undefined se a citação não tem forma.
+ */
+function validarCitacao(marcoId: string, c: unknown, erros: string[]): string | undefined {
+  if (typeof c === 'string') return c;
+  if (typeof c !== 'object' || c === null || typeof (c as { id?: unknown }).id !== 'string') {
+    erros.push(
+      `Marco ${marcoId}: citação de referência inválida (esperado texto ou { id, paginas })`,
+    );
+    return undefined;
+  }
+  const { id, paginas, ...resto } = c as { id: string; paginas?: unknown };
+  for (const chave of Object.keys(resto))
+    erros.push(`Marco ${marcoId}: citação da referência "${id}" com chave desconhecida "${chave}"`);
+  if (typeof paginas !== 'string' || paginas.length > 20 || !PAGINAS_VALIDAS.test(paginas))
+    erros.push(`Marco ${marcoId}: citação da referência "${id}" com "paginas" inválido`);
+  return id;
 }
 
 /**

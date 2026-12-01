@@ -120,6 +120,21 @@ Texto de apoio que a família lê **se quiser**: na jornada ele fica num bloco r
 
 Na tela a referência sai em ABNT: `AUTORES. *Título*. Veículo, ano.` Cada obra é escrita uma única vez aqui.
 
+### Citar com página
+
+Cada item de `referencias` (no marco e em `porVertente`) é o **id** da obra ou um objeto `{ "id", "paginas" }`:
+
+```jsonc
+"referencias": [
+  "morais-consciencia-fonologica",
+  { "id": "caderneta-crianca-2022", "paginas": "53 e 79–80" }, // sai: "..., 2022, p. 53 e 79–80."
+]
+```
+
+- A página mora **só na citação**, nunca no corpo do texto (nada de "pág. 83" em `descricaoPais` ou `sinaisDeAtencao`).
+- `paginas` é texto curto (até 20 caracteres): números, espaço, vírgula, hífen, travessão e "e". HTML, vazio e
+  chaves extras na citação são recusados pela validação. A mesma obra com páginas diferentes vira linhas separadas.
+
 ## Atividade
 
 Veja `atividades/atv-caca-silabas.json` (Linguagem) e `atividades/atv-feira-numeros.json` (Matemática)

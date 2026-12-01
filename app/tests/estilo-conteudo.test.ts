@@ -111,3 +111,9 @@ describe('estilo do conteúdo: nota de conferência nos textos', () => {
     expect(acharFrasesInternas(c).filter((a) => a.conferenciaProfissional)).toHaveLength(1);
   });
 });
+
+// #147 C1-7: a página mora na referência ({ id, paginas }), nunca no corpo. O conteúdo da Caderneta (DI) ainda
+// traz "pág. N" no texto; a migração acompanha a reescrita da Fatia D, e só então este teste é ativado.
+describe('página só na referência (#147)', () => {
+  it.todo('nenhum campo de texto da orientação aos pais contém "pág. N"');
+});

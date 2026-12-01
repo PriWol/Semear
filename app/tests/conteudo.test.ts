@@ -276,6 +276,56 @@ describe('validarConteudo: orientação para os pais e referências', () => {
     );
   });
 
+  it('aceita citação com páginas (#147), inclusive dentro da vertente', () => {
+    const c = comOrientacao(
+      orientacao({
+        referencias: ['r1', { id: 'r1', paginas: '53 e 79–80' }],
+        porVertente: {
+          Waldorf: { comoParticipar: 'x', referencias: [{ id: 'r1', paginas: '83' }] },
+        },
+      }),
+    );
+    expect(validarConteudo(c).erros).toEqual([]);
+  });
+
+  it('acusa citação com id inexistente', () => {
+    const c = comOrientacao(orientacao({ referencias: [{ id: 'nao-existe', paginas: '1' }] }));
+    expect(validarConteudo(c).erros).toContain(
+      'Marco LG.FON.01: referência "nao-existe" não existe no catálogo',
+    );
+  });
+
+  it.each([
+    ['vazio', ''],
+    ['só espaços', '  '],
+    ['número', 83],
+    ['longo demais', '1234567890123456789012'],
+    ['com HTML', '<b>83</b>'],
+    ['com letras', 'ver cap. 3'],
+  ])('recusa páginas inválidas: %s', (_nome, paginas) => {
+    const o = orientacao({
+      referencias: [{ id: 'r1', paginas }] as unknown as OrientacaoPais['referencias'],
+    });
+    expect(validarConteudo(comOrientacao(o)).erros).toContain(
+      'Marco LG.FON.01: citação da referência "r1" com "paginas" inválido',
+    );
+  });
+
+  it('recusa chave extra na citação e citação que não é texto nem objeto', () => {
+    const extra = orientacao({
+      referencias: [
+        { id: 'r1', paginas: '1', url: 'x' },
+      ] as unknown as OrientacaoPais['referencias'],
+    });
+    expect(validarConteudo(comOrientacao(extra)).erros).toContain(
+      'Marco LG.FON.01: citação da referência "r1" com chave desconhecida "url"',
+    );
+    const lixo = orientacao({ referencias: [42] as unknown as OrientacaoPais['referencias'] });
+    expect(validarConteudo(comOrientacao(lixo)).erros).toContain(
+      'Marco LG.FON.01: citação de referência inválida (esperado texto ou { id, paginas })',
+    );
+  });
+
   it('acusa referência inexistente também dentro do texto de uma vertente', () => {
     const c = comOrientacao(
       orientacao({
