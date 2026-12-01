@@ -1158,6 +1158,303 @@
           }
         }
       }
+    },
+    {
+      "id": "LG.ORA.01",
+      "linha": "LG.ORA",
+      "ordem": 1,
+      "titulo": "Nomeia objetos e pessoas do dia a dia",
+      "descricaoPais": "Usa palavras para chamar as coisas e as pessoas que conhece: mamãe, água, bola, cachorro.",
+      "evidencias": [
+        "Diz o nome de pelo menos dez objetos, pessoas ou animais familiares",
+        "Aponta e nomeia figuras de um livro simples"
+      ],
+      "idadeTipica": 2,
+      "idadeIntroducao": {},
+      "preRequisitos": [],
+      "bncc": ["EI02EF01"],
+      "orientacaoPais": {
+        "porQueImporta": "Aos 2 anos o vocabulário cresce depressa, e cada palavra nova nasce de **conversa de verdade** com um adulto atento. Nomear o que vê é o primeiro passo para pedir, contar e, mais tarde, ler e escrever.",
+        "comoParticipar": "Narre o dia em voz simples e calma: “Vamos pegar o copo. O copo é azul.” Mostre as coisas da casa e diga o nome uma vez, sem exigir que a criança repita. Olhem livros de figuras grandes e deixe que ela aponte; se ela disser “au-au”, responda “isso, é o cachorro!”, dando a palavra completa sem corrigir.",
+        "sinaisDeAtencao": "Cada criança tem seu ritmo, e a fala varia muito. Vale conversar com o pediatra ou com quem acompanha a criança se ela quase não usa palavras para se comunicar, se parece não ouvir ou não responder quando chamada, ou se a fala que já tinha parou de aparecer. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["rcnei-conhecimento-de-mundo", "bncc", "caderneta-crianca-2022"],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "Ofereça objetos reais e pequenas cestas com poucas coisas de cada vez, dizendo o nome com clareza e devagar. A criança aprende a palavra junto com a coisa de verdade.",
+            "referencias": ["montessori-mente-absorvente"]
+          },
+          "Waldorf": {
+            "comoParticipar": "A fala chega pela imitação: narre o que você faz enquanto faz, com frases curtas e voz calma, e cante versinhos que se repetem todos os dias.",
+            "referencias": ["steiner-educacao-crianca"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.ORA.02",
+      "linha": "LG.ORA",
+      "ordem": 2,
+      "titulo": "Junta duas ou três palavras em frases",
+      "descricaoPais": "Diz frases curtas como “quero água”, “mamãe vem” ou “bola caiu”.",
+      "evidencias": [
+        "Pede o que quer usando duas ou três palavras",
+        "Responde a uma pergunta simples com uma frase curta"
+      ],
+      "idadeTipica": 2.5,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.ORA.01"],
+      "bncc": ["EI02EF01"],
+      "orientacaoPais": {
+        "porQueImporta": "Juntar palavras é o começo da **gramática**: a criança descobre que as palavras, em ordem, dizem mais do que sozinhas. É também o jeito de pedir ajuda e participar da conversa da família.",
+        "comoParticipar": "Quando a criança disser uma palavra, devolva a frase um pouco maior: ela diz “água” e você responde “você quer água”. Dê tempo para ela falar e espere sem apressar. Cantem cantigas com gestos e repitam as mesmas frases nas rotinas (“mais pão?”, “acabou!”).",
+        "sinaisDeAtencao": "Se aos 2 anos e meio a criança ainda só usa palavras soltas, vale conversar com o pediatra, sem pressa, para checar a audição e acompanhar o desenvolvimento da fala. Se perceber que ela entende pouco do que você diz, mencione isso também. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["rcnei-conhecimento-de-mundo", "bncc", "caderneta-crianca-2022"]
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.ORA.03",
+      "linha": "LG.ORA",
+      "ordem": 3,
+      "titulo": "Conta algo que viveu",
+      "descricaoPais": "Conta, com ajuda, o que fez ou viu: “fui no parque e caí”.",
+      "evidencias": [
+        "Relata um fato recente com uma ou duas frases",
+        "Responde a “o que você fez hoje?” com ajuda do adulto"
+      ],
+      "idadeTipica": 3,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.ORA.02"],
+      "bncc": ["EI02EF05", "EI03EF01"],
+      "orientacaoPais": {
+        "porQueImporta": "Contar o que viveu exige lembrar, ordenar e escolher palavras. Essa **fala sobre o que já passou** é a base de toda narrativa, oral e escrita, e fortalece o vínculo: a criança se sente ouvida.",
+        "comoParticipar": "Na volta do passeio ou na hora de dormir, pergunte com interesse: “O que você mais gostou hoje?”. Ajude com perguntas curtas (“Com quem você brincou?”) e repita o que ela contou para ela ouvir sua história organizada. Fotos e desenhos do dia ajudam a lembrar.",
+        "sinaisDeAtencao": "Aos 3 anos é comum a criança contar de forma confusa e misturar fatos, e isso é esperado. Vale conversar com o pediatra ou com a escola se a fala é muito difícil de entender para quem convive com ela, ou se ela não consegue responder a perguntas simples. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["rcnei-conhecimento-de-mundo", "bncc"],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "A narração é central: depois de uma leitura ou passeio curto, peça que a criança conte com as próprias palavras, sem interromper nem corrigir.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.ORA.04",
+      "linha": "LG.ORA",
+      "ordem": 4,
+      "titulo": "Pergunta e usa palavras novas",
+      "descricaoPais": "Faz perguntas como “por quê?” e “o que é isso?”, e começa a usar palavras que ouviu.",
+      "evidencias": [
+        "Faz perguntas para entender o que vê",
+        "Usa uma palavra nova que ouviu numa conversa ou história"
+      ],
+      "idadeTipica": 3.5,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.ORA.03"],
+      "bncc": ["EI03EF01"],
+      "orientacaoPais": {
+        "porQueImporta": "A fase dos “porquês” é um sinal de curiosidade, não de teimosia. Perguntar e **ouvir respostas variadas** amplia o vocabulário e o jeito de pensar, o que mais tarde ajuda na compreensão de textos.",
+        "comoParticipar": "Responda com calma, e quando não souber diga “vamos descobrir juntos”. Introduza uma palavra nova por dia dentro de uma frase com sentido (“a folha está **úmida**, está molhadinha”). Leia em voz alta livros com palavras além das que a criança usa.",
+        "sinaisDeAtencao": "Se aos 4 anos a criança tem muita dificuldade para ser entendida por pessoas fora da família, ou quase não faz perguntas nem participa de conversas, vale conversar com o pediatra ou com a escola. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["rcnei-conhecimento-de-mundo", "bncc", "nelp-alfabetizacao-inicial"],
+        "porVertente": {
+          "Clássico": {
+            "comoParticipar": "A criança pequena gosta de nomear e repetir: apresente poemas curtos e nomes de coisas, plantas e animais, e deixe que ela os repita de memória.",
+            "referencias": ["sayers-lost-tools"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.ORA.05",
+      "linha": "LG.ORA",
+      "ordem": 5,
+      "titulo": "Narra em sequência: começo, meio e fim",
+      "descricaoPais": "Conta uma história conhecida ou um fato na ordem em que aconteceu.",
+      "evidencias": [
+        "Reconta uma história curta na ordem certa",
+        "Usa palavras como “primeiro”, “depois” e “no fim”"
+      ],
+      "idadeTipica": 4,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.ORA.03", "LG.ORA.04"],
+      "bncc": ["EI03EF05", "EI03EF06"],
+      "orientacaoPais": {
+        "porQueImporta": "Narrar na ordem é pensar no tempo e em causa e consequência. Quem reconta histórias entende melhor o que ouve e **chega mais preparado à leitura e à escrita**, quando for a hora.",
+        "comoParticipar": "Escolha um conto curto e conhecido, leia mais de uma vez e peça que a criança reconte com ajuda de desenhos ou bonecos. Se ela esquecer um pedaço, pergunte “e depois?”. Aceite o jeito dela contar; o objetivo é a ordem, não as palavras exatas.",
+        "sinaisDeAtencao": "Recontar com começo, meio e fim se firma ao longo dos 4 e 5 anos. Se por volta dos 5 anos a criança ainda não consegue contar nem um fato simples em sequência, mesmo com ajuda, vale conversar com a escola ou com um profissional que acompanhe a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["rcnei-conhecimento-de-mundo", "bncc", "nelp-alfabetizacao-inicial"],
+        "porVertente": {
+          "Waldorf": {
+            "comoParticipar": "Conte a história de cabeça, com a mesma sequência de palavras por vários dias; a repetição ajuda a criança a guardar a ordem e, depois, a recontar.",
+            "referencias": ["steiner-educacao-crianca"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.LET.01",
+      "linha": "LG.LET",
+      "ordem": 1,
+      "titulo": "Percebe que letras são diferentes de desenhos",
+      "descricaoPais": "Entende que as letras “servem para ler”, diferentes de um desenho ou de um rabisco.",
+      "evidencias": [
+        "Diferencia uma letra de uma figura quando perguntam",
+        "Aponta para um texto e diz que ali “tem escrito”"
+      ],
+      "idadeTipica": 3,
+      "idadeIntroducao": {},
+      "preRequisitos": [],
+      "bncc": ["EI02EF08", "EI03EF09"],
+      "orientacaoPais": {
+        "porQueImporta": "Antes de saber o nome das letras, a criança precisa perceber que a escrita **é um tipo especial de marca**, que diz algo. Essa descoberta nasce de conviver com textos de verdade: rótulos, placas, livros e bilhetes.",
+        "comoParticipar": "Leia em voz alta placas, rótulos e bilhetes apontando com o dedo (“aqui diz leite”). Deixe a criança ver você escrever listas e recados. Brinque de “letra ou desenho?” com revistas e embalagens, sem cobrança.",
+        "sinaisDeAtencao": "Nesta idade não se espera que a criança conheça letras. Se, aos 4 anos, ela ainda não demonstra interesse algum por livros, figuras ou marcas escritas, vale conversar com o pediatra ou com a escola. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["ferreiro-teberosky-psicogenese", "bncc", "soares-alfabetizacao-metodos"],
+        "porVertente": {
+          "Waldorf": {
+            "comoParticipar": "Antes dos 6 anos e meio a Waldorf não ensina letras de modo formal: ofereça histórias, canções, formas desenhadas e escrita à vista no ambiente, sem exercício de letras. Este marco se vive só como interesse espontâneo.",
+            "referencias": ["steiner-educacao-crianca"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.LET.02",
+      "linha": "LG.LET",
+      "ordem": 2,
+      "titulo": "Reconhece a letra inicial do próprio nome",
+      "descricaoPais": "Aponta ou diz que a primeira letra do seu nome é “a minha”.",
+      "evidencias": [
+        "Reconhece a primeira letra do próprio nome em meio a outras",
+        "Mostra a letra do nome em uma etiqueta ou cartaz"
+      ],
+      "idadeTipica": 3.5,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.LET.01"],
+      "bncc": ["EI02EF08", "EI03EF09"],
+      "orientacaoPais": {
+        "porQueImporta": "O **nome próprio** é a primeira palavra escrita que faz sentido para a criança, e a primeira letra dele costuma ser a primeira que ela reconhece. É uma âncora afetiva para conhecer as outras letras.",
+        "comoParticipar": "Escreva o nome da criança em letras de forma maiúsculas, em etiquetas de gaveta, caderno e copo. Mostre a primeira letra e fale o nome dela. Brinque de achar a “letra do seu nome” em placas e embalagens. Deixe que ela rabisque o nome do jeito dela, sem corrigir.",
+        "sinaisDeAtencao": "O reconhecimento de letras acontece em ritmos muito diferentes. Se aos 5 anos a criança ainda não reconhece a primeira letra do próprio nome e não demonstra interesse por letras, vale conversar com a escola ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "ferreiro-teberosky-psicogenese",
+          "bncc",
+          "morais-sistema-escrita-alfabetica"
+        ],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "Use letras de lixa ou letras móveis só quando a criança demonstrar interesse, sempre pelo som, e comece pelas do nome dela.",
+            "referencias": ["montessori-mente-absorvente"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.LET.03",
+      "linha": "LG.LET",
+      "ordem": 3,
+      "titulo": "Reconhece letras do nome em outros lugares",
+      "descricaoPais": "Acha as letras do seu nome em placas, embalagens e livros.",
+      "evidencias": [
+        "Encontra pelo menos duas letras do nome em um texto",
+        "Diz “tem a minha letra!” ao ver uma em placas ou rótulos"
+      ],
+      "idadeTipica": 4,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.LET.02"],
+      "bncc": ["EI03EF09"],
+      "orientacaoPais": {
+        "porQueImporta": "Ver as mesmas letras em lugares diferentes ensina que a letra **continua sendo a mesma** mesmo em tamanhos, cores e fontes variadas. Esse reconhecimento é um passo para ligar letras e sons depois.",
+        "comoParticipar": "Façam um passeio de “caça às letras” pela casa e pela rua: cada letra do nome da criança vale um ponto de alegria. Use cartazes simples, cardápios e rótulos. Se a criança confundir letras parecidas, apenas mostre a certa, sem corrigir de modo duro.",
+        "sinaisDeAtencao": "Muitas crianças trocam letras parecidas (como b e d) até os 6 a 7 anos, e isso é comum. Se aos 5 anos a criança não reconhece nenhuma letra do próprio nome, vale conversar com a escola ou com o pediatra. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "ferreiro-teberosky-psicogenese",
+          "bncc",
+          "morais-sistema-escrita-alfabetica"
+        ]
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
+    },
+    {
+      "id": "LG.LET.04",
+      "linha": "LG.LET",
+      "ordem": 4,
+      "titulo": "Nomeia algumas letras",
+      "descricaoPais": "Diz o nome de várias letras que conhece, como as do nome da família.",
+      "evidencias": [
+        "Nomeia pelo menos cinco letras mostradas separadamente",
+        "Relaciona uma letra à primeira letra de uma palavra conhecida"
+      ],
+      "idadeTipica": 4,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.LET.03"],
+      "bncc": ["EI03EF09"],
+      "orientacaoPais": {
+        "porQueImporta": "Nomear letras dá à criança um **vocabulário para falar da escrita**. Reconhecer as letras com segurança, junto com a atenção aos sons da fala, é um dos melhores sinais de preparação para alfabetizar.",
+        "comoParticipar": "Brinque com cartas de letras das pessoas da casa (mãe, pai, irmãos, bichos), nomeando uma por vez. Nomeie também o som quando fizer sentido (“M de mamãe”). Mantenha curto e divertido, e pare quando a criança perder o interesse.",
+        "sinaisDeAtencao": "Aos 4 anos o normal é conhecer algumas letras, não todas. Se aos 5 anos a criança conhece poucas letras mesmo com contato e brincadeiras, e demonstra desânimo ao ver letras, vale conversar com a escola ou com um profissional. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["nelp-alfabetizacao-inicial", "bncc", "morais-sistema-escrita-alfabetica"],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "Apresente as letras pelo som, em lições curtas de três tempos (“este é o /m/”, “mostre o /m/”, “qual é este?”), a partir do interesse da criança.",
+            "referencias": ["montessori-mente-absorvente"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      }
     }
   ]
 }

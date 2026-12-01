@@ -1,0 +1,70 @@
+{
+  "id": "atv-lg-ora-cartas-da-sequencia",
+  "titulo": "Cartas da sequência: plantar uma semente",
+  "marcos": ["LG.ORA.05", "LG.ORA.04"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [4, 6],
+  "duracaoMin": 12,
+  "preparoMin": 2,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente. Sementes miúdas só com adulto por perto: podem ser engolidas; use feijão ou semente grande e lave as mãos depois.",
+  "palavrasChave": ["sequência", "semente", "plantar", "cartas", "ordem"],
+  "objetivo": "A criança ordena uma sequência de acontecimentos e a conta em voz alta.",
+  "passos": [
+    {
+      "titulo": "Desenhar as cenas",
+      "minutos": 4,
+      "texto": "Junto com a criança, desenhem quatro cartas: semente na mão, semente na terra, regar, planta crescida."
+    },
+    {
+      "titulo": "Ordenar",
+      "minutos": 3,
+      "texto": "Embaralhe as cartas. A criança coloca na ordem e diz o que aconteceu em cada uma.",
+      "fala": "O que vem primeiro?"
+    },
+    {
+      "titulo": "Plantar de verdade",
+      "minutos": 4,
+      "texto": "Plantem um feijão num copo com algodão úmido ou terra. A criança conta o que vão fazer: “Primeiro… depois…”"
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Ordena as cartas e conta com “primeiro” e “depois”",
+      "Faz uma pergunta sobre a semente"
+    ],
+    "emDesenvolvimento": ["Ordena só com ajuda", "Diz o nome das cartas sem relacioná-las"]
+  },
+  "ajustes": {
+    "dificil": "Use só três cartas.",
+    "facil": "Acrescente cartas (a flor, o fruto) e peça que conte a história inteira."
+  },
+  "materiais": [
+    {
+      "item": "Papel e lápis de cor",
+      "deCasa": true
+    },
+    {
+      "item": "Feijão, copo e algodão ou terra",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Ordena as cartas e conta com “primeiro” e “depois”",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Faz uma pergunta sobre a semente",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (se ordenou as cartas, o que contou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

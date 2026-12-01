@@ -1,0 +1,80 @@
+{
+  "id": "atv-lg-ora-conta-do-dia",
+  "titulo": "Conta do dia",
+  "marcos": ["LG.ORA.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["relato", "dia", "conversa", "lembrar", "contar"],
+  "objetivo": "A criança conta, com ajuda, uma coisa que viveu no dia.",
+  "passos": [
+    {
+      "titulo": "Escolher o momento",
+      "minutos": 1,
+      "texto": "Sente-se com a criança, num lugar calmo, depois de um passeio, da escola ou do lanche."
+    },
+    {
+      "titulo": "Perguntar",
+      "minutos": 6,
+      "texto": "Pergunte uma coisa de cada vez: “Aonde nós fomos?” “Quem estava lá?” “O que você mais gostou?” Dê tempo; se travar, ofereça uma pista: “Você andou de balanço?”",
+      "fala": "O que você mais gostou hoje?"
+    },
+    {
+      "titulo": "Devolver",
+      "minutos": 3,
+      "texto": "Repita a história com as palavras dela, em duas ou três frases. “Então hoje você foi ao parque e andou de balanço.”"
+    },
+    {
+      "titulo": "Registro",
+      "minutos": 2,
+      "texto": "Desenhe, junto com a criança, o momento de que mais gostou. Escreva embaixo o que ela contar."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Conta um fato com uma ou duas frases",
+      "Responde às perguntas sobre o que viveu"
+    ],
+    "emDesenvolvimento": ["Responde só “sim” ou “não”", "Conta com ajuda de uma foto ou desenho"]
+  },
+  "ajustes": {
+    "dificil": "Use uma só pergunta (“o que você mais gostou?”) e aceite uma palavra.",
+    "facil": "Peça que ela conte do começo ao fim, dizendo “primeiro” e “depois”."
+  },
+  "materiais": [
+    {
+      "item": "Lápis de cor ou giz de cera",
+      "deCasa": true
+    },
+    {
+      "item": "Uma folha",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Conta um fato com uma ou duas frases",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Responde às perguntas sobre o que viveu",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança contou… (o fato, as palavras novas que usou)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Desenhe o que você mais gostou hoje",
+      "legenda": "O adulto escreve embaixo o que a criança contar."
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

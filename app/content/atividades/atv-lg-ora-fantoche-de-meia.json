@@ -1,0 +1,70 @@
+{
+  "id": "atv-lg-ora-fantoche-de-meia",
+  "titulo": "Conversa com o fantoche de meia",
+  "marcos": ["LG.ORA.02", "LG.ORA.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [2, 4],
+  "duracaoMin": 10,
+  "preparoMin": 2,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Escolha só objetos maiores que o punho da criança e sem peças soltas: nada de peça pequena que caiba na boca. Sem cobrança: se ela não disser a palavra, diga você e siga a brincadeira. O fantoche é de meia, sem botões nem olhos colados: desenhe os olhos com caneta própria para tecido ou use só o formato.",
+  "palavrasChave": ["fantoche", "meia", "conversa", "frase"],
+  "objetivo": "A criança conversa com um fantoche e usa frases curtas para responder e contar.",
+  "passos": [
+    {
+      "titulo": "Apresentar",
+      "minutos": 2,
+      "texto": "Calce a meia na mão e faça o fantoche cumprimentar: “Oi! Eu sou o Tutu.” Deixe que a criança toque.",
+      "fala": "Oi! Quem é você?"
+    },
+    {
+      "titulo": "Conversar",
+      "minutos": 6,
+      "texto": "O fantoche pergunta: “O que você comeu hoje?” “Cadê o seu sapato?” Aceite qualquer resposta e devolva com uma frase maior. Se a criança quiser, ela calça o fantoche e fala por ele."
+    },
+    {
+      "titulo": "Despedir",
+      "minutos": 2,
+      "texto": "O fantoche dá tchau e “dorme” na gaveta, com um beijinho."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Responde ao fantoche com uma palavra ou frase",
+      "Conta algo do dia ao fantoche"
+    ],
+    "emDesenvolvimento": ["Só observa o fantoche ou o abraça", "Responde com gestos"]
+  },
+  "ajustes": {
+    "dificil": "Fique só em dois cumprimentos e deixe que a criança abrace o fantoche.",
+    "facil": "Peça que a criança conte ao fantoche o que fez hoje, em duas frases."
+  },
+  "materiais": [
+    {
+      "item": "Uma meia limpa",
+      "deCasa": true
+    },
+    {
+      "item": "Caneta para tecido (opcional, usada só por adulto)",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Responde ao fantoche com uma palavra ou frase",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Conta algo do dia ao fantoche",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (o que disse ao fantoche, se quis calçar)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

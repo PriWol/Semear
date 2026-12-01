@@ -1,0 +1,70 @@
+{
+  "id": "atv-lg-let-bingo-das-letras",
+  "titulo": "Bingo das letras da família",
+  "marcos": ["LG.LET.04", "LG.LET.03"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [4, 6],
+  "duracaoMin": 12,
+  "preparoMin": 4,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["bingo", "letras", "nomes da família", "jogo"],
+  "objetivo": "A criança nomeia letras ao jogar com os nomes das pessoas da casa.",
+  "passos": [
+    {
+      "titulo": "Montar",
+      "minutos": 4,
+      "texto": "Escreva a primeira letra de cada pessoa da casa em cartões grandes. Faça cartelas com três ou quatro dessas letras."
+    },
+    {
+      "titulo": "Jogar",
+      "minutos": 6,
+      "texto": "Você sorteia um cartão, diz a letra e o nome (“M de Mamãe”). A criança marca na cartela com um desenho ou risco, e logo diz o nome da letra.",
+      "fala": "Quem tem o M?"
+    },
+    {
+      "titulo": "Fechar",
+      "minutos": 2,
+      "texto": "Quando a cartela completar, todos comemoram e leem os nomes juntos."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Nomeia pelo menos três letras do jogo", "Liga a letra ao nome de alguém"],
+    "emDesenvolvimento": [
+      "Reconhece só as letras do próprio nome",
+      "Precisa de ajuda para achar na cartela"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só três cartões e as letras do nome dela e de quem mora com ela.",
+    "facil": "Peça que diga outra palavra que comece com a mesma letra."
+  },
+  "materiais": [
+    {
+      "item": "Cartões de papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis de cor ou giz de cera",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Nomeia pelo menos três letras do jogo",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Liga a letra ao nome de alguém",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (letras que nomeou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

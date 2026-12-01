@@ -1,0 +1,65 @@
+{
+  "id": "atv-lg-ora-quero-mais-uma-palavra",
+  "titulo": "Quero mais… na hora do lanche",
+  "marcos": ["LG.ORA.02", "LG.ORA.01"],
+  "vertentes": ["Waldorf", "Montessori", "Charlotte Mason", "Religioso"],
+  "idade": [2, 3],
+  "duracaoMin": 10,
+  "cuidados": "Atenção: fique junto da criança o tempo todo durante o lanche. Ofereça só alimentos macios, em pedaços pequenos e seguros para a idade, e nunca deixe a criança comer andando ou deitada. Sem cobrança: peça a palavra uma vez e, se ela não disser, ofereça e continue.",
+  "palavrasChave": ["lanche", "pedir", "frases", "duas palavras", "rotina"],
+  "objetivo": "A criança usa duas palavras para pedir algo numa rotina conhecida.",
+  "passos": [
+    {
+      "titulo": "Preparar",
+      "minutos": 2,
+      "texto": "Sirva um lanche simples (fruta macia em pedaços, pão) em pouca quantidade, deixando o resto à vista."
+    },
+    {
+      "titulo": "Dar o modelo",
+      "minutos": 5,
+      "texto": "Antes de servir mais, mostre o que está pedindo e diga a frase: “Mais pão.” Espere uns segundos. Se ela tentar qualquer som, sirva e repita a frase completa: “Mais pão! Aqui.”",
+      "fala": "O que você quer?"
+    },
+    {
+      "titulo": "Trocar de papel",
+      "minutos": 3,
+      "texto": "Deixe que ela “sirva” você, com a mesma frase: “Mais água?” e finja que bebe com gosto."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Pede com duas palavras (“mais pão”) pelo menos uma vez",
+      "Imita a frase que você disse"
+    ],
+    "emDesenvolvimento": ["Pede só apontando ou com uma palavra", "Imita o final da frase"]
+  },
+  "ajustes": {
+    "dificil": "Aceite um gesto ou uma palavra e devolva a frase completa.",
+    "facil": "Peça três palavras (“mais pão, por favor”), ou cores e tamanhos (“pão grande”)."
+  },
+  "materiais": [
+    {
+      "item": "Um lanche simples e seguro",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Pede com duas palavras (“mais pão”) pelo menos uma vez",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Imita a frase que você disse",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (frases que disse ao pedir, o que ela pediu)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

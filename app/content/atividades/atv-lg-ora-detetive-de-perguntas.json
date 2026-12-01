@@ -1,0 +1,75 @@
+{
+  "id": "atv-lg-ora-detetive-de-perguntas",
+  "titulo": "Detetive de perguntas",
+  "marcos": ["LG.ORA.04"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "preparoMin": 2,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["perguntas", "por quê", "curiosidade", "investigar"],
+  "objetivo": "A criança faz perguntas sobre o que observa e ouve respostas com palavras novas.",
+  "passos": [
+    {
+      "titulo": "Escolher um objeto",
+      "minutos": 2,
+      "texto": "Pegue algo curioso da casa (uma folha, uma pedra grande, uma concha, uma lupa de brinquedo, sem peças soltas)."
+    },
+    {
+      "titulo": "Perguntar juntos",
+      "minutos": 6,
+      "texto": "Diga: “Vamos ser detetives. O que será isso?” Deixe que a criança olhe, toque e pergunte. Responda com uma frase e uma palavra nova: “É uma folha. As nervuras são essas linhas.”",
+      "fala": "O que você quer saber?"
+    },
+    {
+      "titulo": "Anotar",
+      "minutos": 3,
+      "texto": "Anote as perguntas dela numa folha, em letra de forma. As que ficarem sem resposta viram o “dever de detetive” para outro dia."
+    },
+    {
+      "titulo": "Fechar",
+      "minutos": 1,
+      "texto": "Leia as perguntas em voz alta e elogie a curiosidade."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Faz pelo menos duas perguntas sobre o objeto",
+      "Repete uma palavra nova que você disse"
+    ],
+    "emDesenvolvimento": ["Só observa e toca", "Repete a pergunta do adulto"]
+  },
+  "ajustes": {
+    "dificil": "Dê o modelo da pergunta e peça que ela repita uma.",
+    "facil": "Peça que ela tente responder as próprias perguntas e que invente uma explicação, mesmo imaginária."
+  },
+  "materiais": [
+    {
+      "item": "Um objeto curioso e seguro",
+      "deCasa": true
+    },
+    {
+      "item": "Papel e lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Faz pelo menos duas perguntas sobre o objeto",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Repete uma palavra nova que você disse",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (perguntas que fez, palavra nova)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

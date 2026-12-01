@@ -1,0 +1,74 @@
+{
+  "id": "atv-lg-let-caca-a-letra",
+  "titulo": "Caça à letra",
+  "marcos": ["LG.LET.03", "LG.LET.04"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [4, 6],
+  "duracaoMin": 12,
+  "preparoMin": 2,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["letra", "caça", "nome", "embalagens", "procurar"],
+  "objetivo": "A criança procura e reconhece letras do nome em embalagens e livros e nomeia algumas delas.",
+  "passos": [
+    {
+      "titulo": "Escolher a letra",
+      "minutos": 2,
+      "texto": "Escolha uma letra do nome da criança e mostre num cartão: “Hoje vamos caçar o A.”"
+    },
+    {
+      "titulo": "Caçar",
+      "minutos": 7,
+      "texto": "Com embalagens, jornais ou livros, a criança procura a letra e aponta. Diga o nome da letra toda vez que ela achar. Pare ao cansar.",
+      "fala": "Achou! Que letra é essa?"
+    },
+    {
+      "titulo": "Contar",
+      "minutos": 3,
+      "texto": "Contem quantas vezes acharam. Registre com risquinhos numa folha."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Acha a letra pedida em pelo menos dois lugares",
+      "Diz o nome de uma letra que achou"
+    ],
+    "emDesenvolvimento": ["Mistura letras parecidas", "Acha só com sua ajuda"]
+  },
+  "ajustes": {
+    "dificil": "Escolha uma letra bem diferente das outras, como a do nome, e procure só em embalagens.",
+    "facil": "Procure duas letras ao mesmo tempo ou peça uma palavra que comece com a letra."
+  },
+  "materiais": [
+    {
+      "item": "Embalagens limpas, jornal ou livros",
+      "deCasa": true
+    },
+    {
+      "item": "Um cartão com a letra",
+      "deCasa": true
+    },
+    {
+      "item": "Papel e lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Acha a letra pedida em pelo menos dois lugares",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Diz o nome de uma letra que achou",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (letra caçada, quantas achou)",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

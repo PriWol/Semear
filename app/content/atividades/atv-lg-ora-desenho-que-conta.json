@@ -1,0 +1,78 @@
+{
+  "id": "atv-lg-ora-desenho-que-conta",
+  "titulo": "Desenho que conta uma história",
+  "marcos": ["LG.ORA.03", "LG.ORA.05"],
+  "vertentes": ["Waldorf", "Clássico", "Charlotte Mason", "Montessori", "Religioso"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "cuidados": "Atenção: fique junto da criança o tempo todo. Lápis, giz e tesoura só com supervisão do adulto, longe da boca; a tesoura fica com o adulto. Sem cobrança: se ela não quiser falar ou responder, aceite e siga em frente.",
+  "palavrasChave": ["desenho", "história", "narrar", "sequência"],
+  "objetivo": "A criança desenha e conta o desenho, ordenando o que aconteceu.",
+  "passos": [
+    {
+      "titulo": "Desenhar",
+      "minutos": 5,
+      "texto": "A criança desenha o que quiser, sem modelo. Fique perto, sem corrigir."
+    },
+    {
+      "titulo": "Contar",
+      "minutos": 5,
+      "texto": "Pergunte: “Me conta o seu desenho?” Faça perguntas abertas: “Quem é este?” “O que ele está fazendo?” “E depois?”",
+      "fala": "Me conta esse desenho?"
+    },
+    {
+      "titulo": "Escrever o que ela disse",
+      "minutos": 2,
+      "texto": "Anote embaixo, em letra de forma, uma frase que ela disse, lendo em voz alta."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Conta o que desenhou com pelo menos uma frase",
+      "Diz o que aconteceu antes e depois"
+    ],
+    "emDesenvolvimento": [
+      "Diz só o nome das coisas (“casa, sol”)",
+      "Precisa de perguntas para continuar"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Aceite o nome do que desenhou e pergunte uma coisa só.",
+    "facil": "Peça que invente três desenhos e conte como uma história: começo, meio e fim."
+  },
+  "materiais": [
+    {
+      "item": "Papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis de cor ou giz de cera",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Conta o que desenhou com pelo menos uma frase",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    },
+    {
+      "texto": "Diz o que aconteceu antes e depois",
+      "resposta": "☐ sem ajuda   ☐ com ajuda   ☐ ainda não"
+    }
+  ],
+  "perguntaFicha": "Hoje a criança… (o que contou, se usou “depois”)",
+  "folhas": [
+    {
+      "tipo": "desenho",
+      "titulo": "Desenhe e depois me conte",
+      "legenda": "O adulto escreve embaixo o que a criança contar."
+    }
+  ],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
