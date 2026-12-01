@@ -347,7 +347,7 @@ só **monta** a sessão, com id fixo (plano + dia) para abrir duas vezes não ge
 | **Marco** | Uma conquista observável numa linha (ex.: identifica a sílaba inicial). |
 | **Orientação para os pais** | Texto pedagógico de um marco, recolhido na jornada ("Para os pais"): por que importa, como participar, sinais de atenção e o que a vertente da família acrescenta. |
 | **Conferência profissional** | Estado (`pendente` ou `conferida`) guardado em `revisao.conferenciaProfissional`; faz a tela mostrar um selo único de aviso, que some quando vira conferida (ADR 0037). |
-| **Referência** | Obra do catálogo bibliográfico (`referencias.json`) citada nos marcos, exibida em ABNT. |
+| **Referência** | Obra do catálogo bibliográfico (`referencias.json`) citada nos marcos, exibida em ABNT. A citação pode levar `paginas` (`{ id, paginas }`), que aparece só na referência, nunca no corpo. |
 | **Fronteira** | O primeiro marco da linha que a criança ainda não consolidou. |
 | **Marcos ativos** | Os marcos sendo trabalhados agora (fronteira + o seguinte, no máx. 2). |
 | **Pista** | Uma linha, ou uma linha num idioma (no domínio de Línguas). |

@@ -247,7 +247,7 @@ São linhas ou marcos **adicionais**, que só aparecem quando a vertente é a pr
   "bncc": [],                             // códigos da BNCC: OBRIGATÓRIO em LG e MA (portfólio, §8)
   "orientacaoPais": {                     // OBRIGATÓRIO: texto de apoio, lido sob demanda ("Para os pais"; ADR 0017)
     "porQueImporta": "...", "comoParticipar": "...", "sinaisDeAtencao": "...",
-    "referencias": ["id-em-referencias.json"],
+    "referencias": ["id-em-referencias.json"],  // ou { "id": "...", "paginas": "83" }: a página aparece só na referência (", p. 83.")
     "porVertente": { "Waldorf": { "comoParticipar": "...", "referencias": [] } }  // só quem tem algo a acrescentar
   },
   "autoria": { "origem": "ia" | "humano", "revisadoPor": "...", "revisadoEm": "2026-10-20", "status": "rascunho" | "revisado" | "publicado" }

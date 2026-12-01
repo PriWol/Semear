@@ -1,7 +1,7 @@
 // Orientação para os pais: escolhe o que mostrar de acordo com a vertente da família.
 // Funções puras: recebem o índice do conteúdo e a família por parâmetro.
 import type { IndiceConteudo } from './conteudo';
-import type { Familia, OrientacaoPais, Referencia, Vertente } from './tipos';
+import type { CitacaoReferencia, Familia, OrientacaoPais, Referencia, Vertente } from './tipos';
 
 /** Uma vertente da família com algo a acrescentar sobre o marco. */
 export interface OrientacaoDaVertente {
@@ -11,12 +11,18 @@ export interface OrientacaoDaVertente {
   comoParticipar: string;
 }
 
+/** Referência do catálogo com as páginas que o marco cita, quando houver. */
+export interface ReferenciaCitada {
+  ref: Referencia;
+  paginas?: string;
+}
+
 export interface OrientacaoDaFamilia {
   geral: Pick<OrientacaoPais, 'porQueImporta' | 'comoParticipar' | 'sinaisDeAtencao'>;
   /** principal primeiro, depois as inspirações na ordem em que a família as escolheu */
   vertentes: OrientacaoDaVertente[];
   /** referências do texto geral e das vertentes exibidas, sem repetir */
-  referencias: Referencia[];
+  referencias: ReferenciaCitada[];
 }
 
 /** 6.5 → "6,5": as idades aparecem no formato brasileiro. */
@@ -37,9 +43,20 @@ function preencherIdade(texto: string, idade: number | undefined): string {
  * Referência em ABNT. O título vem entre `*` (itálico) para passar por `textoRico`.
  * Ex.: `MORAIS, Artur Gomes de. *Consciência fonológica*. Belo Horizonte: Autêntica, 2019.`
  */
-export function formatarReferencia(r: Referencia): string {
-  const base = `${r.autores}. *${r.titulo}*. ${r.veiculo}, ${r.ano}.`;
+export function formatarReferencia(r: Referencia, paginas?: string): string {
+  // ABNT: a página fecha a referência ("..., 2022, p. 83."); sem páginas a saída é a de sempre.
+  const pag = paginas ? `, p. ${paginas}` : '';
+  const base = `${r.autores}. *${r.titulo}*. ${r.veiculo}, ${r.ano}${pag}.`;
   return r.link ? `${base} Disponível em: ${r.link}.` : base;
+}
+
+/** Id da citação, seja ela texto simples ou objeto com páginas. */
+export function idDaCitacao(c: CitacaoReferencia): string {
+  return typeof c === 'string' ? c : c.id;
+}
+
+export function paginasDaCitacao(c: CitacaoReferencia): string | undefined {
+  return typeof c === 'string' ? undefined : c.paginas;
 }
 
 /** null = o marco não existe (a tela não mostra nada). A orientação é obrigatória em todo marco (ADR 0017). */
@@ -54,7 +71,7 @@ export function orientacaoParaFamilia(
 
   const vertentesDaFamilia = [familia.vertentePrincipal, ...familia.inspiracoes];
   const vertentes: OrientacaoDaVertente[] = [];
-  const idsDeReferencia = [...orientacao.referencias];
+  const citacoes: CitacaoReferencia[] = [...orientacao.referencias];
   for (const vertente of new Set(vertentesDaFamilia)) {
     const texto = orientacao.porVertente?.[vertente];
     if (!texto) continue;
@@ -63,12 +80,21 @@ export function orientacaoParaFamilia(
       principal: vertente === familia.vertentePrincipal,
       comoParticipar: preencherIdade(texto.comoParticipar, marco.idadeIntroducao[vertente]),
     });
-    idsDeReferencia.push(...texto.referencias);
+    citacoes.push(...texto.referencias);
   }
 
-  const referencias = [...new Set(idsDeReferencia)]
-    .map((id) => idx.referencia(id))
-    .filter((r): r is Referencia => r !== undefined);
+  // Mesma obra com páginas diferentes continua em linhas separadas; só id+páginas iguais se juntam.
+  const vistas = new Set<string>();
+  const referencias: ReferenciaCitada[] = [];
+  for (const c of citacoes) {
+    const id = idDaCitacao(c);
+    const paginas = paginasDaCitacao(c);
+    const chave = `${id}\u0000${paginas ?? ''}`;
+    const ref = idx.referencia(id);
+    if (!ref || vistas.has(chave)) continue;
+    vistas.add(chave);
+    referencias.push(paginas ? { ref, paginas } : { ref });
+  }
 
   const { porQueImporta, comoParticipar, sinaisDeAtencao } = orientacao;
   return { geral: { porQueImporta, comoParticipar, sinaisDeAtencao }, vertentes, referencias };
