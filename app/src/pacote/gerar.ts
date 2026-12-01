@@ -14,6 +14,7 @@ import { ehLetra, NOME_LETRA } from '../domain/letra';
 import { observacoesDasAtividades, type Observacao } from '../domain/registro';
 import { marcosVisiveis, revisaVisivel } from '../domain/conteudo';
 import { dataBR } from '../domain/datas';
+import { adequacaoDeIdade } from '../domain/idade-sugestao';
 import { precisaAvisoDeConferencia, TEXTO_SELO_CONFERENCIA } from '../domain/revisao';
 import { rotuloDoMaterial, type IdentidadeCaderno } from '../domain/material';
 import { escapar, html, textoRico, type HtmlSeguro } from '../ui/html';
@@ -75,6 +76,9 @@ function roteiroDaAtividade(a: Atividade, e: EntradaPacote, primeira: boolean): 
   const marcos = marcosVisiveis(idx, a);
   const revisao = revisaVisivel(idx, a);
   const nomeMarco = (id: string) => `${id} · ${e.marco(id)?.titulo ?? ''}`;
+  // S2-5: as mesmas notas da tela da sessão. A sessão gravada só guarda os ids, então recalcula pela regra pura
+  // (domain/idade-sugestao.ts) com a idade da data da sessão. Dentro da faixa a lista é vazia: folha igual à de antes.
+  const notasDeIdade = adequacaoDeIdade(a, e.idade).notas;
   return html`<div class="${primeira ? '' : 'atividade-sep'}">
     <h1>${a.titulo}</h1>
     <p>
@@ -88,6 +92,7 @@ function roteiroDaAtividade(a: Atividade, e: EntradaPacote, primeira: boolean): 
       ${revisao.length ? html` &nbsp;·&nbsp; <b>Revisão:</b> ${revisao.map(nomeMarco).join(' · ')}` : ''}
     </p>
     ${a.materialImpresso ? html`<p>📖 <b>Material impresso:</b> ${rotuloDoMaterial(a.materialImpresso, e.cadernos)}</p>` : ''}
+    ${notasDeIdade.map((n) => html`<p class="aviso-idade">${n}</p>`)}
     ${primeira ? cabecalhoMeta(e) : ''}
     <h2>🎯 Objetivo</h2>
     <p>${textoRico(a.objetivo)}</p>
