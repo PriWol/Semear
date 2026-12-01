@@ -170,6 +170,9 @@ test('Trazer uma cópia guardada: botão por teclado, arquivo válido restaura, 
     page.getByRole('button', { name: 'Guardar uma cópia dos meus dados' }).click(),
   ]);
   const arquivo = (await download.path())!;
+  // O download sai no clique, mas a tela é redesenhada depois (marcarBackup + atualizar): o botão
+  // focado antes disso é trocado por outro. "Última cópia: hoje" marca o fim do redesenho.
+  await expect(page.getByText(/Última cópia: hoje/)).toBeVisible();
 
   // O botão recebe foco por teclado e abre o seletor de arquivo com Enter.
   const trazer = page.getByRole('button', { name: 'Trazer uma cópia guardada' });
