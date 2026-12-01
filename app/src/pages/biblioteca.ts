@@ -2,6 +2,7 @@ import type { FabricaPagina } from '../ui/app';
 import { html } from '../ui/html';
 import { figuraGravura } from '../ui/gravura';
 import { seloDeConferencia } from '../ui/selo';
+import { rotuloDePaginas } from '../domain/material';
 import { CADERNOS, enderecoDoPdf, VOLUMES } from '../tesouro';
 import type { CadernoTesouro, UnidadeTesouro, VolumeTesouro } from '../tesouro';
 
@@ -59,7 +60,7 @@ function cartao(c: DadosCartao) {
             <a href="${enderecoDoPdf(c.arquivo, u.paginas[0])}" target="_blank" rel="noopener"
               >Unidade ${u.numero} · ${u.titulo}</a
             >
-            <span class="nota">p. ${u.paginas[0]}–${u.paginas[1]}</span>
+            <span class="nota">${rotuloDePaginas(u.paginas)}</span>
             ${rotuloDoVolume(u)}
           </li>`,
       )}

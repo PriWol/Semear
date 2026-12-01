@@ -148,12 +148,25 @@ function toquesDaVertente(
 
 const PREPARO_PADRAO_MIN = 5;
 
+/**
+ * Um cuidado por atividade, na ordem do pacote, sem deduplicar: o mesmo texto em duas atividades
+ * aparece duas vezes, cada um com o nome da sua, para nenhum aviso de saúde se perder (#141, IMP-2).
+ */
+function cuidadosPorAtividade(
+  atividades: readonly Atividade[],
+): { titulo: string; texto: string }[] {
+  return atividades.flatMap((a) => {
+    const texto = a.cuidados?.trim();
+    return texto ? [{ titulo: a.titulo, texto }] : [];
+  });
+}
+
 function paginaMateriais(e: EntradaPacote): HtmlSeguro {
   const materiais = [
     ...new Map(e.atividades.flatMap((a) => a.materiais).map((m) => [m.item, m])).values(),
   ];
   const toques = toquesDaVertente(e);
-  const cuidados = [...new Set(e.atividades.map((a) => a.cuidados?.trim()).filter(Boolean))];
+  const cuidados = cuidadosPorAtividade(e.atividades);
   // O preparo é do adulto e fica fora da duração da sessão (#71). Sem dado, os 5 min de sempre.
   // Se só parte das atividades informa o preparo, as outras contam os 5 min de sempre.
   const preparo = e.atividades.some((a) => a.preparoMin !== undefined)
@@ -170,7 +183,7 @@ function paginaMateriais(e: EntradaPacote): HtmlSeguro {
           <li>Folhas da criança impressas, ou o tablet no modo tablet</li>
           <li>Ficha de registro e uma caneta</li>
         </ul>
-        ${cuidados.length ? html`<p class="caixa cuidados"><b>⚠️ Cuidados:</b> ${textoRico(cuidados.join(' '))}</p>` : ''}
+        ${cuidados.map((c) => html`<p class="caixa cuidados aviso-cuidado">⚠ <b>Atenção:</b> <b>${c.titulo}:</b> ${textoRico(c.texto)}</p>`)}
       </div>
       <div>
         <h2>${TITULO_INDICACAO[e.livro?.tipo ?? 'livro']}</h2>
@@ -215,6 +228,13 @@ function paginaMateriais(e: EntradaPacote): HtmlSeguro {
   </section>`;
 }
 
+/** Título em destaque e código pequeno ao lado; sem título (marco desconhecido), só o código (#141, IMP-7). */
+function celulaMarco(marcoId: string, titulo: string | undefined): HtmlSeguro {
+  return titulo
+    ? html`<b>${titulo}</b> <small class="cod">${marcoId}</small>`
+    : html`<small class="cod sem-titulo">${marcoId}</small>`;
+}
+
 function paginaFicha(e: EntradaPacote): HtmlSeguro {
   const unicos =
     e.observacoes ?? observacoesDasAtividades(e.atividades, () => false, { marco: e.marco });
@@ -247,7 +267,7 @@ function paginaFicha(e: EntradaPacote): HtmlSeguro {
         (l) =>
           html`<tr>
             <td>
-              <b>${l.marcoId}</b>${l.idioma ? ` · ${IDIOMAS[l.idioma]}` : ''}${l.revisao ? ' (revisão)' : ''}<br />${e.marco(l.marcoId)?.titulo ?? ''}
+              ${celulaMarco(l.marcoId, e.marco(l.marcoId)?.titulo)}${l.idioma ? ` · ${IDIOMAS[l.idioma]}` : ''}${l.revisao ? ' (revisão)' : ''}
             </td>
             <td class="c">☐</td>
             <td class="c">☐</td>
@@ -285,6 +305,7 @@ function paginaFicha(e: EntradaPacote): HtmlSeguro {
       <div></div>
       <div></div>
     </div>
+    <p class="aviso-ficha">Registro de apoio da Caderneta. Não substitui o pediatra.</p>
     ${rodapeEducador(`Sessão ${e.sessao.codigo} · gerada em ${dataBR(e.sessao.criadaEm)}`, 'Educador · ficha')}
   </section>`;
 }
