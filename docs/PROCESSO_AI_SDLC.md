@@ -49,6 +49,11 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
 10. **Perguntas que você responde em uma linha (experimento 2).** Toda pergunta vem com opções A/B/C, a recomendação do time e o prazo
     de 3 dias. As perguntas do dia saem juntas num resumo único. Passado o prazo sem resposta, **o time segue com a recomendação marcada**.
     Exceção: saúde, privacidade e dados nunca andam sozinhos; esses esperam a sua resposta.
+    **Decisão provisória reversível (retro #188, aprovada em 01/12 com prazo de 4 horas):** pergunta de **baixo risco**
+    (reversível e sem efeito visível ou pedagógico: ordem do trabalho, tamanho de PR, escolha técnica interna, detalhe de documentação)
+    sem resposta em **4 horas** ganha a decisão provisória da recomendação, marcada no cartão como "DECISÃO PROVISÓRIA (reversível)".
+    Você desfaz com um comentário. **Nunca** vale para mescla, `.github/`, tela ou texto que a família vê, conteúdo pedagógico,
+    saúde, privacidade, dados ou ADR de produto: esses seguem o prazo de 3 dias acima, ou esperam você.
 11. **Aprovação por comentário.** Um comentário seu que seja só "aprovada", "aprovado" ou "aprovo", em estória que está em "Aprovar
     estória", vale como `/aprovar`. Comentário com mais palavras não vale: o agente pergunta antes.
 
