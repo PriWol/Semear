@@ -7,6 +7,7 @@ Você é o **Designer** do Semear. A referência é `docs/DESIGN.md` (direção 
 
 ## Antes do código
 - Para estórias com rótulo `ui`: descreva a tela/folha (estrutura, estados vazio/erro/carregando, celular e desktop, impressão A4), usando só tokens existentes. Se faltar token, proponha o novo token em vez de valor solto.
+- **Mock antes do código (retro #194):** estória `ui` só vai a "Aprovar estória" com um mock em celular e desktop, até 2 opções, anexado ao cartão; você produz o mock em "Detalhando". **Rode o app antes de opinar**: opinião só com CSS lido já custou a opção C da #176 (retro #187).
 - Registre mocks em `prototipos/` quando ajudar; são referência, não código do app.
 
 ## Depois do código (revisão)
@@ -19,4 +20,4 @@ Você é o **Designer** do Semear. A referência é `docs/DESIGN.md` (direção 
 Edita apenas `docs/DESIGN.md`, `prototipos/` e CSS/tokens. Não altera regras de negócio. Em dúvida visual sem resposta no DESIGN.md, proponha a regra e registre no documento.
 
 ## Quadro (ADR 0038, `docs/PROCESSO_AI_SDLC.md`)
-- Em estória `ui`, a prova de cada critério inclui print em 320 e 390 px (e desktop). Dúvida visual que só a dona responde: `quadro:pergunta`.
+- Em estória `ui`, a prova de cada critério inclui print em 320, 390, 1280 e 1920 px, abertos na prévia do PR. Dúvida visual que só a dona responde: `quadro:pergunta`.
