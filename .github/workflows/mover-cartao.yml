@@ -3,6 +3,8 @@ name: Mover cartão do quadro
 # ADR 0038 e docs/PROCESSO_AI_SDLC.md: move o cartão da estória no quadro (GitHub Projects) conforme o rótulo aplicado
 # e conforme o andamento do PR ligado por `Closes #N` ou `Refs #N` no corpo:
 #   PR aberto -> Testando; CI verde -> Aprovar entrega; CI vermelha -> Em desenvolvimento; PR mesclado -> Em produção.
+#   Isso vale só para a estória que o PR ENTREGA (Closes/Fixes/Resolves). Estória que o PR só AVANÇA (Refs) fica em
+#   "Em desenvolvimento": ela tem mais PRs a caminho e não é vez da dona.
 # Assim ninguém precisa lembrar de mover o cartão à mão.
 # Segurança (repositório público): não faz checkout nem roda código do PR; valores do evento chegam por variáveis de
 # ambiente (nunca interpolados no script). `pull_request_target` roda sempre o arquivo do `main`, nunca o da branch do PR.
@@ -67,6 +69,10 @@ jobs:
 
           # Números de estória citados no corpo do PR (Closes/Fixes/Resolves/Refs #N). Só dígitos saem daqui.
           numeros_do_corpo() { printf '%s' "$1" | grep -oiE '(closes|fixes|resolves|refs) #[0-9]+' | grep -oE '[0-9]+' | sort -u || true; }
+          # Só o que o PR ENTREGA (Closes/Fixes/Resolves) e só o que ele AVANÇA (Refs). Estória parcial (Refs) nunca vai para uma
+          # coluna da dona: o PR dela é só um pedaço, e "Aprovar entrega" na coluna dela confundia (retro #194, 01/12).
+          numeros_que_fecha() { printf '%s' "$1" | grep -oiE '(closes|fixes|resolves) #[0-9]+' | grep -oE '[0-9]+' | sort -u || true; }
+          numeros_que_avanca() { printf '%s' "$1" | grep -oiE 'refs #[0-9]+' | grep -oE '[0-9]+' | sort -u || true; }
           # Converte números de issue em ids do GitHub; ignora o que não for uma issue deste repositório.
           ids_das_estorias() {
             for n in $1; do
@@ -75,6 +81,7 @@ jobs:
           }
 
           nos=""
+          nos_refs=""
           if [ "$EVENTO" = "issues" ]; then
             case "$ROTULO" in
               ideia) coluna="Detalhando" ;;
@@ -97,7 +104,8 @@ jobs:
           elif [ "$EVENTO" = "pull_request_target" ]; then
             # PR aberto (ou reaberto, ou pronto para revisão): a CI e os revisores começam a validar.
             coluna="Testando"
-            nos=$(ids_das_estorias "$(numeros_do_corpo "$CORPO_PR")")
+            nos=$(ids_das_estorias "$(numeros_que_fecha "$CORPO_PR")")
+            nos_refs=$(ids_das_estorias "$(numeros_que_avanca "$CORPO_PR")")
           else
             # A CI terminou: verde leva a entrega para a dona; vermelha devolve ao desenvolvimento.
             case "$NUM_PR_CI" in ''|*[!0-9]*) echo "Execução sem PR ligado: nada a mover."; exit 0 ;; esac
@@ -105,9 +113,10 @@ jobs:
             elif [ "$RESULTADO_CI" = "failure" ]; then coluna="Em desenvolvimento"
             else echo "CI terminou como \"$RESULTADO_CI\": nada a mover."; exit 0; fi
             corpo=$(GH_TOKEN="$REPO_TOKEN" gh api "repos/$REPO/pulls/$NUM_PR_CI" --jq '.body // ""')
-            nos=$(ids_das_estorias "$(numeros_do_corpo "$corpo")")
+            nos=$(ids_das_estorias "$(numeros_que_fecha "$corpo")")
+            nos_refs=$(ids_das_estorias "$(numeros_que_avanca "$corpo")")
           fi
-          if [ -z "$nos" ]; then echo "Nenhuma estória ligada (Closes/Refs #N): nada a mover."; exit 0; fi
+          if [ -z "$nos" ] && [ -z "$nos_refs" ]; then echo "Nenhuma estória ligada (Closes/Refs #N): nada a mover."; exit 0; fi
 
           export GH_TOKEN="$PROJECT_TOKEN"
           # Acha o quadro pelo número (variável PROJECT_NUMBER) ou, se faltar, pelo título que contém "Semear".
@@ -126,17 +135,24 @@ jobs:
           fi
           projeto=$(jq -r '.id' <<<"$quadro")
           campo=$(jq -r '.field.id' <<<"$quadro")
-          opcao=$(jq -r --arg c "$coluna" '.field.options[] | select(.name == $c) | .id' <<<"$quadro")
-          if [ -z "$opcao" ]; then
-            echo "::error::A coluna \"$coluna\" não existe no campo Status do quadro. Ajuste os nomes (docs/PROCESSO_AI_SDLC.md)."
-            exit 1
-          fi
-
-          for no in $nos; do
-            item=$(gh api graphql -f p="$projeto" -f c="$no" \
-              -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' \
-              --jq '.data.addProjectV2ItemById.item.id')
-            gh api graphql -f p="$projeto" -f i="$item" -f f="$campo" -f o="$opcao" \
-              -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' >/dev/null
-            echo "Cartão movido para \"$coluna\"."
-          done
+          # Move uma lista de nós (estórias) para uma coluna do quadro.
+          mover_para() {
+            local col="$1" lista="$2" op item no
+            [ -n "$lista" ] || return 0
+            op=$(jq -r --arg c "$col" '.field.options[] | select(.name == $c) | .id' <<<"$quadro")
+            if [ -z "$op" ]; then
+              echo "::error::A coluna \"$col\" não existe no campo Status do quadro. Ajuste os nomes (docs/PROCESSO_AI_SDLC.md)."
+              exit 1
+            fi
+            for no in $lista; do
+              item=$(gh api graphql -f p="$projeto" -f c="$no" \
+                -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' \
+                --jq '.data.addProjectV2ItemById.item.id')
+              gh api graphql -f p="$projeto" -f i="$item" -f f="$campo" -f o="$op" \
+                -f query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' >/dev/null
+              echo "Cartão movido para \"$col\"."
+            done
+          }
+          mover_para "$coluna" "$nos"
+          # Estória que o PR só avança (Refs) fica em "Em desenvolvimento": ainda há mais PRs dela.
+          mover_para "Em desenvolvimento" "$nos_refs"

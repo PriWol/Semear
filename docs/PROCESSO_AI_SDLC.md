@@ -80,7 +80,7 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
 | CI terminou vermelha | Em desenvolvimento |
 | PR mesclado (só estória com `Closes #N`) | Em produção |
 
-Só vale para PR com branch neste repositório (nunca fork). O corpo do PR é lido só para extrair números `#N`. Os revisores
+Vale para a estória que o PR **entrega** (`Closes`/`Fixes`/`Resolves`). Estória que o PR só **avança** (`Refs #N`) fica em "Em desenvolvimento" durante todos os PRs dela: nunca vai para uma coluna sua por causa de um pedaço (retro #194, 01/12). Só vale para PR com branch neste repositório (nunca fork). O corpo do PR é lido só para extrair números `#N`. Os revisores
 automáticos não movem cartão; achado bloqueante (`bloqueado`) continua sendo um veto que a dona vê no PR.
 
 Quem aplica: o PM (`ideia` → `aguardando-aprovacao`), você (`aprovada`), o Dev B ao fechar as revisões (`quadro:testando`),
