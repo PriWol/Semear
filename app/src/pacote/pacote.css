@@ -636,6 +636,20 @@ body.tablet .dia-bloco.oculto {
     break-inside: avoid;
   }
 }
+/* Nota de idade no roteiro do educador (#166, S2-5). Borda lateral sólida + texto em tinta escura:
+   continua legível em impressão P&B (não depende de cor de fundo). Sem altura fixa. */
+.educador .aviso-idade {
+  margin: 2mm 0 3mm;
+  padding: 1.5mm 3mm;
+  border: 1px solid var(--linha);
+  border-left: 1.2mm solid var(--verde);
+  border-radius: 2mm;
+  background: var(--verde-claro);
+  color: var(--tinta);
+  font-size: 10pt;
+  line-height: 1.4;
+  break-inside: avoid;
+}
 .atividade-sep {
   border-top: 2px solid var(--verde-claro);
   margin: 6mm 0 2mm;
