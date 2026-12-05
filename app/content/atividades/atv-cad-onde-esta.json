@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Esconda um brinquedo sob um de três panos e pergunte em qual está."
+  },
   "materiais": [
     {
       "item": "Dois ou três panos (ou guardanapos de tecido) e um brinquedo ou bichinho que a criança goste",

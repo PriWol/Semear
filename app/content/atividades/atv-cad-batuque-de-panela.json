@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Peça que a criança escolha entre forte e fraco, rápido e devagar, e use dois instrumentos: um forte e um fraco."
+  },
   "materiais": [
     {
       "item": "Uma panela ou lata, uma colher de pau, e uma toalha dobrada para abafar, se for preciso",

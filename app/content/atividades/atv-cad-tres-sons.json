@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Compare os sons com a janela fechada e depois aberta: quais mudam?"
+  },
   "materiais": [
     {
       "item": "Nenhum; um lugar com uns poucos sons (janela, quintal, varanda)",

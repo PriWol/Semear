@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Pule de um lado para o outro de uma linha de fita no chão e faça o “sapo”: agachada, pulando bem baixo."
+  },
   "materiais": [
     {
       "item": "Botas (ou pés descalços), uma poça de verdade, ou um tapete azul ou uma toalha no chão fazendo de poça",
