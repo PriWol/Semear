@@ -6,7 +6,7 @@
   "idade": [2, 4],
   "duracaoMin": 10,
   "preparoMin": 2,
-  "cuidados": "Use roupas folgadas e sem cordões soltos no pescoço. Fique junto o tempo todo. Cuidado com botões e fechos pequenos que possam soltar e ir à boca de outras crianças. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Use roupas folgadas e sem cordões soltos no pescoço. Fique junto o tempo todo. Cuidado com botões e fechos pequenos que possam soltar e ir à boca de outras crianças. Não substitui o pediatra.",
   "objetivo": "A criança veste uma peça de roupa (meias, casaco, camiseta folgada) com um adulto por perto, e ajuda só quando pede.",
   "passos": [
     {
@@ -70,6 +70,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

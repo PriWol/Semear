@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 10,
-  "cuidados": "Atenção: Só folhas caídas; não tire do galho; nada de plantas desconhecidas na boca; lave as mãos depois. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Só folhas caídas; não tire do galho; nada de plantas desconhecidas na boca; lave as mãos depois. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["folhas", "passeio", "coleção", "tamanho", "cor"],
   "objetivo": "A criança junta cinco folhas caídas, dá nome a cada uma (grande, pequena, amarela) e as põe em fila, da maior para a menor.",
   "passos": [
@@ -87,6 +87,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

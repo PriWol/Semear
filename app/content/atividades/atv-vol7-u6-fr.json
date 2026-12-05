@@ -12,7 +12,7 @@
   "idade": [3, 6],
   "duracaoMin": 10,
   "preparoMin": 3,
-  "cuidados": "Não pare para “testar” se a criança sabe as cores, e não corrija a cor que a criança disser: pergunte “onde você viu essa cor?”. Tintas e giz de cera só os que forem atóxicos. Na caça às cores, combine antes o que pode pegar (nada quebrável ou pontudo) e fique junto. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Orientação ainda sem conferência por profissional; em dúvida sobre fala ou audição, converse com o pediatra.",
+  "cuidados": "Não pare para “testar” se a criança sabe as cores, e não corrija a cor que a criança disser: pergunte “onde você viu essa cor?”. Tintas e giz de cera só os que forem atóxicos. Na caça às cores, combine antes o que pode pegar (nada quebrável ou pontudo) e fique junto. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Em dúvida sobre fala ou audição, converse com o pediatra.",
   "palavrasChave": ["francês", "cores", "rouge", "bleu", "caça às cores"],
   "objetivo": "A criança ouve uma canção francesa cheia de cor, aponta o cartão da cor que o adulto nomeia em francês e acha, pela casa, algo da cor do cartão.",
   "passos": [
@@ -79,6 +79,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

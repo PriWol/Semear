@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Cante quando houver calma. Nos “pum, pum, pum”, bata o pé em chão firme e sem escorregar; a criança imita só se quiser. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Cante quando houver calma. Nos “pum, pum, pum”, bata o pé em chão firme e sem escorregar; a criança imita só se quiser. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["cravo", "rosa", "raiva", "pazes"],
   "objetivo": "A criança conhece uma cantiga sobre brigar e fazer as pazes e uma rima própria da raiva, para usar depois, quando houver calma.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

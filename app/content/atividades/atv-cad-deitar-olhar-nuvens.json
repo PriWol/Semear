@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Não olhe para o sol; use chapéu e protetor solar; verifique a grama (formigas, espinhos). Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Não olhe para o sol; use chapéu e protetor solar; verifique a grama (formigas, espinhos). Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["nuvens", "céu", "deitar", "calma", "manta"],
   "objetivo": "A criança deita ao seu lado, em silêncio, olhando as nuvens, e baixa a agitação depois de correr.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

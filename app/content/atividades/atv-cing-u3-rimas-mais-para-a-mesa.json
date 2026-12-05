@@ -30,7 +30,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Uma rima fixa para a troca (brincar → lavar as mãos → comer) avisa o fim de uma atividade e reduz o “não”: a criança já sabe o que vem. Use sempre a mesma música, na mesma ordem. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Uma rima fixa para a troca (brincar → lavar as mãos → comer) avisa o fim de uma atividade e reduz o “não”: a criança já sabe o que vem. Use sempre a mesma música, na mesma ordem. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -53,6 +53,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

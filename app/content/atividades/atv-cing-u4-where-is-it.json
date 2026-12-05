@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "“In”, “on” e “under” são as palavras de posição mais fáceis de aprender com o corpo, porque se mostram com as mãos. A brincadeira de esconder também treina a memória e a espera, e quando esconde, a criança manda no jogo. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "“In”, “on” e “under” são as palavras de posição mais fáceis de aprender com o corpo, porque se mostram com as mãos. A brincadeira de esconder também treina a memória e a espera, e quando esconde, a criança manda no jogo. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

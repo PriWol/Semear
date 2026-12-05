@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Sem gritar: o som deve ser alegre e em volume moderado. Se a voz ficar cansada, faça uma pausa e ofereça água. Bichinho de pelúcia sem olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Sem gritar: o som deve ser alegre e em volume moderado. Se a voz ficar cansada, faça uma pausa e ofereça água. Bichinho de pelúcia sem olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["voz", "bichos", "grave", "agudo", "sussurro"],
   "objetivo": "A criança brinca com a voz de bichos (grosso e alto, fino e baixinho, sussurro) e escolhe quem fala na conversa.",
   "passos": [
@@ -89,6 +89,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

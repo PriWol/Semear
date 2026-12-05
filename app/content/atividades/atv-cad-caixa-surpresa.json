@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Só objetos maiores que o punho da criança e sem pontas. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Só objetos maiores que o punho da criança e sem pontas. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["caixa", "tato", "surpresa", "adivinhar", "objetos"],
   "objetivo": "A criança põe a mão numa caixa, apalpa um objeto escondido e tenta dizer o que é, com pistas do adulto.",
   "passos": [
@@ -87,6 +87,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

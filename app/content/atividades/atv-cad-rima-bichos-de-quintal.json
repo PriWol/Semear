@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Pulos em chão firme e sem escorregar, longe de poças fundas e de degraus. Perto de rio ou lago, fique ao lado da criança. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Pulos em chão firme e sem escorregar, longe de poças fundas e de degraus. Perto de rio ou lago, fique ao lado da criança. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["aranha", "sapo-cururu", "bichos", "dedos"],
   "objetivo": "A criança canta jogos de dedos e de pulos sobre bichos e vê a dona aranha cair e subir de novo.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

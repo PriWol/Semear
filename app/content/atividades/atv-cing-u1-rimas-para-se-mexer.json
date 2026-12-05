@@ -30,7 +30,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Rimas para o corpo transformam a rotina de se vestir em brincadeira. Quando a criança estiver com pressa ou com “não”, dê à criança uma escolha (“sun is up” ou “this little piggy”?) em vez de uma ordem. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Rimas para o corpo transformam a rotina de se vestir em brincadeira. Quando a criança estiver com pressa ou com “não”, dê à criança uma escolha (“sun is up” ou “this little piggy”?) em vez de uma ordem. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -53,6 +53,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

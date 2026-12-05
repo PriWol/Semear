@@ -6,7 +6,7 @@
   "idade": [4, 6],
   "duracaoMin": 8,
   "preparoMin": 2,
-  "cuidados": "Escova macia e pasta do tipo e na quantidade indicados pelo dentista ou pelo pediatra; adulto por perto. Banquinho firme e piso seco. O Semear não dá orientação odontológica. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Escova macia e pasta do tipo e na quantidade indicados pelo dentista ou pelo pediatra; adulto por perto. Banquinho firme e piso seco. O Semear não dá orientação odontológica. Não substitui o pediatra.",
   "objetivo": "A criança treina escovar os dentes com cada vez menos ajuda, dentro da rotina de higiene, com um adulto que confere no final.",
   "passos": [
     {
@@ -73,6 +73,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "O abraço firme e lento, embrulhada numa toalha, é um modo conhecido de acalmar crianças pequenas, e dá uma sensação de proteção depois de um banho agitado ou de uma crise. A criança deve poder sair quando quiser. A frase “snug as a bug in a rug” é uma expressão inglesa famosa e fácil de repetir. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "O abraço firme e lento, embrulhada numa toalha, é um modo conhecido de acalmar crianças pequenas, e dá uma sensação de proteção depois de um banho agitado ou de uma crise. A criança deve poder sair quando quiser. A frase “snug as a bug in a rug” é uma expressão inglesa famosa e fácil de repetir. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -80,6 +80,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

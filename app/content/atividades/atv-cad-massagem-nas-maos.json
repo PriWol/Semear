@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Se a criança tiver pele sensível ou alergia, teste antes uma pontinha de creme; não deixe o creme ir aos olhos ou à boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Se a criança tiver pele sensível ou alergia, teste antes uma pontinha de creme; não deixe o creme ir aos olhos ou à boca. Não substitui o pediatra.",
   "palavrasChave": ["massagem", "mãos", "creme", "carinho", "calma"],
   "objetivo": "A criança recebe um toque firme e lento nas mãos, pede licença, aceita ou recusa e se acalma, sabendo que o corpo é da criança.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

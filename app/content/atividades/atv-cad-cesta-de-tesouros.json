@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 8,
-  "cuidados": "Atenção: Tudo precisa ser maior que o punho da criança, para não caber na boca. Fique junto o tempo todo. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Tudo precisa ser maior que o punho da criança, para não caber na boca. Fique junto o tempo todo. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["cesta", "objetos", "nomear", "tato", "vocabulário"],
   "objetivo": "A criança pega, cheira, balança e ouve o nome de cinco objetos reais de casa, e aponta ou entrega um quando pedem.",
   "passos": [
@@ -94,6 +94,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

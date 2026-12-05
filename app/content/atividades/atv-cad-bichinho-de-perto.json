@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 10,
-  "cuidados": "Atenção: Olhar, nunca pegar; afaste-se de abelhas, vespas, aranhas e lagartas peludas; sapato fechado; lave as mãos. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Olhar, nunca pegar; afaste-se de abelhas, vespas, aranhas e lagartas peludas; sapato fechado; lave as mãos. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["bichinho", "formiga", "caracol", "observar", "respeito"],
   "objetivo": "A criança se aproxima devagar de um bichinho (formiga, caracol, joaninha), fica em silêncio olhando e se despede sem tocar.",
   "passos": [
@@ -87,6 +87,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 3,
-  "cuidados": "Atenção: Respire junto e devagar, sem forçar o ar; se a criança ficar tonta, pare e deixe que respire normalmente. Se a criança recusar, não insista: respire você e deixe que a criança observe. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Respire junto e devagar, sem forçar o ar; se a criança ficar tonta, pare e deixe que respire normalmente. Se a criança recusar, não insista: respire você e deixe que a criança observe. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["respiração", "mão", "dedos", "calma"],
   "objetivo": "A criança liga a respiração ao toque num dedo e à contagem de 1 a 5, uma tarefa concreta que não exige ficar em silêncio.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

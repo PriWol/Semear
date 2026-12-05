@@ -6,7 +6,7 @@
   "idade": [3, 5],
   "duracaoMin": 8,
   "preparoMin": 0,
-  "cuidados": "Fique junto. Não force nem dobre os dedos à mão; se cansar ou doer, pare e mude de brincadeira. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Fique junto. Não force nem dobre os dedos à mão; se cansar ou doer, pare e mude de brincadeira. Não substitui o pediatra.",
   "objetivo": "A criança levanta o polegar com a mão fechada (sinal de “legal”) e brinca de mexer um dedo de cada vez.",
   "passos": [
     {
@@ -65,6 +65,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

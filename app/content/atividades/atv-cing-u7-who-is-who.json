@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Os nomes da família são as primeiras palavras de uma criança em qualquer língua, e as fotos dão o objeto a que a palavra se liga. Use os termos que fazem sentido na sua família: este caderno não presume quem mora na casa da criança. A criança já conhece essas pessoas, o que faz da atividade um acerto garantido, e isso ajuda quem se frustra fácil. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Os nomes da família são as primeiras palavras de uma criança em qualquer língua, e as fotos dão o objeto a que a palavra se liga. Use os termos que fazem sentido na sua família: este caderno não presume quem mora na casa da criança. A criança já conhece essas pessoas, o que faz da atividade um acerto garantido, e isso ajuda quem se frustra fácil. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }
