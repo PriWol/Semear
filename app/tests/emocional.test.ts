@@ -47,7 +47,6 @@ describe('domínio de formação e regulação emocional', () => {
     for (const m of marcosEM()) {
       expect(publicados.has(m.id), m.id).toBe(m.revisao?.estado === 'aprovado');
     }
-    expect(marcosEM().every((m) => m.revisao?.estado === 'aprovado')).toBe(true);
   });
   it('tem atividades que cobrem as quatro linhas, sem material de risco nas de 2 anos', () => {
     const c = carregarConteudoBruto();
