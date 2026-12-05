@@ -105,8 +105,9 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
     const feita = diaFeito(d, sessoesDaCrianca);
     const sessaoDoDia = d.sessaoId ? sessoesDaCrianca.find((s) => s.id === d.sessaoId) : undefined;
     const registrada = sessaoDoDia !== undefined && sessaoRegistrada(sessaoDoDia);
-    // Dia que já passou (D11): esmaecido, sem "Marcar como feito"; o que já estava feito segue como estava.
-    const passou = diaPassou(d, hoje) && !feita;
+    // Dia que já passou (D11): esmaecido e sem Trocar/Remover (o plano dele já foi vivido), mas com
+    // "Marcar como feito"/"Registrar como foi": a família registra depois (decisão da dona, #141).
+    const passou = diaPassou(d, hoje);
     return html`<section class="cartao dia-plano ${feita ? 'feito' : ''} ${passou ? 'passado' : ''}" data-dia="${d.dia}">
     <h2>${NOME_DIA[d.dia]} <span class="nota">${d.data.split('-').reverse().slice(0, 2).join('/')}</span> ${feita ? html`<span class="selo-feita">${ROTULO_FEITA}</span>` : ''}</h2>
     ${
@@ -129,17 +130,15 @@ export const paginaSemana: FabricaPagina = async (ctx, params) => {
           </ul>`
     }
     ${
-      passou
-        ? html`<p class="nota">Este dia já passou.</p>`
-        : registrada
-          ? // Desmarcar apagaria a sessão e a observação dela: com registro, só se corrige.
-            html`<a class="botao" href="#/sessao/${sessaoDoDia.id}/registrar">Corrigir registro</a>`
-          : html`<div class="acoes">${
-              d.atividadeIds.length === 0
-                ? ''
-                : // Primário: é o que guarda algo de valor; "Marcar como feito" é só um lembrete (Designer, #142).
-                  html`<a class="botao primario" href="${linkRegistrar(d, sessaoDoDia)}">Registrar como foi</a>`
-            }<button class="botao ${d.feito || d.atividadeIds.length > 0 ? '' : 'primario'}" type="button" data-acao="feito" data-dia="${d.dia}">
+      registrada
+        ? // Desmarcar apagaria a sessão e a observação dela: com registro, só se corrige.
+          html`<a class="botao" href="#/sessao/${sessaoDoDia.id}/registrar">Corrigir registro</a>`
+        : html`<div class="acoes">${
+            d.atividadeIds.length === 0
+              ? ''
+              : // Primário: é o que guarda algo de valor; "Marcar como feito" é só um lembrete (Designer, #142).
+                html`<a class="botao primario" href="${linkRegistrar(d, sessaoDoDia)}">Registrar como foi</a>`
+          }<button class="botao ${d.feito || d.atividadeIds.length > 0 ? '' : 'primario'}" type="button" data-acao="feito" data-dia="${d.dia}">
             ${d.feito ? 'Desmarcar' : 'Marcar como feito'}
           </button></div>${
             d.atividadeIds.length === 0

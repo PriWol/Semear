@@ -111,6 +111,10 @@ for (const caso of CASOS) {
     const ficha = folhas.filter((f) => f.ehFicha);
     expect(ficha).toHaveLength(1);
     expect(ficha[0]?.paginas).toBe(1);
+    // IMP-4: o aviso fixo está na ficha (a mesma checagem de 1 página já o inclui).
+    await expect(
+      pagina.getByText('Registro de apoio da Caderneta. Não substitui o pediatra.'),
+    ).toHaveCount(1);
 
     const esperadas = folhas.reduce((t, f) => t + (f.ehFicha ? 1 : f.paginas), 0);
     const pdf = await pagina.pdf({ preferCSSPageSize: true });

@@ -48,14 +48,26 @@ test('num sábado o plano sai com a próxima semana, sem dias passados', async (
   await expect(page.locator('section.dia-plano.passado')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Marcar como feito' })).toHaveCount(3);
 
-  // "Esta semana" continua acessível: planeja 16, 18 e 20, todos já passados, esmaecidos e sem o botão.
+  // "Esta semana" continua acessível: planeja 16, 18 e 20, todos já passados e esmaecidos, mas com
+  // "Marcar como feito" (decisão da dona, #141); Trocar e Remover somem.
   await abas(page).getByRole('link', { name: 'Esta semana' }).click();
   await expect(abas(page).locator('[aria-current="page"]')).toHaveText('Esta semana');
   await page.getByRole('button', { name: 'Planejar semana' }).click();
   await expect(dias).toHaveCount(3);
   await expect(page.locator('section.dia-plano.passado')).toHaveCount(3);
-  await expect(page.getByRole('button', { name: 'Marcar como feito' })).toHaveCount(0);
-  await expect(dias.first()).toContainText('Este dia já passou');
+  await expect(page.getByRole('button', { name: 'Marcar como feito' })).toHaveCount(3);
+  await expect(page.getByText('Este dia já passou')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Trocar' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Remover' })).toHaveCount(0);
+  await expect(dias.first().getByRole('link', { name: 'Registrar como foi' })).toBeVisible();
+  // O esmaecimento é por cor, nunca por opacity (contraste dos botões).
+  await expect(dias.first()).toHaveCSS('opacity', '1');
+
+  // Marcar um dia passado vira "Desmarcar", e desmarcar volta.
+  await dias.first().getByRole('button', { name: 'Marcar como feito' }).click();
+  await expect(dias.first().getByRole('button', { name: 'Desmarcar' })).toBeVisible();
+  await dias.first().getByRole('button', { name: 'Desmarcar' }).click();
+  await expect(dias.first().getByRole('button', { name: 'Marcar como feito' })).toBeVisible();
 
   // O plano da próxima semana segue guardado, ao lado do desta.
   await abas(page).getByRole('link', { name: 'Próxima semana' }).click();
@@ -69,7 +81,9 @@ test('numa quarta, só os dias anteriores a hoje ficam esmaecidos', async ({ pag
   await expect(dias.nth(0)).toHaveClass(/passado/); // segunda
   await expect(dias.nth(1)).not.toHaveClass(/passado/); // quarta (hoje)
   await expect(dias.nth(1).getByRole('button', { name: 'Marcar como feito' })).toBeVisible();
-  await expect(dias.nth(0).getByRole('button', { name: 'Marcar como feito' })).toHaveCount(0);
+  await expect(dias.nth(0).getByRole('button', { name: 'Marcar como feito' })).toBeVisible();
+  await expect(dias.nth(0).getByRole('button', { name: 'Trocar' })).toHaveCount(0);
+  await expect(dias.nth(1).getByRole('button', { name: 'Trocar' }).first()).toBeVisible();
 });
 
 test('planejar de novo e excluir a sessão usam caixa própria, nunca confirm() do navegador', async ({
