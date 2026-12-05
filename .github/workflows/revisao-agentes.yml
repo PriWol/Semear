@@ -17,9 +17,24 @@ permissions:
   id-token: write
 
 jobs:
+  # PR de fork não recebe segredos nem revisores: em vez de falhar (check vermelho sem motivo), avisa que a
+  # revisão é humana (experimento 1 da retro de 04/12, aprovado pela dona).
+  sem-revisao-fork:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name != github.repository
+    name: Sem revisão automática (fork)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Avisa que a revisão é humana
+        run: |
+          echo "::notice::Sem revisão automática: este PR vem de um fork, que não recebe segredos nem revisores. Revisão humana obrigatória."
+          echo "Sem revisão automática (PR de fork). Revisão humana obrigatória." >> "$GITHUB_STEP_SUMMARY"
+
   revisor:
     # PR do Dependabot não tem acesso aos segredos do repositório e a ação recusa atores bot (ADR 0007).
-    if: github.event.pull_request.draft == false && github.actor != 'dependabot[bot]'
+    # PR de fork não tem segredos: vai para o job acima.
+    if: github.event.pull_request.draft == false && github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     name: Revisor (${{ matrix.agente }})
     runs-on: ubuntu-latest
     strategy:
@@ -34,7 +49,9 @@ jobs:
           - agente: qa
             instrucoes: >-
               Use o subagente `qa`: cada critério de aceite da estória ligada (Closes/Refs) tem teste que
-              falharia sem a mudança? Casos de borda e faixa etária cobertos? Aponte lacunas.
+              falharia sem a mudança? Casos de borda e faixa etária cobertos? Aponte lacunas. Se não conseguir ler a
+              estória ou rodar `npm run check`/e2e, comece o veredito com "NÃO VERIFICADO:" e diga o que faltou; isso
+              não vale como aprovação.
           - agente: seguranca-privacidade
             instrucoes: >-
               Use o subagente `seguranca-privacidade` com o checklist completo. Tem poder de veto.
@@ -49,9 +66,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      # A ação só roda comandos do checkout quando confirma que o autor do PR tem acesso de escrita. O claude[bot]
+      # (PRs do ciclo-agentes.yml) nunca é confirmado, então o revisor saía sem veredito. Afrouxamos só para esse
+      # bot, e só quando a branch é deste repositório; qualquer outro autor continua restrito. Os dados chegam por
+      # variáveis de ambiente, nunca interpolados no script.
+      - name: Decide se o autor do PR é de confiança
+        id: confianca
+        env:
+          AUTOR: ${{ github.event.pull_request.user.login }}
+          TIPO: ${{ github.event.pull_request.user.type }}
+          ORIGEM: ${{ github.event.pull_request.head.repo.full_name }}
+          ESTE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$AUTOR" = "claude[bot]" ] && [ "$TIPO" = "Bot" ] && [ "$ORIGEM" = "$ESTE_REPO" ]; then
+            echo "restringir=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "restringir=true" >> "$GITHUB_OUTPUT"
+          fi
       # fixada por SHA (v1) porque recebe segredos; atualizar conscientemente
       - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         with:
+          restrict_untrusted_prs: ${{ steps.confianca.outputs.restringir }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # PRs abertos pelos agentes do ciclo (ciclo-agentes.yml) saem como claude[bot]; sem isto os 4 revisores
