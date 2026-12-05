@@ -62,6 +62,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Procure só folhas verdes, ou só secas, e esfregue uma folha para cheirar."
+  },
   "materiais": [
     {
       "item": "Uma sacola de pano ou uma cesta; um quintal, uma praça ou uma calçada com árvores",

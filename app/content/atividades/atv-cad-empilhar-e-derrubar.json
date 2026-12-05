@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Dê uma cor a cada bloco (“agora o vermelho”) e empilhem também com almofadas, numa torre fofa."
+  },
   "materiais": [
     {
       "item": "3 a 5 copos plásticos, caixinhas de papelão ou blocos grandes e leves",
