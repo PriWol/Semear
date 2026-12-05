@@ -2,6 +2,7 @@ import './estilos.css';
 import { registerSW } from 'virtual:pwa-register';
 import { VERSAO } from './versao';
 import { rotuloVersao } from './ui/versao';
+import { AVISO_NOVA_VERSAO } from './ui/rotulos';
 import './tokens.css';
 import './tokens-escuro.css';
 import './registro.css';
@@ -44,6 +45,14 @@ function mostrarVersao() {
   if (rotulo) rotulo.textContent = rotuloVersao(VERSAO);
 
   const faixa = document.getElementById('faixa-atualizar');
+  // textContent (nunca innerHTML): o texto vem do código, mas o hábito mantém a regra de escape do projeto.
+  const preencher = (id: string, texto: string) => {
+    const e = document.getElementById(id);
+    if (e) e.textContent = texto;
+  };
+  preencher('faixa-destaque', AVISO_NOVA_VERSAO.destaque);
+  preencher('faixa-detalhe', AVISO_NOVA_VERSAO.detalhe);
+  preencher('atualizar-app', AVISO_NOVA_VERSAO.botao);
   // Com registerType "prompt", a versão nova fica esperando: o educador escolhe a hora de trocar.
   const atualizar = registerSW({
     onNeedRefresh() {
