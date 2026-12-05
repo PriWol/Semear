@@ -1,0 +1,69 @@
+{
+  "id": "atv-em-termometro-do-corpo",
+  "titulo": "Termômetro do corpo",
+  "marcos": ["EM.REG.05"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [6, 9],
+  "duracaoMin": 20,
+  "preparoMin": 5,
+  "cuidados": "Faça fora de um momento de crise. Não obrigue a criança a falar do que sente; ofereça, sem pressão. Se usar almofada para apertar, uma sem partes soltas.",
+  "objetivo": "A criança **reconhece os sinais do corpo** antes de perder a calma e escolhe uma estratégia.",
+  "passos": [
+    {
+      "titulo": "Desenhar o termômetro",
+      "minutos": 8,
+      "texto": "Desenhem um termômetro grande em três faixas: calmo, esquentando, muito forte. Peça que a criança diga o que sente no corpo em cada faixa (coração, barriga, mãos)."
+    },
+    {
+      "titulo": "Escolher estratégias",
+      "minutos": 7,
+      "texto": "Escolham juntos 3 estratégias (respirar fundo, beber água, pedir um tempo, apertar uma almofada) e desenhem ao lado da faixa em que servem."
+    },
+    {
+      "titulo": "Ensaiar",
+      "minutos": 5,
+      "texto": "Conte uma situação (“alguém pegou seu brinquedo”) e pergunte *“como está o termômetro?”* e *“o que você escolhe?”*. Ensaie a estratégia escolhida."
+    }
+  ],
+  "observar": {
+    "consolidado": ["diz o que sente no corpo", "escolhe uma estratégia para se acalmar"],
+    "emDesenvolvimento": [
+      "nomeia só “raiva” sem sinais do corpo",
+      "escolhe a estratégia só com lembrete"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só duas faixas (calmo e muito forte) e uma estratégia.",
+    "facil": "Peça que a criança invente uma estratégia nova e ensine a um irmão ou amigo."
+  },
+  "materiais": [
+    {
+      "item": "Folha grande e canetinhas",
+      "deCasa": true
+    },
+    {
+      "item": "Almofada",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Disse sinais do corpo",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Escolheu uma estratégia",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Qual estratégia a criança escolheu?",
+  "palavrasChave": ["termômetro", "emoções", "respirar", "regulação"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

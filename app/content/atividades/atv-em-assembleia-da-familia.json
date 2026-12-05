@@ -1,0 +1,67 @@
+{
+  "id": "atv-em-assembleia-da-familia",
+  "titulo": "Reunião da família: combinar acordos",
+  "marcos": ["EM.CON.05"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [6, 9],
+  "duracaoMin": 20,
+  "preparoMin": 3,
+  "cuidados": "Atividade só de conversa. Cuide para que todos falem e que ninguém seja exposto; interrompa se a conversa virar briga.",
+  "objetivo": "A criança **combina um acordo em grupo**, cumpre e diz que discorda sem ofender.",
+  "passos": [
+    {
+      "titulo": "Escolher o tema",
+      "minutos": 4,
+      "texto": "Escolham um tema simples (arrumar a sala, uso do tempo de jogo). Cada um tem a vez de falar sem interrupção."
+    },
+    {
+      "titulo": "Discordar com respeito",
+      "minutos": 8,
+      "texto": "Treine as frases: *“eu penso diferente porque…”*, *“posso propor outro jeito?”*. Ouçam todas as ideias e escolham juntos."
+    },
+    {
+      "titulo": "Escrever o acordo",
+      "minutos": 5,
+      "texto": "Escrevam o acordo em uma folha, cada um assina. Combinem quando voltam a conferir."
+    },
+    {
+      "titulo": "Fechar",
+      "minutos": 3,
+      "texto": "Cada um diz uma coisa de que gostou da reunião."
+    }
+  ],
+  "observar": {
+    "consolidado": ["cumpre o que ficou combinado", "discorda com as frases combinadas"],
+    "emDesenvolvimento": ["fala alto para vencer", "se cala e depois reclama (esperado)"]
+  },
+  "ajustes": {
+    "dificil": "Faça só um tema e duas pessoas, com as frases escritas.",
+    "facil": "Peça que a criança conduza a reunião."
+  },
+  "materiais": [
+    {
+      "item": "Folha e lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Participou do acordo",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Discordou sem ofender",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Que frase a criança usou para discordar?",
+  "palavrasChave": ["acordo", "reunião", "combinar", "discordar"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

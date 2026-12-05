@@ -1,0 +1,63 @@
+{
+  "id": "atv-li-meu-dia-em-frases-en",
+  "titulo": "Meu dia em frases, em inglês",
+  "marcos": ["LI.FAL.04"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 9],
+  "duracaoMin": 15,
+  "preparoMin": 5,
+  "cuidados": "Atividade só de conversa e desenho, sem riscos. O educador precisa dominar as frases; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+  "objetivo": "A criança **conta 3 ou 4 frases do seu dia** em inglês, com apoio de figuras.",
+  "passos": [
+    {
+      "titulo": "Cartas da rotina",
+      "minutos": 4,
+      "texto": "Desenhem 4 cartões: acordar, comer, brincar, dormir. Diga uma frase para cada: “I wake up.”, “I eat bread.”, “I play.”, “I sleep.”"
+    },
+    {
+      "titulo": "Meu dia",
+      "minutos": 8,
+      "texto": "A criança escolhe 3 cartões e conta o seu dia: “I woke up. I ate bread. I played.” Ajude com a primeira palavra se precisar."
+    },
+    {
+      "titulo": "Pergunta",
+      "minutos": 3,
+      "texto": "Pergunte “What did you do after lunch?” e deixe a criança responder com uma frase."
+    }
+  ],
+  "observar": {
+    "consolidado": ["diz 3 ou 4 frases sobre o dia", "usa as palavras da rotina"],
+    "emDesenvolvimento": ["diz só palavras soltas", "mistura português e inglês (esperado)"]
+  },
+  "ajustes": {
+    "dificil": "Use só dois cartões e uma frase-modelo para cada.",
+    "facil": "Retire os cartões e peça que conte o dia de ontem."
+  },
+  "materiais": [
+    {
+      "item": "Papel e lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Contou o dia em frases",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Quantas frases disse",
+      "resposta": "_____ frases"
+    }
+  ],
+  "perguntaFicha": "Quais frases a criança disse sozinha?",
+  "palavrasChave": ["rotina", "contar o dia", "inglês"],
+  "idioma": "en",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

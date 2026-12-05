@@ -1,0 +1,63 @@
+{
+  "id": "atv-li-ma-journee-en-phrases-fr",
+  "titulo": "Ma journée en phrases, em francês",
+  "marcos": ["LI.FAL.04"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 9],
+  "duracaoMin": 15,
+  "preparoMin": 5,
+  "cuidados": "Atividade só de conversa e desenho, sem riscos. O educador precisa dominar as frases; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+  "objetivo": "A criança **conta 3 ou 4 frases do seu dia** em francês, com apoio de figuras.",
+  "passos": [
+    {
+      "titulo": "Cartes de la routine",
+      "minutos": 4,
+      "texto": "Desenhem 4 cartões: acordar, comer, brincar, dormir. Diga uma frase para cada: “Je me réveille.”, “Je mange du pain.”, “Je joue.”, “Je dors.”"
+    },
+    {
+      "titulo": "Ma journée",
+      "minutos": 8,
+      "texto": "A criança escolhe 3 cartões e conta o seu dia: “Je me suis réveillé. J'ai mangé du pain. J'ai joué.” Ajude com a primeira palavra se precisar."
+    },
+    {
+      "titulo": "Question",
+      "minutos": 3,
+      "texto": "Pergunte “Qu'est-ce que tu as fait après le déjeuner ?” e deixe a criança responder com uma frase."
+    }
+  ],
+  "observar": {
+    "consolidado": ["diz 3 ou 4 frases sobre o dia", "usa as palavras da rotina"],
+    "emDesenvolvimento": ["diz só palavras soltas", "mistura português e francês (esperado)"]
+  },
+  "ajustes": {
+    "dificil": "Use só dois cartões e uma frase-modelo para cada.",
+    "facil": "Retire os cartões e peça que conte o dia de ontem."
+  },
+  "materiais": [
+    {
+      "item": "Papel e lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Contou o dia em frases",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Quantas frases disse",
+      "resposta": "_____ frases"
+    }
+  ],
+  "perguntaFicha": "Quais frases a criança disse sozinha?",
+  "palavrasChave": ["rotina", "contar o dia", "francês"],
+  "idioma": "fr",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

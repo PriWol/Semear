@@ -1,0 +1,69 @@
+{
+  "id": "atv-ma-pad-dois-montes",
+  "titulo": "Dois montes: separar e dizer como",
+  "marcos": ["MA.PAD.02", "MA.PAD.01"],
+  "vertentes": ["Montessori", "Charlotte Mason", "Waldorf"],
+  "idade": [3, 5],
+  "duracaoMin": 12,
+  "preparoMin": 3,
+  "cuidados": "Use objetos grandes e seguros (blocos, animais de plástico, folhas, pedras lisas maiores que o punho). Evite botões e peças pequenas com crianças que ainda põem coisas na boca. Fique junto.",
+  "objetivo": "A criança **separa objetos em dois montes** por cor ou tamanho e diz como separou.",
+  "passos": [
+    {
+      "titulo": "Misturar",
+      "minutos": 2,
+      "texto": "Ponha numa caixa blocos de duas cores. Mostre dois potes e pergunte: *“Vamos separar? Aqui os vermelhos. E aqui?”*"
+    },
+    {
+      "titulo": "Separar",
+      "minutos": 6,
+      "texto": "Deixe a criança pôr cada bloco no pote certo. Depois mude o conjunto: bolas grandes e pequenas, ou folhas claras e escuras."
+    },
+    {
+      "titulo": "Contar como",
+      "minutos": 4,
+      "texto": "Pergunte *“como você separou?”* e repita a resposta com você. Convide a criança a separar o mesmo conjunto de outro jeito."
+    }
+  ],
+  "observar": {
+    "consolidado": ["separa em dois grupos pelo critério combinado", "diz como separou"],
+    "emDesenvolvimento": [
+      "mistura os critérios no meio",
+      "separa sem dizer como (esperado aos 3 anos)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só dois objetos de cada tipo, bem diferentes, e mostre o primeiro de cada pote.",
+    "facil": "Peça um segundo jeito de separar o mesmo conjunto, ou três grupos."
+  },
+  "materiais": [
+    {
+      "item": "Blocos, bolas ou folhas de duas cores ou tamanhos",
+      "deCasa": true
+    },
+    {
+      "item": "Dois potes ou caixas",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Separou em dois grupos",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Disse o critério",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Como a criança disse que separou?",
+  "palavrasChave": ["classificar", "separar", "grupos", "cor", "tamanho"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

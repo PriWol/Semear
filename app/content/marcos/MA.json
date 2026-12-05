@@ -1277,6 +1277,147 @@
           }
         }
       }
+    },
+    {
+      "id": "MA.PAD.01",
+      "linha": "MA.PAD",
+      "ordem": 1,
+      "titulo": "Junta objetos iguais e diz “mais” ou “um”",
+      "descricaoPais": "Separa dois objetos iguais entre vários (duas meias da mesma cor, duas colheres iguais) e usa “mais” ou “um” com palavras ou gestos.",
+      "evidencias": [
+        "Põe lado a lado dois objetos iguais (mesma cor ou forma)",
+        "Diz ou aponta “mais” quando quer repetir ou “um” quando recebe uma coisa"
+      ],
+      "idadeTipica": 2,
+      "idadeIntroducao": {},
+      "preRequisitos": [],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Achar o que é **igual** é o primeiro passo para classificar, e classificar é a base de contar, comparar e perceber padrões. Aos 2 anos a criança ainda não conta, mas já observa semelhanças e diferenças e começa a usar palavras de quantidade como “mais” e “um”.",
+        "comoParticipar": "Na rotina, brinque de achar pares: as duas meias iguais ao tirar da cesta, os dois sapatinhos, as duas colheres iguais. Diga o que vê em frases curtas (*“Os dois são vermelhos!”*). Ao oferecer comida ou brinquedo, dê *“um”* e pergunte *“quer mais?”*. Use objetos maiores que o punho da criança e fique ao lado.",
+        "sinaisDeAtencao": "Cada criança tem seu ritmo. Se perto dos 3 anos a criança ainda não mostra interesse em juntar coisas parecidas, mesmo com muita brincadeira de pares, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["clements-sarama-early-math", "montessori-mente-absorvente", "bncc"],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "Os jogos de pares do material sensorial (pares de tecidos, de cheiros e de sons) mostram à criança o que é “igual” com poucos objetos reais e uma escolha de cada vez.",
+            "referencias": ["montessori-mente-absorvente"]
+          },
+          "Waldorf": {
+            "comoParticipar": "Para os pequenos, os pares aparecem na vida prática: parear meias, colheres e tigelas na arrumação e nas refeições, com o adulto fazendo junto e cantando baixinho.",
+            "referencias": ["steiner-educacao-crianca"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
+    },
+    {
+      "id": "MA.PAD.02",
+      "linha": "MA.PAD",
+      "ordem": 2,
+      "titulo": "Separa objetos em dois grupos e diz o critério",
+      "descricaoPais": "Divide objetos em dois montes por uma característica (cor ou tamanho) e diz qual é o jeito de separar.",
+      "evidencias": [
+        "Separa objetos em dois grupos por cor ou tamanho",
+        "Diz o critério com palavras (“os vermelhos aqui, os azuis ali”)"
+      ],
+      "idadeTipica": 3,
+      "idadeIntroducao": {},
+      "preRequisitos": ["MA.PAD.01"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "**Classificar** é agrupar pelo que as coisas têm em comum. Quando a criança separa em dois montes e diz o porquê, ela escolhe uma característica e a mantém até o fim, ideia que vai sustentar contagem, comparação e, mais tarde, a organização de dados.",
+        "comoParticipar": "Peça ajuda na arrumação: *“Põe os carrinhos aqui e os bichinhos ali”*. Depois proponha separar botões grandes por cor, ou blocos por tamanho, usando duas caixas. Pergunte *“como você separou?”* e aceite o critério dela. Convide a criança a separar de outro jeito o mesmo conjunto. Em casa com crianças pequenas, prefira objetos grandes, sem peças que caibam na boca.",
+        "sinaisDeAtencao": "Aos 3 anos é comum mudar de critério no meio da tarefa. Se por volta dos 4 anos a criança ainda não consegue juntar objetos por uma característica, mesmo com modelo e muita brincadeira, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["clements-sarama-early-math", "montessori-mente-absorvente", "bncc"],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "Os jogos de classificação com objetos reais (frutas de madeira, animais em miniatura) em duas bandejas deixam a criança escolher o critério e conferir sozinha.",
+            "referencias": ["montessori-mente-absorvente"]
+          },
+          "Charlotte Mason": {
+            "comoParticipar": "Use coisas do dia a dia e da natureza: folhas grandes e pequenas, pedras claras e escuras, em momentos curtos e sem cobrar resposta certa.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
+    },
+    {
+      "id": "MA.SND.09",
+      "linha": "MA.SND",
+      "ordem": 9,
+      "titulo": "Lê, escreve e compara números até 1000",
+      "descricaoPais": "Lê e escreve números com centenas (como 347 ou 705) e diz qual de dois números é maior.",
+      "evidencias": [
+        "Lê e escreve números até 1000",
+        "Compara dois números de três algarismos e diz qual é o maior",
+        "Decompõe 347 em 300, 40 e 7"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["MA.SND.08"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Passar de 100 para 1000 estende o **valor posicional** para a centena: no 347, o 3 vale 300. Quando a criança compara números grandes, ela usa essa ideia para decidir primeiro pela centena, depois pela dezena e pela unidade. É a base das contas maiores e das medidas.",
+        "comoParticipar": "Monte números com material: placas ou papéis de 100, barras de 10 e soltas de 1 (podem ser de papel ou de dinheirinho de brincar). Escreva o número só depois de montar. Jogue *“qual é maior?”* com duas sacolas de papéis e compare olhando primeiro a centena. Leia números reais do dia a dia: preços, páginas, placas de ônibus.",
+        "sinaisDeAtencao": "Números com zero no meio (como 305) costumam confundir e levam tempo. Se aos 9 anos a criança ainda lê os algarismos como valores separados, mesmo com material, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["nunes-bryant-children-doing-mathematics", "kamii-crianca-numero", "bncc"],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "O banco de contas douradas com a centena (o quadrado de cem) e os cartões de unidade, dezena e centena sobrepostos mostram o número se compondo.",
+            "referencias": ["montessori-mente-absorvente"]
+          },
+          "Clássico": {
+            "comoParticipar": "Depois de entender com material, a leitura em voz alta de números de três algarismos, uma vez por dia, ajuda a tornar o hábito firme.",
+            "referencias": ["wise-bauer-well-trained-mind"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
+    },
+    {
+      "id": "MA.OPE.09",
+      "linha": "MA.OPE",
+      "ordem": 9,
+      "titulo": "Multiplica como soma de parcelas iguais e usa as tabuadas do 2, 5 e 10",
+      "descricaoPais": "Entende que 3 grupos de 4 é 4 + 4 + 4 e usa as tabuadas do 2, do 5 e do 10 com apoio.",
+      "evidencias": [
+        "Escreve uma multiplicação como soma de parcelas iguais",
+        "Usa as tabuadas do 2, 5 e 10 para resolver problemas simples"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["MA.OPE.07", "MA.OPE.08"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "A **multiplicação** nasce da soma de grupos iguais: 3 × 4 quer dizer 3 grupos de 4. A tabuada de 2, 5 e 10 é a mais fácil de ligar à contagem de 2 em 2, de 5 em 5 e de 10 em 10, e vira apoio para as outras tabuadas.",
+        "comoParticipar": "Comece com objetos: 3 pratos com 4 bolinhas em cada. Conte de 2 em 2 os sapatos, de 5 em 5 os dedos das mãos e de 10 em 10 as moedas de dez. Escreva a soma (4 + 4 + 4) e só depois o sinal de vezes. Faça problemas do dia a dia: *“4 amigos, 2 biscoitos cada, quantos biscoitos?”*",
+        "sinaisDeAtencao": "Decorar a tabuada leva tempo e é diferente de entender a ideia. Se aos 9 anos a criança ainda não liga multiplicar a juntar grupos iguais, mesmo com objetos, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "nunes-bryant-children-doing-mathematics",
+          "clements-sarama-early-math",
+          "bncc"
+        ],
+        "porVertente": {
+          "Montessori": {
+            "comoParticipar": "O tabuleiro de multiplicação com contas coloridas deixa a criança ver os grupos iguais antes de memorizar.",
+            "referencias": ["montessori-mente-absorvente"]
+          },
+          "Waldorf": {
+            "comoParticipar": "As tabuadas costumam ser vividas pelo ritmo: batidas de palmas e passos, falando a série de 2 em 2, de 5 em 5 e de 10 em 10.",
+            "referencias": ["steiner-educacao-crianca"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
     }
   ]
 }
