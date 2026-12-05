@@ -50,5 +50,6 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0041](0041-estoria-so-de-codigo-sem-aprovacao.md) | Estória só de código não passa pelos portões da dona | Aceito |
 | [0042](0042-previa-por-pr-no-cloudflare-pages.md) | Prévia por PR no Cloudflare Pages | Aceito |
 | [0043](0043-processo-to-be-da-retro-194.md) | Processo proposto pela retro #194: mock antes do código, perguntas com prazo e mescla com portão duro | Aceito |
+| [0044](0044-delegacao-de-mescla-conteudo-e-visual.md) | Delegação de mescla: conteúdo em rascunho e PR visual | Aceito |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.

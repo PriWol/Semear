@@ -1,0 +1,75 @@
+{
+  "id": "atv-li-lei-cantar-e-ler-en",
+  "titulo": "Ler a canção Row, Row, Row Your Boat",
+  "marcos": ["LI.LEI.03"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 8],
+  "duracaoMin": 20,
+  "preparoMin": 5,
+  "cuidados": "Sem pressa e sem comparar com a leitura ou a escrita em português. Se a criança cansar, pare e retome outro dia.",
+  "objetivo": "A criança lê em voz alta 3 ou 4 linhas de uma canção que já canta e conta do que ela fala. A canção é tradicional e de domínio público.",
+  "passos": [
+    {
+      "titulo": "Cantar primeiro",
+      "minutos": 4,
+      "texto": "Cantem juntos “Row, Row, Row Your Boat”, como de costume. A criança já conhece a melodia e as palavras de ouvido."
+    },
+    {
+      "titulo": "Ver a letra",
+      "minutos": 5,
+      "texto": "Escreva a letra em letra grande (veja as linhas abaixo) e leiam juntos apontando cada palavra, devagar, sem melodia."
+    },
+    {
+      "titulo": "Ler sozinha",
+      "minutos": 6,
+      "texto": "A criança lê as linhas em voz alta, uma de cada vez. Se travar, cante a linha baixinho e depois leia de novo."
+    },
+    {
+      "titulo": "Do que fala?",
+      "minutos": 5,
+      "texto": "Pergunte: “Do que fala a canção?”. A criança conta com as próprias palavras, em português. Releiam no dia seguinte, sem pressa."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Lê 3 a 4 linhas da canção", "Conta do que a canção fala"],
+    "emDesenvolvimento": [
+      "Só canta de memória, sem olhar as palavras (aponte com o dedo)",
+      "Lê muito devagar (releia em outros dias)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Leiam só duas linhas, uma você, outra a criança.",
+    "facil": "Peça que a criança copie uma linha e a ilustre."
+  },
+  "materiais": [
+    {
+      "item": "Letra da canção escrita em letra grande: Row, row, row your boat, / Gently down the stream. / Merrily, merrily, merrily, merrily, / Life is but a dream.",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Linhas lidas",
+      "resposta": "_____ de 4"
+    },
+    {
+      "texto": "Contou do que trata",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quantas linhas a criança leu em voz alta?",
+  "palavrasChave": ["leitura", "canção", "voz alta", "en"],
+  "idioma": "en",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
