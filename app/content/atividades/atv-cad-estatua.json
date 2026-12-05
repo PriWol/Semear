@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Faça a estátua de bicho (leão, passarinho, sapo) ou só dos braços, só da cabeça."
+  },
   "materiais": [
     {
       "item": "Uma música cantada por você, ou um rádio; um espaço sem obstáculos",

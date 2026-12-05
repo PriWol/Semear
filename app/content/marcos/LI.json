@@ -100,6 +100,37 @@
       "idiomas": ["en", "fr"]
     },
     {
+      "id": "LI.ESC.04",
+      "linha": "LI.ESC",
+      "ordem": 4,
+      "titulo": "Entende uma história ou um diálogo curtos sem apoio de figuras",
+      "descricaoPais": "Ouve uma história curta ou uma conversa de poucas falas na língua, sem figuras, e responde a perguntas simples.",
+      "evidencias": [
+        "Responde a perguntas simples sobre uma história ouvida sem figuras",
+        "Mostra com gesto ou palavra que entendeu o que aconteceu"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.ESC.03"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Entender sem apoio de imagem é a **escuta de verdade**: a criança usa o som, o contexto e as palavras conhecidas para compreender. É o que prepara para ouvir canções, vídeos e conversas na língua nova.",
+        "comoParticipar": "Conte ou leia em voz alta uma história curta (uma fábula ou um texto seu) em 4 a 6 frases, falando devagar e com gesto no começo. Depois faça 2 ou 3 perguntas de resposta simples (quem, onde, o que). Repita a mesma história em outros dias. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Se a criança entende pouco mesmo em português, ou esquece quase tudo o que ouviu, vale conversar com o pediatra ou com quem acompanha a criança; isso pode não ter relação com a língua nova. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
       "id": "LI.FAL.01",
       "linha": "LI.FAL",
       "ordem": 1,
@@ -192,6 +223,37 @@
         "estado": "aprovado",
         "por": "Dona do produto",
         "em": "2026-11-21"
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.FAL.04",
+      "linha": "LI.FAL",
+      "ordem": 4,
+      "titulo": "Conta algo simples do dia em 3 ou 4 frases",
+      "descricaoPais": "Diz, por exemplo, “I woke up. I ate bread. I played with my dog.” ou “Je me suis réveillée. J'ai mangé du pain. J'ai joué avec mon chien.”",
+      "evidencias": [
+        "Conta 3 ou 4 frases sobre o que fez no dia",
+        "Usa palavras de rotina que já conhece na língua"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.FAL.03"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Contar o que aconteceu é a fala com **propósito de verdade**: a criança junta o vocabulário e as frases que já tem para dizer algo seu. Quando consegue fazer isso, ela passa de repetir modelos para criar frases.",
+        "comoParticipar": "Ao fim do dia, peça um resumo curto na língua, com apoio de um desenho ou de três figuras da rotina (acordar, comer, brincar). Comece oferecendo uma frase-modelo e deixe a criança completar. Corrija só repetindo a frase certa, sem interromper. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Se a criança evita contar na língua nova, volte a jogos e canções. Se aos 9 anos ainda tem muita dificuldade de montar frases mesmo em português, vale conversar com o pediatra, com uma fonoaudióloga ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
       },
       "idiomas": ["en", "fr"]
     },
@@ -386,64 +448,230 @@
       "idiomas": ["en", "fr"]
     },
     {
-      "id": "LI.FAL.04",
-      "linha": "LI.FAL",
-      "ordem": 4,
-      "titulo": "Conta algo simples do dia em 3 ou 4 frases",
-      "descricaoPais": "Diz, por exemplo, “I woke up. I ate bread. I played with my dog.” ou “Je me suis réveillée. J'ai mangé du pain. J'ai joué avec mon chien.”",
+      "id": "LI.LEI.01",
+      "linha": "LI.LEI",
+      "ordem": 1,
+      "titulo": "Reconhece por escrito palavras conhecidas na língua nova",
+      "descricaoPais": "Vê a palavra escrita (como CAT ou CHAT) e a liga à figura ou ao objeto que já sabe nomear na língua nova.",
       "evidencias": [
-        "Conta 3 ou 4 frases sobre o que fez no dia",
-        "Usa palavras de rotina que já conhece na língua"
+        "Liga 4 ou mais palavras escritas às figuras certas",
+        "Aponta a palavra que o adulto diz entre duas ou três"
       ],
-      "idadeTipica": 8,
+      "idadeTipica": 6,
       "idadeIntroducao": {},
-      "preRequisitos": ["LI.FAL.03"],
+      "preRequisitos": ["LG.LEI.01", "LI.VOC.01"],
       "bncc": [],
       "orientacaoPais": {
-        "porQueImporta": "Contar o que aconteceu é a fala com **propósito de verdade**: a criança junta o vocabulário e as frases que já tem para dizer algo seu. Quando consegue fazer isso, ela passa de repetir modelos para criar frases.",
-        "comoParticipar": "Ao fim do dia, peça um resumo curto na língua, com apoio de um desenho ou de três figuras da rotina (acordar, comer, brincar). Comece oferecendo uma frase-modelo e deixe a criança completar. Corrija só repetindo a frase certa, sem interromper. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
-        "sinaisDeAtencao": "Se a criança evita contar na língua nova, volte a jogos e canções. Se aos 9 anos ainda tem muita dificuldade de montar frases mesmo em português, vale conversar com o pediatra, com uma fonoaudióloga ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
-        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porQueImporta": "Reconhecer por escrito palavras que a criança **já conhece de ouvido** é o primeiro passo para ler na língua nova: ela junta o som que já sabe com a forma escrita. Isso vem depois de ouvir e falar, nunca antes.",
+        "comoParticipar": "Escreva em cartões 4 ou 5 palavras que a criança já diz (cores, animais) e deixe-a ligar cada cartão à figura. Diga a palavra em voz alta ao mostrar o cartão. Faça poucos minutos, em dias diferentes, e comemore o que ela acerta sem corrigir cada erro. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Ler em outra língua é mais difícil do que ler em português, e cada criança tem seu ritmo: não compare. Se a criança tem muita dificuldade também para ler em português (troca ou salta letras com frequência, cansa muito ao ler), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "cameron-young-learners",
+          "lightbown-spada-how-languages",
+          "soares-alfabetizacao-metodos"
+        ],
         "porVertente": {
           "Charlotte Mason": {
-            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "comoParticipar": "Mason propõe que a criança leia poucas palavras bem escolhidas, com atenção, em vez de longas listas; comece pelas que ela já conhece de ouvido.",
             "referencias": ["mason-home-education"]
           }
         }
       },
       "revisao": {
-        "estado": "rascunho"
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       },
       "idiomas": ["en", "fr"]
     },
     {
-      "id": "LI.ESC.04",
-      "linha": "LI.ESC",
-      "ordem": 4,
-      "titulo": "Entende uma história ou um diálogo curtos sem apoio de figuras",
-      "descricaoPais": "Ouve uma história curta ou uma conversa de poucas falas na língua, sem figuras, e responde a perguntas simples.",
+      "id": "LI.LEI.02",
+      "linha": "LI.LEI",
+      "ordem": 2,
+      "titulo": "Lê frases curtas e conhecidas na língua nova, com apoio de figuras",
+      "descricaoPais": "Lê uma frase como “I see a cat” ou “Je vois un chat” com a figura ao lado e diz em português o que ela quer dizer.",
       "evidencias": [
-        "Responde a perguntas simples sobre uma história ouvida sem figuras",
-        "Mostra com gesto ou palavra que entendeu o que aconteceu"
+        "Lê 3 frases curtas, usando as figuras como apoio",
+        "Diz em português o que a frase quer dizer"
       ],
-      "idadeTipica": 8,
+      "idadeTipica": 7,
       "idadeIntroducao": {},
-      "preRequisitos": ["LI.ESC.03"],
+      "preRequisitos": ["LI.LEI.01", "LI.VOC.02"],
       "bncc": [],
       "orientacaoPais": {
-        "porQueImporta": "Entender sem apoio de imagem é a **escuta de verdade**: a criança usa o som, o contexto e as palavras conhecidas para compreender. É o que prepara para ouvir canções, vídeos e conversas na língua nova.",
-        "comoParticipar": "Conte ou leia em voz alta uma história curta (uma fábula ou um texto seu) em 4 a 6 frases, falando devagar e com gesto no começo. Depois faça 2 ou 3 perguntas de resposta simples (quem, onde, o que). Repita a mesma história em outros dias. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
-        "sinaisDeAtencao": "Se a criança entende pouco mesmo em português, ou esquece quase tudo o que ouviu, vale conversar com o pediatra ou com quem acompanha a criança; isso pode não ter relação com a língua nova. Isto é uma orientação, não um diagnóstico.",
-        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porQueImporta": "Ler frases curtas, com figuras, faz a criança perceber que a escrita **carrega sentido** também na língua nova. As figuras sustentam a leitura enquanto a criança ganha confiança.",
+        "comoParticipar": "Monte frases de 3 a 4 palavras com o vocabulário que a criança já usa e coloque a figura ao lado. Leia a primeira junto, depois deixe a criança tentar. Se travar, leia a palavra e siga em frente. Releia as mesmas frases em outros dias. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Ler em outra língua é mais difícil do que ler em português, e cada criança tem seu ritmo: não compare. Se a criança tem muita dificuldade também para ler em português (troca ou salta letras com frequência, cansa muito ao ler), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "cameron-young-learners",
+          "lightbown-spada-how-languages",
+          "soares-alfabetizacao-metodos"
+        ],
         "porVertente": {
           "Charlotte Mason": {
-            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "comoParticipar": "Mason valoriza a leitura de frases curtas e bem formadas, lidas com atenção e sem pressa; repita as mesmas frases em outros dias.",
             "referencias": ["mason-home-education"]
           }
         }
       },
       "revisao": {
-        "estado": "rascunho"
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.LEI.03",
+      "linha": "LI.LEI",
+      "ordem": 3,
+      "titulo": "Lê em voz alta um texto muito curto e conhecido e conta do que trata",
+      "descricaoPais": "Lê 3 ou 4 linhas de uma rima ou canção que já conhece de ouvido e diz com as próprias palavras do que ela fala.",
+      "evidencias": [
+        "Lê 3 a 4 linhas de uma rima ou canção conhecida",
+        "Diz com as próprias palavras do que o texto fala"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.LEI.02", "LG.LEI.02"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Ler em voz alta um texto que a criança já sabe de ouvido junta **som, escrita e sentido**. Como o texto é conhecido, a criança pode se concentrar em ligar o que ouve ao que vê escrito, com pouca chance de frustração.",
+        "comoParticipar": "Escolha uma rima ou canção que a criança já canta, escreva-a em letra grande e leiam juntos, apontando cada palavra. Depois ela lê sozinha e conta do que a canção fala. Não corrija a pronúncia a cada palavra: repita a palavra certa e siga. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Ler em outra língua é mais difícil do que ler em português, e cada criança tem seu ritmo: não compare. Se a criança tem muita dificuldade também para ler em português (troca ou salta letras com frequência, cansa muito ao ler), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "rasinski-fluent-reader",
+          "cameron-young-learners",
+          "lightbown-spada-how-languages"
+        ],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason sugere poemas e canções bem escritos, lidos em voz alta e relidos com cuidado, um pouco a cada dia.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.ESR.01",
+      "linha": "LI.ESR",
+      "ordem": 1,
+      "titulo": "Copia palavras conhecidas na língua nova",
+      "descricaoPais": "Copia com cuidado palavras que já sabe dizer, como CAT ou CHAT, olhando o modelo letra por letra.",
+      "evidencias": [
+        "Copia 4 ou mais palavras sem trocar letras",
+        "Confere a cópia olhando a palavra modelo"
+      ],
+      "idadeTipica": 6,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LG.ESC.04", "LI.VOC.01"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Copiar palavras é a porta de entrada para a escrita na língua nova: a criança presta atenção à **forma das palavras** e treina a mão sem precisar decidir a grafia. Copiar bem vem antes de escrever de memória.",
+        "comoParticipar": "Escreva a palavra em letra grande como modelo, deixe a criança copiar embaixo e conferir letra por letra. Limite a 4 ou 5 palavras por vez e escolha as que ela já diz. Elogie o cuidado, não a letra bonita. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Escrever em outra língua exige mais atenção, e trocas de letra são esperadas no começo. Se a criança tem muita dificuldade também para escrever em português (segurar o lápis, copiar, cansaço forte ao escrever), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "cameron-young-learners",
+          "ferreiro-teberosky-psicogenese",
+          "morais-sistema-escrita-alfabetica"
+        ],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason defende a cópia cuidadosa de poucas palavras ou versos, com atenção, como base da boa escrita.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.ESR.02",
+      "linha": "LI.ESR",
+      "ordem": 2,
+      "titulo": "Escreve palavras conhecidas para legendar um desenho",
+      "descricaoPais": "Desenha e escreve a palavra de cada coisa que desenhou, olhando o modelo quando precisa.",
+      "evidencias": [
+        "Legenda 3 ou mais itens do próprio desenho",
+        "Aceita conferir e corrigir com o modelo"
+      ],
+      "idadeTipica": 7,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.ESR.01", "LI.LEI.01"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Legendar um desenho dá **motivo** para escrever: a criança usa palavras que conhece para dizer algo seu. A grafia ainda não precisa ser perfeita, e conferir com o modelo é parte do aprendizado.",
+        "comoParticipar": "Peça que a criança desenhe 3 ou 4 coisas conhecidas e escreva o nome de cada uma. Deixe o modelo à vista para ela conferir depois, sem tirar a escrita dela. Comemore as palavras que acertou e anote as que vale treinar outro dia. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Escrever em outra língua exige mais atenção, e trocas de letra são esperadas no começo. Se a criança tem muita dificuldade também para escrever em português (segurar o lápis, copiar, cansaço forte ao escrever), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "cameron-young-learners",
+          "ferreiro-teberosky-psicogenese",
+          "lightbown-spada-how-languages"
+        ],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason combina o desenho de observação com poucas palavras escritas com cuidado; legende apenas o que a criança viu e conhece.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.ESR.03",
+      "linha": "LI.ESR",
+      "ordem": 3,
+      "titulo": "Escreve uma frase curta sobre si mesma, a partir de um modelo",
+      "descricaoPais": "Completa ou adapta um modelo como “My name is ___. I like ___.” ou “Je m'appelle ___. J'aime ___.” e lê a própria frase.",
+      "evidencias": [
+        "Escreve 1 ou 2 frases curtas usando um modelo",
+        "Lê a própria frase em voz alta"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.ESR.02", "LI.FAL.03"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Escrever uma frase sobre si mesma une **vocabulário, estrutura e sentido** na língua nova. O modelo dá segurança, e a criança já pode trocar as palavras pelas suas.",
+        "comoParticipar": "Dê um modelo de duas frases com lacunas e deixe a criança completar com o que é verdade para ela (nome, idade, gosto). Depois ela lê a frase em voz alta. Troque as frases em outro dia para variar o vocabulário. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Escrever em outra língua exige mais atenção, e trocas de letra são esperadas no começo. Se a criança tem muita dificuldade também para escrever em português (segurar o lápis, copiar, cansaço forte ao escrever), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": [
+          "cameron-young-learners",
+          "lightbown-spada-how-languages",
+          "morais-sistema-escrita-alfabetica"
+        ],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason propõe frases curtas e verdadeiras, escritas com atenção; use os fatos reais da criança em vez de frases inventadas.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       },
       "idiomas": ["en", "fr"]
     }

@@ -1,0 +1,70 @@
+{
+  "id": "atv-li-esr-copiar-palavras-fr",
+  "titulo": "Copiar palavras: chat, chien, rouge, oiseau",
+  "marcos": ["LI.ESR.01"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [6, 8],
+  "duracaoMin": 15,
+  "preparoMin": 5,
+  "cuidados": "Sem pressa e sem comparar com a escrita em português. Lápis comum e papel; se a criança cansar, pare e retome outro dia.",
+  "objetivo": "A criança copia com cuidado palavras que já sabe dizer e confere a cópia com o modelo.",
+  "passos": [
+    {
+      "titulo": "Escolher e dizer",
+      "minutos": 4,
+      "texto": "Escreva em letra grande, uma por linha: CHAT, CHIEN, ROUGE, OISEAU. Diga cada palavra e a criança repete."
+    },
+    {
+      "titulo": "Copiar",
+      "minutos": 8,
+      "texto": "A criança copia cada palavra embaixo do modelo, letra por letra. Depois confere: “as letras estão na mesma ordem?”. Corrija só se ela pedir ou perceber."
+    },
+    {
+      "titulo": "Mostrar",
+      "minutos": 3,
+      "texto": "A criança escolhe a cópia de que mais gostou e lê em voz alta."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Copia 4 palavras sem trocar letras", "Confere a cópia olhando o modelo"],
+    "emDesenvolvimento": [
+      "Troca ou esquece letras (normal; confiram juntos)",
+      "Copia sem olhar o modelo (peça que aponte letra por letra)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Copiem só 2 palavras, uma letra por vez, com o dedo antes do lápis.",
+    "facil": "Peça que escreva uma palavra de memória e confira depois."
+  },
+  "materiais": [
+    {
+      "item": "Papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis comum",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Palavras copiadas sem troca",
+      "resposta": "_____ de 4"
+    },
+    {
+      "texto": "Conferiu com o modelo",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quantas palavras a criança copiou corretamente?",
+  "palavrasChave": ["escrita", "cópia", "palavras", "fr"],
+  "idioma": "fr",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

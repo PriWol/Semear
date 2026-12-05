@@ -1,0 +1,77 @@
+{
+  "id": "atv-li-lei-cartoes-de-palavras-en",
+  "titulo": "Cartões de palavras: cat, dog, red, bird",
+  "marcos": ["LI.LEI.01"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [6, 8],
+  "duracaoMin": 15,
+  "preparoMin": 10,
+  "cuidados": "Sem pressa e sem comparar com a leitura ou a escrita em português. Se a criança cansar, pare e retome outro dia. Se usar tesoura para recortar os cartões, o adulto recorta ou fica junto (ponta redonda).",
+  "objetivo": "A criança liga palavras escritas, que já sabe dizer, às figuras certas.",
+  "passos": [
+    {
+      "titulo": "Dizer e mostrar",
+      "minutos": 4,
+      "texto": "Mostre uma figura de cada vez (gato, cachorro, vermelho, pássaro) e diga a palavra na língua da trilha. A criança repete. Escreva as palavras em cartões grandes: CAT, DOG, RED, BIRD."
+    },
+    {
+      "titulo": "Ligar palavra e figura",
+      "minutos": 7,
+      "texto": "Espalhe as figuras e entregue um cartão por vez. A criança lê (ou tenta) e coloca o cartão em cima da figura certa. Se travar, diga a palavra e deixe-a procurar."
+    },
+    {
+      "titulo": "Qual é?",
+      "minutos": 4,
+      "texto": "Diga uma palavra e a criança aponta o cartão. Troque: a criança diz e você aponta."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Liga 4 palavras às figuras certas",
+      "Aponta a palavra dita entre duas ou três"
+    ],
+    "emDesenvolvimento": [
+      "Ainda confunde palavras parecidas (normal; mostre as letras que mudam)",
+      "Só acerta com ajuda (volte a dizer e mostrar)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só 2 palavras e deixe a figura junto do cartão.",
+    "facil": "Acrescente 2 palavras novas ou peça que a criança escreva uma no verso do cartão."
+  },
+  "materiais": [
+    {
+      "item": "Papel ou cartolina para os cartões",
+      "deCasa": true
+    },
+    {
+      "item": "Figuras ou desenhos dos itens",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis ou canetinha",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Ligou palavra e figura certas",
+      "resposta": "_____ de 4"
+    },
+    {
+      "texto": "Mostrou a palavra dita",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quantas palavras a criança ligou à figura certa?",
+  "palavrasChave": ["leitura", "palavras", "cartões", "figuras", "en"],
+  "idioma": "en",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

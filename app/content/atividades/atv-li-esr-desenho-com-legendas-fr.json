@@ -1,0 +1,74 @@
+{
+  "id": "atv-li-esr-desenho-com-legendas-fr",
+  "titulo": "Desenho com legendas: chat, chien, soleil",
+  "marcos": ["LI.ESR.02"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 8],
+  "duracaoMin": 20,
+  "preparoMin": 3,
+  "cuidados": "Sem pressa e sem comparar com a escrita em português. Lápis comum e papel; se a criança cansar, pare e retome outro dia.",
+  "objetivo": "A criança desenha coisas conhecidas e escreve o nome de cada uma, conferindo com o modelo.",
+  "passos": [
+    {
+      "titulo": "Desenhar",
+      "minutos": 7,
+      "texto": "A criança desenha 3 coisas que já sabe nomear na língua nova, por exemplo chat, chien e soleil."
+    },
+    {
+      "titulo": "Legendar",
+      "minutos": 8,
+      "texto": "Ela escreve o nome de cada desenho, pensando nos sons. Não corrija enquanto escreve."
+    },
+    {
+      "titulo": "Conferir",
+      "minutos": 5,
+      "texto": "Mostre o modelo (CHAT, CHIEN, SOLEIL) e a criança confere, corrigindo o que quiser. Comemore as palavras que acertou."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Legenda 3 itens do desenho", "Corrige com o modelo, sem desanimar"],
+    "emDesenvolvimento": [
+      "Escreve só o começo da palavra (normal; complete junto)",
+      "Escreve em português sem perceber (lembre a língua da trilha)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Legende só um desenho, copiando do modelo.",
+    "facil": "Peça que escreva também uma frase sobre o desenho."
+  },
+  "materiais": [
+    {
+      "item": "Folha de papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis de cor e lápis comum",
+      "deCasa": true
+    },
+    {
+      "item": "Modelo com as palavras escritas",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Itens legendados",
+      "resposta": "_____ de 3"
+    },
+    {
+      "texto": "Corrigiu com o modelo",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quais palavras a criança escreveu de memória?",
+  "palavrasChave": ["escrita", "legenda", "desenho", "fr"],
+  "idioma": "fr",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
