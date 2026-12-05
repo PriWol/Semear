@@ -102,6 +102,7 @@ produção (`quadro:feito`). Qualquer agente pode abrir `quadro:pergunta` com a 
 | `dev-senior-b` | plano técnico, ADR, revisão de PR | `app/`, ADRs |
 | `qa` | casos de teste antes, evidência por critério, roteiro de produção | `app/tests`, `app/e2e` |
 | `curador-pedagogico` | conteúdo e orientação aos pais | `app/content/` |
+| `teologo` | revisão de conteúdo religioso (tradição católica, D13); só comenta, o Curador edita | nada (só comenta) |
 | `seguranca-privacidade` | revisão com veto | nada (só comenta) |
 | `devops-release` | CI, release, rollback, workflows | `.github/`, ADRs |
 
