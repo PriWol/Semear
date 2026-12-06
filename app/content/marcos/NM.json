@@ -53,7 +53,7 @@
       "orientacaoPais": {
         "porQueImporta": "Conhecer o próprio corpo dá à criança **vocabulário e autonomia** (“dói aqui”) e uma ferramenta de pesquisa: os cinco sentidos são a primeira “lupa” com que a criança estuda o mundo.",
         "comoParticipar": "Cantem e brinquem com partes do corpo (“cabeça, ombro, joelho e pé”, por exemplo) e proponha “caixas de mistério” em que a criança descobre objetos só pelo tato, pelo cheiro ou pelo som. Pergunte: “Com o que você descobriu?”.",
-        "sinaisDeAtencao": "Se aos 4 anos a criança ainda não nomeia nenhuma parte do corpo, ou reage de modo muito forte a certos sons, texturas ou cheiros no dia a dia, vale conversar com o pediatra. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Se aos 4 anos a criança ainda não nomeia nenhuma parte do corpo, ou reage de modo muito forte a certos sons, texturas ou cheiros no dia a dia, vale conversar com o pediatra. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["bncc", "rcnei-conhecimento-de-mundo", "montessori-mente-absorvente"],
         "porVertente": {
           "Montessori": {
@@ -69,7 +69,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -118,7 +121,7 @@
       "orientacaoPais": {
         "porQueImporta": "Entender que os seres vivos **nascem, crescem, se reproduzem e morrem** ajuda a criança a lidar com mudanças e perdas e prepara para a biologia mais adiante. O ciclo também treina a noção de sequência no tempo.",
         "comoParticipar": "Plante algo que cresce rápido (feijão, alpiste) ou acompanhe uma lagarta ou girinos, se houver na região e na época, só observando e depois soltando onde estavam. Faça um **cartaz do ciclo** com desenhos da criança em círculo: semente, broto, planta, flor, fruto. Peça que conte o ciclo a alguém da família.",
-        "sinaisDeAtencao": "Perguntas sobre a morte aparecem nessa fase e são normais. Responda com simplicidade e verdade, sem rodeios. Se o medo da morte for muito intenso e atrapalhar o sono ou o brincar por semanas, vale conversar com o pediatra ou um psicólogo infantil. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Perguntas sobre a morte aparecem nessa fase e são normais. Responda com simplicidade e verdade, sem rodeios. Se o medo da morte for muito intenso e atrapalhar o sono ou o brincar por semanas, vale conversar com o pediatra ou um psicólogo infantil. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["rcnei-conhecimento-de-mundo", "comstock-nature-study", "bncc"],
         "porVertente": {
           "Charlotte Mason": {
@@ -134,7 +137,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -250,7 +256,7 @@
       "orientacaoPais": {
         "porQueImporta": "Olhar para cima desperta a curiosidade sobre o mundo e dá à criança os primeiros marcos de **tempo** (dia, noite) e de **espaço**. Quem aprende a olhar o céu costuma continuar perguntando.",
         "comoParticipar": "Deitem em um cobertor e olhem nuvens (“parece um coelho?”), ou olhem a Lua da janela antes de dormir. Cante cantigas sobre estrelas e lua. Nunca olhem direto para o Sol.",
-        "sinaisDeAtencao": "Se a criança tiver muito medo do escuro, transforme a noite em aventura aos poucos (lanterna, janela). Se o medo for intenso e o sono muito prejudicado por semanas, vale conversar com o pediatra. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Se a criança tiver muito medo do escuro, transforme a noite em aventura aos poucos (lanterna, janela). Se o medo for intenso e o sono muito prejudicado por semanas, vale conversar com o pediatra. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["bncc", "rcnei-conhecimento-de-mundo", "louv-ultima-crianca"],
         "porVertente": {
           "Waldorf": {
@@ -262,7 +268,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -476,7 +485,7 @@
       "orientacaoPais": {
         "porQueImporta": "A própria história é o **primeiro tema da história** que a criança entende: é concreta e importa para a criança. Mostra que o tempo muda quem somos e dá pertencimento e identidade.",
         "comoParticipar": "Olhem fotos, objetos de bebê (sapatinho, roupinha) e conte: “Quando você nasceu…”. Faça perguntas simples: “O que você sabe fazer agora que não sabia?”. Se houver adoção, separação ou outras histórias delicadas, conte a verdade com carinho e na medida do que a criança entende.",
-        "sinaisDeAtencao": "Se a história tiver perdas ou mudanças difíceis, a criança pode sentir tristeza ao relembrar. Acolha, não force. Se houver sofrimento persistente, converse com o pediatra ou um psicólogo infantil. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Se a história tiver perdas ou mudanças difíceis, a criança pode sentir tristeza ao relembrar. Acolha, não force. Se houver sofrimento persistente, converse com o pediatra ou um psicólogo infantil. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["bncc", "rcnei-conhecimento-de-mundo", "piaget-nocao-tempo"],
         "porVertente": {
           "Montessori": {
@@ -488,7 +497,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {

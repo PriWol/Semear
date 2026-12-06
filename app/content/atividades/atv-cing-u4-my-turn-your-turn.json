@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Esperar a vez é uma das coisas mais difíceis aos 2 anos: a criança precisa segurar o desejo de ter a bola o tempo todo. “My turn / your turn” é uma frase curta, repetida, que a criança pode usar com outras crianças. Se vier a raiva com a bola indo embora, dê nome à emoção (“you're upset”) e continue. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Esperar a vez é uma das coisas mais difíceis aos 2 anos: a criança precisa segurar o desejo de ter a bola o tempo todo. “My turn / your turn” é uma frase curta, repetida, que a criança pode usar com outras crianças. Se vier a raiva com a bola indo embora, dê nome à emoção (“you're upset”) e continue. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

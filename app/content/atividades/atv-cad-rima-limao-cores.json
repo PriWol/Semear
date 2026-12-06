@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Gire devagar e em espaço livre; pare se a criança ficar tonta. Ao apontar as cores em coisas de verdade, use só objetos maiores que a boca da criança. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Gire devagar e em espaço livre; pare se a criança ficar tonta. Ao apontar as cores em coisas de verdade, use só objetos maiores que a boca da criança. Não substitui o pediatra.",
   "palavrasChave": ["limão", "cores", "roda", "cantiga"],
   "objetivo": "A criança canta uma cantiga de roda e uma rima de cores, ligando som, movimento e vocabulário.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

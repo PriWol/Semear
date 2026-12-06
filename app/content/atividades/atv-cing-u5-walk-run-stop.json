@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "“Walk, run, stop” é uma Resposta Física Total com um uso de segurança: a criança aprende a parar ao comando, e o “stop at the edge” é uma regra que vale na rua. Também é uma brincadeira de controle do impulso: a criança corre, e para quando você diz. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "“Walk, run, stop” é uma Resposta Física Total com um uso de segurança: a criança aprende a parar ao comando, e o “stop at the edge” é uma regra que vale na rua. Também é uma brincadeira de controle do impulso: a criança corre, e para quando você diz. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

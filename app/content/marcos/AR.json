@@ -189,7 +189,7 @@
       "orientacaoPais": {
         "porQueImporta": "Misturar cores é uma **descoberta científica e artística**: a criança prevê, testa e vê o resultado, e passa a escolher as cores com intenção.",
         "comoParticipar": "Ofereça só as três cores primárias (azul, amarelo e vermelho) e água, e deixe que a criança misture à vontade. Pergunte: “O que será que vai dar?” antes de misturar. Faça cartões de “cores que descobrimos”, com nomes.",
-        "sinaisDeAtencao": "Algumas crianças demoram a nomear as cores ou confundem algumas. Nessa idade isso é comum. Se aos 6 anos a criança troca muitas cores de forma constante, vale conversar com o pediatra para uma avaliação da visão das cores. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Algumas crianças demoram a nomear as cores ou confundem algumas. Nessa idade isso é comum. Se aos 6 anos a criança troca muitas cores de forma constante, vale conversar com o pediatra para uma avaliação da visão das cores. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["lowenfeld-capacidade-criadora", "bncc", "rcnei-conhecimento-de-mundo"],
         "porVertente": {
           "Waldorf": {
@@ -201,7 +201,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -508,13 +511,16 @@
       "orientacaoPais": {
         "porQueImporta": "Cantar a canção inteira exige **memória, atenção e controle da respiração**. Brincar com a voz desenvolve a escuta e a expressão, e ensina o que a voz faz.",
         "comoParticipar": "Cantem juntos no carro, na cozinha, no banho. Brinque de “voz de bicho”: leão (grave), passarinho (agudo), ratinho (baixinho). Cante sem pressa e em um tom confortável para a criança (mais agudo que o seu).",
-        "sinaisDeAtencao": "Voz rouca ou fraca por muito tempo, rouquidão que não melhora ou grito constante exigem avaliação. Se a voz da criança estiver rouca por mais de duas semanas, vale conversar com o pediatra. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Voz rouca ou fraca por muito tempo, rouquidão que não melhora ou grito constante exigem avaliação. Se a voz da criança estiver rouca por mais de duas semanas, vale conversar com o pediatra. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["brito-musica-educacao-infantil", "schafer-ouvido-pensante", "bncc"]
       },
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -627,7 +633,7 @@
       "orientacaoPais": {
         "porQueImporta": "Escutar com precisão (altura, volume, timbre) é a base do ouvido musical e também **ajuda a linguagem**: quem escuta bem os sons escuta bem as palavras.",
         "comoParticipar": "Brinque de “adivinha o som”: com os olhos fechados, a criança diz que instrumento é, se é forte ou fraco, agudo ou grave. Faça passeios de escuta (“que sons ouvimos?”). Mostre vídeos e discos de instrumentos de verdade, sempre com o volume moderado.",
-        "sinaisDeAtencao": "Se a criança parece ouvir pouco, pede muitas vezes que você repita ou aumenta muito o volume da TV, vale conversar com o pediatra para uma avaliação da audição. Conferência por profissional ainda pendente. Isto é uma orientação, não um diagnóstico.",
+        "sinaisDeAtencao": "Se a criança parece ouvir pouco, pede muitas vezes que você repita ou aumenta muito o volume da TV, vale conversar com o pediatra para uma avaliação da audição. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["schafer-ouvido-pensante", "brito-musica-educacao-infantil", "bncc"],
         "porVertente": {
           "Montessori": {
@@ -639,7 +645,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {

@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Luz baixa, mas com o ambiente seguro e sem objetos no caminho. Se usar um bichinho de pelúcia, sem olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Luz baixa, mas com o ambiente seguro e sem objetos no caminho. Se usar um bichinho de pelúcia, sem olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["rotina", "ordem", "primeiro depois", "hora de dormir", "contar o dia"],
   "objetivo": "A criança ouve o dia da criança contado em três partes (primeiro, depois, no fim) e completa ou aponta a sua parte.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

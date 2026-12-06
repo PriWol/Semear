@@ -6,7 +6,7 @@
   "idade": [4, 7],
   "duracaoMin": 12,
   "preparoMin": 2,
-  "cuidados": "Brincadeira de conversa; fique junto e use objetos seguros. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Brincadeira de conversa; fique junto e use objetos seguros. Não substitui o pediatra.",
   "objetivo": "A criança explica o que são palavras do dia a dia (“o que é uma bola?”) e completa frases de comparação (“se o cavalo é grande, o rato é…”).",
   "passos": [
     {
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

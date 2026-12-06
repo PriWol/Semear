@@ -11,7 +11,7 @@
   "idade": [2, 4],
   "duracaoMin": 8,
   "preparoMin": 2,
-  "cuidados": "Nenhuma peça pequena que caiba na boca: o bichinho fica só na barriga, nunca no rosto ou no pescoço, e é leve e sem peças soltas. Brinque num dia tranquilo, não como castigo e sem substituir o abraço. A garrafa da calma (opcional, outro dia) é feita só pelo adulto, com água morna testada no pulso, nunca quente, e tampa fechada com cola quente e fita, longe da criança; nunca a deixe com água sem um adulto junto, nem por um instante. Guarde a garrafa fora do alcance da criança e troque-a se vazar ou rachar. Se as crises ficarem muito longas, frequentes ou intensas, converse com o pediatra (conferência por profissional ainda pendente).",
+  "cuidados": "Nenhuma peça pequena que caiba na boca: o bichinho fica só na barriga, nunca no rosto ou no pescoço, e é leve e sem peças soltas. Brinque num dia tranquilo, não como castigo e sem substituir o abraço. A garrafa da calma (opcional, outro dia) é feita só pelo adulto, com água morna testada no pulso, nunca quente, e tampa fechada com cola quente e fita, longe da criança; nunca a deixe com água sem um adulto junto, nem por um instante. Guarde a garrafa fora do alcance da criança e troque-a se vazar ou rachar. Se as crises ficarem muito longas, frequentes ou intensas, converse com o pediatra.",
   "palavrasChave": ["calma", "respirar", "garrafa da calma", "acalmar", "crise", "birra"],
   "objetivo": "A criança **conhece, num dia tranquilo, um jeito de se acalmar** (respirar devagar vendo o bichinho subir e descer e balançar com uma rima lenta), para já conhecer o caminho nos dias difíceis.",
   "passos": [
@@ -49,16 +49,28 @@
     "facil": "Uma respiração contada de 1 a 5, e uma segunda garrafa de outra cor."
   },
   "materiais": [
-    { "item": "Tesouro de Marina, Volume 8", "deCasa": false },
-    { "item": "Um bichinho de pelúcia leve", "deCasa": true },
-    { "item": "Uma manta ou tapete macio", "deCasa": true },
+    {
+      "item": "Tesouro de Marina, Volume 8",
+      "deCasa": false
+    },
+    {
+      "item": "Um bichinho de pelúcia leve",
+      "deCasa": true
+    },
+    {
+      "item": "Uma manta ou tapete macio",
+      "deCasa": true
+    },
     {
       "item": "Garrafa da calma, feita só pelo adulto (opcional): garrafa plástica transparente pequena, água morna, cola líquida transparente, glitter grosso, cola quente e fita",
       "deCasa": true
     }
   ],
   "evidencias": [
-    { "texto": "Respirou mais devagar com o bichinho", "resposta": "☐ não   ☐ às vezes   ☐ sim" },
+    {
+      "texto": "Respirou mais devagar com o bichinho",
+      "resposta": "☐ não   ☐ às vezes   ☐ sim"
+    },
     {
       "texto": "Aceitou o abraço ou a rima para se acalmar",
       "resposta": "☐ ainda não tentei   ☐ não   ☐ com ajuda"
@@ -73,6 +85,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }
