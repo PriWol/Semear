@@ -1,0 +1,74 @@
+{
+  "id": "atv-ma-casas-das-centenas",
+  "titulo": "Casas das centenas: montar e comparar números",
+  "marcos": ["MA.SND.09", "MA.SND.08"],
+  "vertentes": ["Montessori", "Clássico", "Charlotte Mason"],
+  "idade": [7, 9],
+  "duracaoMin": 25,
+  "preparoMin": 10,
+  "cuidados": "Use tesoura só com a criança maior de 6 anos e sentada, com o adulto por perto. Guarde os papéis cortados depois.",
+  "objetivo": "A criança **monta, lê e compara números até 1000** com papéis de 100, 10 e 1.",
+  "passos": [
+    {
+      "titulo": "Preparar o material",
+      "minutos": 6,
+      "texto": "Recortem papéis: quadrados grandes marcados “100”, tiras “10” e quadradinhos “1”. Façam uns 9 de cada."
+    },
+    {
+      "titulo": "Montar e ler",
+      "minutos": 8,
+      "texto": "Sorteie um número (por exemplo, 347). A criança monta com 3 centenas, 4 tiras e 7 quadradinhos, lê e escreve. Troque os papéis e veja o número mudar (447)."
+    },
+    {
+      "titulo": "Qual é maior?",
+      "minutos": 8,
+      "texto": "Montem dois números (347 e 374). A criança olha primeiro as centenas, depois as dezenas, e diz qual é maior e como soube."
+    },
+    {
+      "titulo": "Número do dia",
+      "minutos": 3,
+      "texto": "Procurem um número de três algarismos em casa (preço, placa, página) e leiam juntos."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "monta e lê números até 1000",
+      "compara dois números olhando a centena primeiro"
+    ],
+    "emDesenvolvimento": ["lê 347 como “três, quatro, sete”", "confunde 305 com 35"]
+  },
+  "ajustes": {
+    "dificil": "Trabalhe só com números redondos (300, 500) e, depois, com um algarismo a mais.",
+    "facil": "Peça que decomponha de cabeça (347 = 300 + 40 + 7) e invente números com zero no meio."
+  },
+  "materiais": [
+    {
+      "item": "Papel e tesoura",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis e canetinha",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Montou e leu números",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Comparou dois números",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Qual número foi mais difícil de montar ou de ler?",
+  "palavrasChave": ["centena", "1000", "valor posicional", "comparar números"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

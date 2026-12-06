@@ -100,6 +100,37 @@
       "idiomas": ["en", "fr"]
     },
     {
+      "id": "LI.ESC.04",
+      "linha": "LI.ESC",
+      "ordem": 4,
+      "titulo": "Entende uma história ou um diálogo curtos sem apoio de figuras",
+      "descricaoPais": "Ouve uma história curta ou uma conversa de poucas falas na língua, sem figuras, e responde a perguntas simples.",
+      "evidencias": [
+        "Responde a perguntas simples sobre uma história ouvida sem figuras",
+        "Mostra com gesto ou palavra que entendeu o que aconteceu"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.ESC.03"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Entender sem apoio de imagem é a **escuta de verdade**: a criança usa o som, o contexto e as palavras conhecidas para compreender. É o que prepara para ouvir canções, vídeos e conversas na língua nova.",
+        "comoParticipar": "Conte ou leia em voz alta uma história curta (uma fábula ou um texto seu) em 4 a 6 frases, falando devagar e com gesto no começo. Depois faça 2 ou 3 perguntas de resposta simples (quem, onde, o que). Repita a mesma história em outros dias. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Se a criança entende pouco mesmo em português, ou esquece quase tudo o que ouviu, vale conversar com o pediatra ou com quem acompanha a criança; isso pode não ter relação com a língua nova. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
       "id": "LI.FAL.01",
       "linha": "LI.FAL",
       "ordem": 1,
@@ -192,6 +223,37 @@
         "estado": "aprovado",
         "por": "Dona do produto",
         "em": "2026-11-21"
+      },
+      "idiomas": ["en", "fr"]
+    },
+    {
+      "id": "LI.FAL.04",
+      "linha": "LI.FAL",
+      "ordem": 4,
+      "titulo": "Conta algo simples do dia em 3 ou 4 frases",
+      "descricaoPais": "Diz, por exemplo, “I woke up. I ate bread. I played with my dog.” ou “Je me suis réveillée. J'ai mangé du pain. J'ai joué avec mon chien.”",
+      "evidencias": [
+        "Conta 3 ou 4 frases sobre o que fez no dia",
+        "Usa palavras de rotina que já conhece na língua"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["LI.FAL.03"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Contar o que aconteceu é a fala com **propósito de verdade**: a criança junta o vocabulário e as frases que já tem para dizer algo seu. Quando consegue fazer isso, ela passa de repetir modelos para criar frases.",
+        "comoParticipar": "Ao fim do dia, peça um resumo curto na língua, com apoio de um desenho ou de três figuras da rotina (acordar, comer, brincar). Comece oferecendo uma frase-modelo e deixe a criança completar. Corrija só repetindo a frase certa, sem interromper. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+        "sinaisDeAtencao": "Se a criança evita contar na língua nova, volte a jogos e canções. Se aos 9 anos ainda tem muita dificuldade de montar frases mesmo em português, vale conversar com o pediatra, com uma fonoaudióloga ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["cameron-young-learners", "lightbown-spada-how-languages"],
+        "porVertente": {
+          "Charlotte Mason": {
+            "comoParticipar": "Mason defende que a criança aprenda a língua estrangeira de ouvido e falando, em pequenos momentos diários, bem antes de qualquer gramática.",
+            "referencias": ["mason-home-education"]
+          }
+        }
+      },
+      "revisao": {
+        "estado": "rascunho"
       },
       "idiomas": ["en", "fr"]
     },
