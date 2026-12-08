@@ -34,9 +34,10 @@ export function mostrarLimparFiltros(valores: Record<string, string | undefined>
 
 /**
  * Número do botão "Filtros (N)": conta só os campos que ficam dentro do painel recolhido e restringem a lista
- * (área, vertente, duração, idade). A busca já está à vista e "Para quem imprimir" não é filtro.
+ * (área, vertente, duração, idade e situação, #240). A busca já está à vista e "Para quem imprimir" não é filtro.
  */
 export function contarFiltrosAtivos(valores: Record<string, string | undefined>): number {
-  return ['dominio', 'vertente', 'duracao', 'idade'].filter((nome) => (valores[nome] ?? '') !== '')
-    .length;
+  return ['dominio', 'vertente', 'duracao', 'idade', 'situacao'].filter(
+    (nome) => (valores[nome] ?? '') !== '',
+  ).length;
 }

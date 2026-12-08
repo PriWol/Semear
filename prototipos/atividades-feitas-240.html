@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock #240 · Atividades: inédita e já feita (dados fictícios)</title>
+<link rel="stylesheet" href="../app/src/tokens.css">
+<style>
+body{margin:0;background:var(--s-fundo);color:var(--s-tinta);font:var(--s-texto-p)/1.5 var(--s-fonte-texto);padding:var(--s-margem-pagina)}
+h1,h2,h3{font-family:var(--s-fonte-titulo);line-height:1.25;color:var(--s-principal);margin:0 0 var(--s-espaco-2)}
+h1{font-size:var(--s-texto-h1-p)} h2{font-size:var(--s-texto-h3)}
+.nota{color:var(--s-suave);margin:0 0 var(--s-espaco-2)}
+.cartao{background:var(--s-papel);border:var(--s-borda) solid var(--s-linha);border-radius:var(--s-raio);box-shadow:var(--s-sombra);padding:var(--s-espaco-4);display:flex;flex-direction:column;gap:var(--s-espaco-2)}
+.lista{list-style:none;padding:0;margin:var(--s-espaco-4) 0;display:grid;gap:var(--s-espaco-4);grid-template-columns:repeat(auto-fill,minmax(var(--s-largura-cartao-min),1fr))}
+label{display:flex;flex-direction:column;gap:var(--s-espaco-1);font-weight:600}
+select,input[type=date],input[type=search]{min-height:var(--s-alvo-toque);border:var(--s-borda-campo) solid var(--s-borda-controle);border-radius:var(--s-raio-p);background:var(--s-papel);color:var(--s-tinta);font:inherit;padding:0 var(--s-espaco-3)}
+.botao{min-height:var(--s-alvo-toque);border-radius:var(--s-raio-p);border:var(--s-borda-campo) solid var(--s-principal);background:var(--s-papel);color:var(--s-principal);font:inherit;font-weight:600;padding:0 var(--s-espaco-4);cursor:pointer}
+.botao.primario{background:var(--s-principal);color:var(--s-papel)}
+.botao.perigo{border-color:var(--s-alerta);color:var(--s-alerta)}
+:is(button,select,input,a):focus-visible{outline:var(--s-foco-largura) solid var(--s-foco);outline-offset:var(--s-foco-recuo)}
+.selo{display:inline-flex;align-items:center;gap:var(--s-espaco-1);padding:var(--s-espaco-1) var(--s-espaco-2);border-radius:var(--s-raio-pilula);font-size:var(--s-texto-selo);font-weight:700;line-height:1.2;align-self:flex-start}
+.selo.inedita{background:var(--s-destaque-claro);color:var(--s-destaque-texto)}
+.selo.feita{background:var(--s-principal-claro);color:var(--s-principal)}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--s-espaco-2)}
+.filtros{display:grid;gap:var(--s-espaco-3);grid-template-columns:repeat(auto-fit,minmax(var(--s-largura-filtro-min),1fr));margin-top:var(--s-espaco-3)}
+.erro{background:var(--s-alerta-claro);border-left:var(--s-borda-marcada) solid var(--s-alerta);padding:var(--s-espaco-2) var(--s-espaco-3);border-radius:var(--s-raio-p);margin:0}
+.vazio{text-align:center;padding:var(--s-espaco-6) var(--s-espaco-4)}
+.vazio img,.vazio .gravura{height:var(--s-gravura-p);display:block;margin:0 auto var(--s-espaco-3);color:var(--s-suave)}
+.veu{background:var(--s-veu);position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.folha{background:var(--s-papel);width:100%;max-width:var(--s-largura-campo-min);box-sizing:content-box;border-radius:var(--s-raio) var(--s-raio) 0 0;padding:var(--s-espaco-4);display:flex;flex-direction:column;gap:var(--s-espaco-3);max-height:85vh;overflow:auto}
+@media(min-width:64rem){.veu{align-items:center}.folha{border-radius:var(--s-raio);max-width:var(--s-largura-campo-min)}}
+.datas{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-espaco-2)}
+.datas li{display:flex;justify-content:space-between;align-items:center;gap:var(--s-espaco-2);flex-wrap:wrap;border-top:var(--s-borda) solid var(--s-linha);padding-top:var(--s-espaco-2)}
+.estado{margin:var(--s-espaco-6) 0 var(--s-espaco-2);font-size:var(--s-texto-selo);color:var(--s-suave);text-transform:uppercase;letter-spacing:.05em}
+</style></head><body>
+<h1>Atividades</h1>
+<p class="nota">Mock da opção escolhida (A). Dados fictícios. Criança: Lia.</p>
+
+<form class="cartao" style="max-width:var(--s-medida-leitura)">
+ <label>Buscar <input type="search" placeholder="título, objetivo, marco ou tema"></label>
+ <details open><summary style="min-height:var(--s-alvo-toque);display:flex;align-items:center;font-weight:600">Filtros (1)</summary>
+  <div class="filtros">
+   <label>Situação <select><option>Todas</option><option selected>Inéditas</option><option>Já feitas</option><option>Para repetir</option></select></label>
+   <label>Área <select><option>Todas</option></select></label>
+  </div>
+  <p class="nota" style="margin-top:var(--s-espaco-2)">Inéditas são as que a Lia ainda não fez. Estado sem criança: select desabilitado e este texto vira "Escolha uma criança para ver inéditas e já feitas".</p>
+ </details>
+</form>
+<p class="nota" role="status">2 atividades</p>
+
+<ul class="lista">
+ <li class="cartao"><span class="selo inedita">Inédita</span><h2>Contar sementes</h2>
+  <p class="nota">15 min · 4 a 5 anos</p><p>Contar até 10 com sementes de feijão.</p>
+  <div class="acoes"><button class="botao primario">Imprimir esta atividade</button><button class="botao">Marcar como feita</button></div></li>
+ <li class="cartao"><span class="selo feita">✓ Feita 2x, última em 12/11</span><h2>Traçar ondas</h2>
+  <p class="nota">10 min · 3 a 5 anos</p><p>Traços contínuos com giz de cera.</p>
+  <div class="acoes"><button class="botao primario">Imprimir esta atividade</button><button class="botao">Marcar como feita</button></div></li>
+</ul>
+
+<p class="estado">Diálogo: Marcar como feita (erro de data)</p>
+<div class="cartao" style="position:relative;height:30rem;overflow:hidden;padding:0">
+ <div class="veu" style="position:absolute"><div class="folha" role="dialog" aria-modal="true" aria-labelledby="t">
+  <h2 id="t">Marcar como feita</h2>
+  <p class="nota">Traçar ondas · Lia. Não muda a jornada; só registra que foi feita.</p>
+  <label>Data em que foi feita <input type="date" value="2026-12-20" aria-invalid="true" aria-describedby="e"></label>
+  <p class="erro" id="e" role="alert">A data não pode ser no futuro.</p>
+  <h3 style="font-size:var(--s-texto-p)">Já registrada em</h3>
+  <ul class="datas">
+   <li><span>12/11/2026</span><button class="botao perigo">Desfazer</button></li>
+   <li><span>03/09/2026</span><span class="erro" style="border-left-width:var(--s-borda-marcada)">Apagar este registro? <span class="acoes" style="margin-top:var(--s-espaco-2)"><button class="botao perigo">Apagar</button><button class="botao">Manter</button></span></span></li>
+  </ul>
+  <div class="acoes"><button class="botao primario">Salvar</button><button class="botao">Cancelar</button></div>
+ </div></div>
+</div>
+
+<p class="estado">Estado vazio (filtro Inéditas, tudo já feito)</p>
+<div class="cartao vazio"><p style="margin:0"><strong>Nenhuma inédita: a Lia já fez todas estas.</strong></p>
+ <p class="nota">Veja as "Para repetir" ou tire o filtro.</p>
+ <div class="acoes" style="justify-content:center"><button class="botao">Ver para repetir</button><button class="botao">Limpar filtros</button></div></div>
+</body></html>
