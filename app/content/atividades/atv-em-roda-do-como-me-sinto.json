@@ -1,0 +1,66 @@
+{
+  "id": "atv-em-roda-do-como-me-sinto",
+  "titulo": "Roda do “como eu me sinto hoje”",
+  "marcos": ["EM.NOM.03"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 6],
+  "duracaoMin": 20,
+  "preparoMin": 3,
+  "cuidados": "Não obrigue ninguém a falar; quem preferir pode apontar ou passar a vez. Acolha qualquer sentimento sem corrigir (“não precisa ter medo”) e sem julgar.",
+  "objetivo": "A criança **nomeia o que sente** e diz, com as próprias palavras, o que aconteceu para sentir isso.",
+  "passos": [
+    {
+      "titulo": "Montar a roda",
+      "minutos": 5,
+      "texto": "Sentem em roda, no chão ou na mesa. Faça com a criança 5 cartões de papel com rostos (alegre, triste, bravo, com medo, com vergonha) e deixem no centro."
+    },
+    {
+      "titulo": "Escolher e contar",
+      "minutos": 10,
+      "texto": "Cada um pega o cartão que combina com o seu dia e completa: *“eu me senti ___ quando ___”*. Comece você, para mostrar que adulto também sente."
+    },
+    {
+      "titulo": "Escutar sem consertar",
+      "minutos": 5,
+      "texto": "Responda só com *“entendi”* ou *“obrigada por me contar”*. Pergunte: *“o que ajudou?”* e guardem os cartões para outro dia."
+    }
+  ],
+  "observar": {
+    "consolidado": ["usa uma palavra para o sentimento", "diz o motivo com “quando…”"],
+    "emDesenvolvimento": ["aponta o cartão, mas ainda não diz o motivo", "usa só “bem” ou “mal”"]
+  },
+  "ajustes": {
+    "dificil": "Use só 3 cartões (alegre, triste, bravo) e aceite que a criança apenas aponte.",
+    "facil": "Peça que a criança invente um cartão novo (cansada, orgulhosa) e conte quando se sentiu assim."
+  },
+  "materiais": [
+    {
+      "item": "Papel ou cartolina",
+      "deCasa": true
+    },
+    {
+      "item": "Canetinhas",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Nomeou o sentimento",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Disse o motivo",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Que sentimento a criança escolheu e o que contou?",
+  "palavrasChave": ["sentimentos", "roda de conversa", "cartões", "emoções"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "atv-em-eu-fico-bravo-e-depois",
+  "titulo": "Fiquei bravo e depois?",
+  "marcos": ["EM.CON.03"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 6],
+  "duracaoMin": 20,
+  "preparoMin": 3,
+  "cuidados": "Treine com situações de faz de conta, com bonecos ou personagens, longe de um desentendimento real. Não force pedido de desculpas; a ideia é ensaiar jeitos de conversar.",
+  "objetivo": "A criança **resolve um conflito pequeno conversando**, dizendo o que sentiu e ouvindo o outro.",
+  "passos": [
+    {
+      "titulo": "Encenar o problema",
+      "minutos": 5,
+      "texto": "Com dois bonecos, encene um conflito comum (os dois querem o mesmo carrinho). Pergunte: *“o que cada um está sentindo?”*."
+    },
+    {
+      "titulo": "Treinar as frases",
+      "minutos": 8,
+      "texto": "Ensinem 3 frases: *“eu fiquei bravo porque…”*, *“o que você quer?”*, *“e se a gente…?”*. A criança fala pelo boneco e você pelo outro."
+    },
+    {
+      "titulo": "Procurar um acordo",
+      "minutos": 7,
+      "texto": "Juntos, pensem em duas saídas (revezar, usar juntos, trocar). Escolham uma e encenem o final feliz dos bonecos."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "diz o que sentiu em vez de bater ou gritar",
+      "ouve o outro",
+      "propõe uma saída"
+    ],
+    "emDesenvolvimento": [
+      "precisa que o adulto sopre as frases",
+      "propõe só a saída em que ela ganha"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só uma frase (“eu fiquei bravo porque…”) e deixe a criança escolher entre duas saídas.",
+    "facil": "Peça que a criança conduza o conflito inteiro, no papel de mediadora entre os bonecos."
+  },
+  "materiais": [
+    {
+      "item": "Dois bonecos ou bichinhos de pelúcia",
+      "deCasa": true
+    },
+    {
+      "item": "Um brinquedo qualquer",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Disse o que sentiu com palavras",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Propôs uma saída",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Que saída a criança propôs para os bonecos?",
+  "palavrasChave": ["conflito", "conversar", "mediação", "faz de conta"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
