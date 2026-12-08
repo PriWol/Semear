@@ -1,8 +1,19 @@
 import type { FabricaPagina } from '../ui/app';
-import { lerFormulario } from '../ui/app';
+import { lerFormulario, novoId } from '../ui/app';
 import { html, type HtmlSeguro } from '../ui/html';
 import { icone } from '../ui/icones';
-import { idadeEmAnos } from '../domain/datas';
+import { dataLocalISO, idadeEmAnos } from '../domain/datas';
+import {
+  MENSAGEM_DATA_FEITA,
+  dataCompleta,
+  filtrarPorFeitas,
+  problemaDeDataFeita,
+  resumoDeFeitas,
+  textoSelo,
+  type FiltroFeitas,
+  type ResumoFeitas,
+} from '../domain/atividades-feitas';
+import { montarSessaoFeita } from '../domain/sessao';
 import { marcosVisiveis } from '../domain/conteudo';
 import { buscarAtividades, criancaParaIdade, dominioDaAtividade } from '../domain/busca';
 import {
@@ -14,11 +25,18 @@ import {
   textoContagem,
 } from '../domain/paginacao';
 import { imprimirAtividadeAvulsa } from './sessao-avulsa';
-import { VERTENTES, type Atividade, type Vertente } from '../domain/tipos';
+import { VERTENTES, type Atividade, type Crianca, type Vertente } from '../domain/tipos';
 
 const DURACOES_MAX = [10, 20, 30, 40, 60];
 const CHAVE_FILTROS = 'semear:filtros-atividades';
 const IDADES = [2, 3, 4, 5, 6, 7, 8]; // faixa do app (2 a 8 anos)
+const SITUACOES: { valor: FiltroFeitas; rotulo: string }[] = [
+  { valor: 'todas', rotulo: 'Todas' },
+  { valor: 'ineditas', rotulo: 'Inéditas' },
+  { valor: 'feitas', rotulo: 'Já feitas' },
+  { valor: 'repetir', rotulo: 'Para repetir' },
+];
+const CAMPOS_DO_FILTRO = ['texto', 'dominio', 'vertente', 'duracao', 'idade', 'situacao'];
 
 /**
  * Atividades avulsas (#13): busca uma atividade e imprime só ela, para reforçar uma área fora da
@@ -28,6 +46,10 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
   const familia = await ctx.repo.familia();
   const criancas = await ctx.repo.criancas();
   const crianca = criancas.find((c) => c.id === params.crianca) ?? criancas[0] ?? null;
+  // O que cada criança já fez vem das sessões registradas (#240); só a criança escolhida é lida de cada vez.
+  let resumos: Map<string, ResumoFeitas> = crianca
+    ? resumoDeFeitas(await ctx.repo.sessoes(crianca.id), crianca.id)
+    : new Map();
   const publicadas = ctx.idx.conteudo.atividades.filter((a) => a.autoria.status === 'publicado');
   const dominios = ctx.idx.conteudo.dominios.filter((d) =>
     publicadas.some((a) => dominioDaAtividade(a, ctx.idx) === d.id),
@@ -45,7 +67,15 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
 
   const cartao = (a: Atividade): HtmlSeguro => {
     const folha = a.folhas[0];
+    const resumo = resumos.get(a.id);
     return html`<li class="cartao" data-atividade="${a.id}">
+      ${
+        crianca
+          ? resumo
+            ? html`<span class="selo-feita selo-situacao">✓ ${textoSelo(resumo)}</span>`
+            : html`<span class="selo-pronto selo-situacao">${textoSelo(resumo)}</span>`
+          : ''
+      }
       <h2><a href="#/atividade/${a.id}">${a.titulo}</a></h2>
       <p class="nota">
         ${a.duracaoMin} min · ${a.idade[0]} a ${a.idade[1]} anos
@@ -53,10 +83,15 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
       </p>
       <p>${a.objetivo.replace(/\*+/g, '')}</p>
       ${folha ? html`<p class="nota">Primeira folha: ${folha.titulo}</p>` : ''}
-      <button class="botao primario imprimir-cartao" type="button" data-imprimir="${a.id}"
-        ${crianca ? '' : 'disabled'}>
-        ${icone('printer')} Imprimir esta atividade
-      </button>
+      <div class="acoes-cartao">
+        <button class="botao primario" type="button" data-imprimir="${a.id}"
+          ${crianca ? '' : 'disabled'}>
+          ${icone('printer')} Imprimir esta atividade
+        </button>
+        <button class="botao" type="button" data-marcar="${a.id}" ${crianca ? '' : 'disabled'}>
+          Marcar como feita
+        </button>
+      </div>
     </li>`;
   };
   const cartoes = (itens: Atividade[]): string => itens.map((a) => cartao(a).valor).join('');
@@ -99,6 +134,17 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
             : ''
         }
         <label
+          >Situação
+          <select name="situacao" ${crianca ? '' : 'disabled'}>
+            ${SITUACOES.map((o) => html`<option value="${o.valor}">${o.rotulo}</option>`)}
+          </select></label
+        >
+        ${
+          crianca
+            ? ''
+            : html`<p class="nota">Escolha uma criança para ver inéditas e já feitas.</p>`
+        }
+        <label
           >Área
           <select name="dominio">
             <option value="">Todas</option>
@@ -130,10 +176,11 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
           </div>
         </details>
       </form>
-      <p id="contagem-atividades" class="nota" role="status" aria-live="polite"></p>
+      <p id="contagem-atividades" class="nota" role="status" aria-live="polite" tabindex="-1"></p>
       <button class="link-botao" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
       <div id="resultado-atividades"></div>
       <button class="botao" type="button" id="ver-mais" hidden></button>
+      <dialog class="dialogo-feita" id="dialogo-feita" aria-labelledby="dialogo-feita-titulo"></dialog>
     `,
     montar(raiz) {
       const form = raiz.querySelector<HTMLFormElement>('#filtros-atividades');
@@ -157,6 +204,8 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         vertente: campo('vertente')?.value ?? '',
         duracao: campo('duracao')?.value ?? '',
         idade: campo('idade')?.value ?? '',
+        // "Todas" não é filtro: o contador só conta quando a situação restringe a lista.
+        situacao: campo('situacao')?.value === 'todas' ? '' : (campo('situacao')?.value ?? ''),
       });
 
       const painel = raiz.querySelector<HTMLElement>('#filtros-recolhidos');
@@ -174,7 +223,9 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         verMais.textContent = `Ver mais ${lote}`;
       };
 
-      const atualizar = () => {
+      const hojeLocal = () => dataLocalISO(new Date(ctx.agora()));
+
+      const atualizar = (manter = false) => {
         const alvo = escolhida();
         // "Idade de <criança>" usa a idade atual dela; os números escolhem uma idade qualquer (2 a 8).
         const escolhaIdade = campo('idade')?.value ?? '';
@@ -197,14 +248,40 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
           },
           ctx.idx,
         ).map((r) => r.atividade);
-        mostrando = TAMANHO_PAGINA;
+        const situacao = (campo('situacao')?.value || 'todas') as FiltroFeitas;
+        if (alvo) achadas = filtrarPorFeitas(achadas, resumos, situacao, hojeLocal());
+        // Depois de marcar ou desfazer, o "Ver mais" já aberto continua aberto.
+        mostrando = manter ? Math.max(mostrando, TAMANHO_PAGINA) : TAMANHO_PAGINA;
         resultado.innerHTML =
           achadas.length === 0
-            ? html`<p class="nota">
-                Nenhuma atividade encontrada. Tente outra palavra ou tire um filtro.
-              </p>`.valor
+            ? vazio(situacao, alvo).valor
             : `<ul class="lista-atividades">${cartoes(fatiarPagina(achadas, mostrando))}</ul>`;
         atualizarRodape();
+      };
+
+      const vazio = (situacao: FiltroFeitas, alvo: Crianca | null): HtmlSeguro =>
+        situacao === 'ineditas' && alvo
+          ? html`<div class="cartao vazio-feitas">
+              <p><strong>Nenhuma inédita: ${alvo.nome} já fez todas estas.</strong></p>
+              <p class="nota">Veja as "Para repetir" ou tire o filtro.</p>
+              <div class="acoes-cartao">
+                <button class="botao" type="button" data-ver-repetir>Ver para repetir</button>
+                <button class="botao" type="button" data-limpar-vazio>Limpar filtros</button>
+              </div>
+            </div>`
+          : html`<p class="nota">
+              Nenhuma atividade encontrada. Tente outra palavra ou tire um filtro.
+            </p>`;
+
+      // Troca de criança (ou idade que escolhe a criança): relê o que ela já fez antes de redesenhar.
+      let leitura = 0;
+      const trocarResumos = async () => {
+        const alvo = escolhida();
+        const minha = ++leitura;
+        const novo = alvo ? resumoDeFeitas(await ctx.repo.sessoes(alvo.id), alvo.id) : new Map();
+        if (minha !== leitura) return; // outra troca chegou depois
+        resumos = novo;
+        atualizar();
       };
 
       const guardarFiltros = () => {
@@ -226,9 +303,9 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
       });
 
       limpar.addEventListener('click', () => {
-        for (const nome of ['texto', 'dominio', 'vertente', 'duracao', 'idade']) {
+        for (const nome of CAMPOS_DO_FILTRO) {
           const el = campo(nome);
-          if (el) el.value = '';
+          if (el) el.value = nome === 'situacao' ? 'todas' : '';
         }
         atualizar();
         guardarFiltros();
@@ -243,7 +320,8 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         >;
         for (const [nome, valor] of Object.entries(salvo)) {
           const el = campo(nome);
-          if (el && typeof valor === 'string' && nome !== 'crianca') el.value = valor;
+          if (el && typeof valor === 'string' && nome !== 'crianca' && nome !== 'situacao')
+            el.value = valor;
         }
       } catch {
         /* sem armazenamento: segue sem restaurar */
@@ -262,8 +340,189 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
           const select = campo('crianca');
           if (quem && select) select.value = quem.id;
         }
-        atualizar();
         guardarFiltros();
+        if (ev.target === campo('crianca') || ev.target === campo('idade')) void trocarResumos();
+        else atualizar();
+      });
+
+      // Estado vazio de "Inéditas": atalhos para sair dele sem procurar o filtro.
+      raiz.addEventListener('click', (ev) => {
+        const alvo = ev.target as HTMLElement;
+        if (alvo.closest('[data-ver-repetir]')) {
+          const sel = campo('situacao');
+          if (sel) sel.value = 'repetir';
+          atualizar();
+          campo('texto')?.focus();
+        } else if (alvo.closest('[data-limpar-vazio]')) {
+          limpar.click();
+        }
+      });
+
+      // ---------- "Marcar como feita" (#240): folha com data, lista de datas e desfazer com confirmação ----------
+      const dialogo = raiz.querySelector<HTMLDialogElement>('#dialogo-feita');
+      let aberta: { atividade: Atividade; crianca: Crianca; botao: HTMLElement } | null = null;
+      let confirmando: string | null = null; // sessaoId esperando "Apagar" ou "Manter"
+      let aviso = '';
+      let erroData = '';
+
+      const linhasDeDatas = (r: ResumoFeitas | undefined): HtmlSeguro =>
+        !r || r.registros.length === 0
+          ? html``
+          : html`<h3>Já registrada em</h3>
+              <ul class="datas-feitas">
+                ${r.registros.map((g) =>
+                  confirmando === g.sessaoId
+                    ? html`<li class="alerta" data-confirmar="${g.sessaoId}">
+                        <p>Apagar este registro de ${dataCompleta(g.data)}?</p>
+                        <div class="acoes-cartao">
+                          <button class="botao perigo" type="button" data-apagar="${g.sessaoId}">Apagar</button>
+                          <button class="botao" type="button" data-manter>Manter</button>
+                        </div>
+                      </li>`
+                    : html`<li>
+                        <span>${dataCompleta(g.data)}</span>
+                        ${
+                          g.desfazivel
+                            ? html`<button class="botao perigo" type="button" data-desfazer="${g.sessaoId}"
+                                aria-label="Desfazer o registro de ${dataCompleta(g.data)}">Desfazer</button>`
+                            : html`<a href="#/sessao/${g.sessaoId}">Ver sessão</a>`
+                        }
+                      </li>`,
+                )}
+              </ul>`;
+
+      const desenharDialogo = () => {
+        if (!dialogo || !aberta) return;
+        const valorData =
+          dialogo.querySelector<HTMLInputElement>('#data-feita')?.value ?? hojeLocal();
+        dialogo.innerHTML =
+          html`<form method="dialog" class="dialogo-feita-corpo" id="form-feita" novalidate>
+          <h2 id="dialogo-feita-titulo">Marcar como feita</h2>
+          <p class="nota">
+            ${aberta.atividade.titulo} · ${aberta.crianca.nome}. Não muda a jornada: só registra que a
+            atividade foi feita.
+          </p>
+          <label
+            >Data em que foi feita
+            <input
+              type="date"
+              id="data-feita"
+              name="data"
+              max="${hojeLocal()}"
+              value="${valorData}"
+              ${erroData ? html`aria-invalid="true" aria-describedby="erro-data-feita"` : ''}
+            />
+          </label>
+          <p class="alerta erro" id="erro-data-feita" role="alert" ${erroData ? '' : 'hidden'}>${erroData}</p>
+          ${linhasDeDatas(resumos.get(aberta.atividade.id))}
+          <p class="nota" role="status">${aviso}</p>
+          <div class="acoes-cartao">
+            <button class="botao primario" type="submit" id="salvar-feita">Salvar</button>
+            <button class="botao" type="button" data-fechar-feita>Cancelar</button>
+          </div>
+        </form>`.valor;
+      };
+
+      const abrirDialogo = (atividade: Atividade, botao: HTMLElement) => {
+        const alvo = escolhida();
+        if (!dialogo || !alvo) return;
+        aberta = { atividade, crianca: alvo, botao };
+        confirmando = null;
+        aviso = '';
+        erroData = '';
+        desenharDialogo();
+        dialogo.showModal();
+        dialogo.querySelector<HTMLElement>('#data-feita')?.focus();
+      };
+
+      // Cartão atualizado no lugar; se ele sair da lista por causa do filtro, o foco vai à contagem.
+      const depoisDeMudar = async (atividadeId: string, quem: Crianca) => {
+        resumos = resumoDeFeitas(await ctx.repo.sessoes(quem.id), quem.id);
+        atualizar(true);
+        desenharDialogo();
+        const cartao = resultado.querySelector<HTMLElement>(`[data-atividade="${atividadeId}"]`);
+        if (aberta) aberta.botao = cartao?.querySelector<HTMLElement>('[data-marcar]') ?? contagem;
+      };
+
+      const salvarFeita = async () => {
+        if (!aberta || !dialogo) return;
+        const { atividade, crianca: quem } = aberta;
+        const texto = dialogo.querySelector<HTMLInputElement>('#data-feita')?.value ?? '';
+        const problema = problemaDeDataFeita(texto, new Date(ctx.agora()));
+        if (problema) {
+          erroData = MENSAGEM_DATA_FEITA[problema];
+          aviso = '';
+          desenharDialogo();
+          dialogo.querySelector<HTMLElement>('#data-feita')?.focus();
+          return;
+        }
+        erroData = '';
+        const existentes = (await ctx.repo.sessoes()).map((x) => x.codigo);
+        const sessao = montarSessaoFeita({
+          id: novoId(),
+          crianca: quem,
+          atividade,
+          data: texto,
+          agora: ctx.agora(),
+          codigosExistentes: existentes,
+        });
+        await ctx.repo.registrarSessaoNova(sessao, []);
+        aviso = `Registrado em ${dataCompleta(texto)}.`;
+        await depoisDeMudar(atividade.id, quem);
+        dialogo.close(); // devolve o foco ao botão do cartão (evento "close")
+      };
+
+      const apagarFeita = async (sessaoId: string) => {
+        if (!aberta) return;
+        const { atividade, crianca: quem } = aberta;
+        await ctx.repo.removerSessao(sessaoId);
+        confirmando = null;
+        aviso = 'Registro apagado';
+        await depoisDeMudar(atividade.id, quem);
+        dialogo?.querySelector<HTMLElement>('[data-desfazer], #salvar-feita')?.focus();
+      };
+
+      dialogo?.addEventListener('close', () => {
+        const botao = aberta?.botao;
+        aberta = null;
+        // O botão pode ter sido redesenhado: procura de novo pelo id da atividade.
+        if (botao && botao.isConnected) botao.focus();
+      });
+      // Esc com confirmação aberta só volta atrás (não fecha a folha).
+      dialogo?.addEventListener('cancel', (ev) => {
+        if (confirmando) {
+          ev.preventDefault();
+          confirmando = null;
+          desenharDialogo();
+          dialogo.querySelector<HTMLElement>('[data-desfazer]')?.focus();
+        }
+      });
+      dialogo?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        void salvarFeita();
+      });
+      dialogo?.addEventListener('click', (ev) => {
+        const alvo = ev.target as HTMLElement;
+        const desfazer = alvo.closest<HTMLElement>('[data-desfazer]');
+        if (desfazer) {
+          confirmando = desfazer.dataset.desfazer ?? null;
+          desenharDialogo();
+          dialogo.querySelector<HTMLElement>('[data-manter]')?.focus(); // a opção segura
+        } else if (alvo.closest('[data-manter]')) {
+          const id = confirmando;
+          confirmando = null;
+          desenharDialogo();
+          dialogo.querySelector<HTMLElement>(`[data-desfazer="${id}"]`)?.focus();
+        } else if (alvo.closest('[data-apagar]')) {
+          void apagarFeita(alvo.closest<HTMLElement>('[data-apagar]')?.dataset.apagar ?? '');
+        } else if (alvo.closest('[data-fechar-feita]')) {
+          dialogo.close();
+        }
+      });
+      raiz.addEventListener('click', (ev) => {
+        const botao = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-marcar]');
+        const atividade = botao && publicadas.find((a) => a.id === botao.dataset.marcar);
+        if (botao && atividade) abrirDialogo(atividade, botao);
       });
 
       let gerando = false;
