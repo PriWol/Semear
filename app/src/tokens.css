@@ -49,6 +49,8 @@
   --s-espaco-4: 1rem;
   --s-espaco-5: 1.5rem;
   --s-espaco-6: 2rem;
+  /* Espaço entre letras dos rótulos em caixa alta (.etiqueta) */
+  --s-espaco-letras: 0.03em;
   /* Escala de texto do app (etapa 1 da identidade, #41): títulos em Fraunces, sempre >= 14 px */
   --s-texto-h1: 1.75rem;
   --s-texto-h1-p: 1.5rem;
@@ -73,6 +75,8 @@
   --s-largura-tabela: 50rem;
   --s-coluna-progresso: 5.625rem;
   --s-medida-leitura: 65ch;
+  /* Largura da tela inicial sem família no computador: cabem os 3 passos em colunas */
+  --s-largura-passos: 56rem;
   /* Altura das gravuras botânicas (ADR 0035): boas-vindas, estado vazio e topo da Biblioteca */
   --s-gravura-g: 10rem;
   --s-gravura-m: 8rem;
