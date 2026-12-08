@@ -200,9 +200,9 @@
       "id": "LI.FAL.03",
       "linha": "LI.FAL",
       "ordem": 3,
-      "titulo": "Conversa em frases simples sobre si mesma: nome, idade, gostos e família",
+      "titulo": "Conversa em frases simples sobre si: nome, idade, gostos e família",
       "descricaoPais": "Diz “My name is Ana. I'm seven. I like cats.” ou “Je m'appelle Ana. J'ai sept ans. J'aime les chats.”",
-      "evidencias": ["Diz 3 ou mais frases sobre si mesma", "Faz uma pergunta ao outro na língua"],
+      "evidencias": ["Diz 3 ou mais frases sobre si", "Faz uma pergunta ao outro na língua"],
       "idadeTipica": 7,
       "idadeIntroducao": {},
       "preRequisitos": ["LI.FAL.02", "LI.VOC.02"],
@@ -641,7 +641,7 @@
       "id": "LI.ESR.03",
       "linha": "LI.ESR",
       "ordem": 3,
-      "titulo": "Escreve uma frase curta sobre si mesma, a partir de um modelo",
+      "titulo": "Escreve uma frase curta sobre si, a partir de um modelo",
       "descricaoPais": "Completa ou adapta um modelo como “My name is ___. I like ___.” ou “Je m'appelle ___. J'aime ___.” e lê a própria frase.",
       "evidencias": [
         "Escreve 1 ou 2 frases curtas usando um modelo",
@@ -652,7 +652,7 @@
       "preRequisitos": ["LI.ESR.02", "LI.FAL.03"],
       "bncc": [],
       "orientacaoPais": {
-        "porQueImporta": "Escrever uma frase sobre si mesma une **vocabulário, estrutura e sentido** na língua nova. O modelo dá segurança, e a criança já pode trocar as palavras pelas suas.",
+        "porQueImporta": "Escrever uma frase sobre si une **vocabulário, estrutura e sentido** na língua nova. O modelo dá segurança, e a criança já pode trocar as palavras pelas suas.",
         "comoParticipar": "Dê um modelo de duas frases com lacunas e deixe a criança completar com o que é verdade para ela (nome, idade, gosto). Depois ela lê a frase em voz alta. Troque as frases em outro dia para variar o vocabulário. O educador precisa dominar a língua da trilha; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
         "sinaisDeAtencao": "Escrever em outra língua exige mais atenção, e trocas de letra são esperadas no começo. Se a criança tem muita dificuldade também para escrever em português (segurar o lápis, copiar, cansaço forte ao escrever), vale conversar com a escola, com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
         "referencias": [
