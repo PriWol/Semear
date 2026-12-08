@@ -287,6 +287,18 @@ Tesouro: arquivo que não bate com o registro derruba o teste.
 **Paralelo de gestão:** é ter o logotipo da empresa em duas versões (colorida e em branco) e deixar o sistema usar a certa conforme o
 fundo do documento, com uma planilha dizendo de onde veio cada arquivo.
 
+### Cartão de compartilhamento do link (Open Graph)
+**O que é:** quando alguém cola o endereço do Semear no WhatsApp, o aplicativo lê algumas marcas do `<head>` da página
+(`og:title`, `og:description`, `og:image`, `twitter:card`) e monta um cartão com título, descrição e imagem. Quem lê é o
+aplicativo de mensagens, não a página: por isso o endereço da imagem é **absoluto** (`https://priwol.github.io/Semear/...`),
+já que esses leitores não resolvem endereço relativo, e a imagem é um PNG com fundo (as gravuras do app são WebP com
+transparência, que ficaria preta no cartão). A imagem só é citada em `<meta>`; a página não a baixa, então a CSP não muda.
+O WhatsApp guarda o cartão por endereço: depois de trocar a imagem, mude o endereço (`?v=2`) para ele reler.
+`scripts/og_imagem.py` gera o PNG e `tests/compartilhar.test.ts` confere marcas, tamanho e registro da origem.
+
+**Paralelo de gestão:** é o cartão de visita que sai impresso no convite: quem o recebe não abre a empresa, só vê o cartão;
+por isso ele precisa estar completo e com o endereço por extenso.
+
 ### Versionamento (números de versão)
 **O que é:** cada publicação tem um número, como `0.2.0`. O primeiro número muda nas grandes viradas
 (o `1.0` será a abertura ao público), o do meio a cada fase do roteiro, e o último em correções

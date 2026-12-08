@@ -96,6 +96,15 @@
 > abre a ficha com uma sessão **rascunho em memória**; nada é gravado até "Salvar registro", e cancelar não cria
 > sessão. Salvar grava sessão e observações numa transação e marca o dia como feito. Nunca muda o estado do marco.
 
+> **Tela inicial renovada (#4, layout A):** a rota `#/` segue a mesma. Sem família: gravura, "Bem-vindo ao Semear", a
+> frase de proposta ("prepara educadores para estarem presentes e ativos…"), "Cadastrar a família" com o aviso
+> "Gratuito por ora, sem conta" e link aos Termos, o aviso "Nenhuma atividade do Semear exige que a criança acesse
+> telas.", os 3 passos numerados (cadastre, posicione, comece a atividade), as 5 vertentes pelo nome e a frase de
+> privacidade com os links. Sem preço, sem prazo de teste e sem chamada de backup. Com família: os avisos (nome pendente,
+> backup, ressondagem) têm um só formato, em tom de convite ("Que tal guardar uma cópia?"); no cartão da criança há uma
+> ação principal e as demais (registrar, planejar semana, jornada, editar) são links sempre visíveis; no computador, o
+> cartão e "Últimas sessões" ficam lado a lado.
+
 > **Sem família de exemplo (ADR 0040, #181):** o app não oferece dados fictícios; as boas-vindas só levam a
 > "Começar". A família fictícia (Ana e Theo) existe apenas como dado de teste. A cópia de segurança com o antigo
 > marcador `exemplo` é recusada, e quem ainda tem o exemplo no aparelho usa "Apagar todos os dados" em Ajustes. A **versão publicada** aparece no topo e na tela de Ajustes (antes "Configurações"), com a página "Novidades" e o aviso
