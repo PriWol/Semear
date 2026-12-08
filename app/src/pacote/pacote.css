@@ -1,14 +1,6 @@
 /* Semear · estilos compartilhados dos pacotes de sessão (A4 + modo tablet) */
 :root {
-  --tinta: #2f3b2f;
-  --suave: #6b7a6b;
-  --verde: #2e7d4f; /* identidade Semear (só nas páginas do educador) */
-  --verde-claro: #e3f1e6;
-  --amarelo: #fff4cc;
-  --azul: #dcebf7;
-  --pessego: #fde4d6;
-  --lilas: #ece4f7;
-  --linha: #c9d3c9;
+  /* Letra da criança: fora do tema, regra do §5.8 (Andika / Playwrite BR). */
   --fonte-crianca: 'Andika', 'Comic Sans MS', sans-serif;
   --caixa-crianca: uppercase;
 }
@@ -29,11 +21,18 @@ body {
   margin: 0;
 }
 body {
-  background: #eef0ec;
-  color: var(--tinta);
-  font-family: 'Nunito', system-ui, sans-serif;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+  background: var(--s-fundo);
+  color: var(--s-tinta);
+  font-family: var(--s-fonte-texto);
+  font-size: var(--s-texto-p);
+}
+/* Títulos do educador em Fraunces (ADR 0014); a folha da criança mantém a letra dela (§5.8). */
+.educador h1,
+.educador h2,
+.educador h3,
+.barra strong {
+  font-family: var(--s-fonte-titulo);
+  font-weight: 600;
 }
 
 /* ---------- Barra de controle (não imprime) ---------- */
@@ -43,36 +42,37 @@ body {
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--s-espaco-2);
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
-  background: #fff;
-  border-bottom: 1px solid var(--linha);
-  font-size: 14px;
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  background: var(--s-papel);
+  border-bottom: var(--s-borda) solid var(--s-linha);
+  font-size: var(--s-texto-p);
 }
 .barra strong {
-  color: var(--verde);
-  margin-right: 8px;
+  color: var(--s-principal);
+  margin-right: var(--s-espaco-2);
 }
 .barra button,
 .barra select {
   font: inherit;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--linha);
-  background: #fff;
-  color: var(--tinta);
+  padding: var(--s-espaco-2) var(--s-espaco-3);
+  min-height: var(--s-alvo-toque);
+  border-radius: var(--s-raio-p);
+  border: var(--s-borda) solid var(--s-linha);
+  background: var(--s-papel);
+  color: var(--s-tinta);
   cursor: pointer;
 }
 .barra button.primario {
-  background: var(--verde);
-  color: #fff;
-  border-color: var(--verde);
+  background: var(--s-principal);
+  color: var(--s-papel);
+  border-color: var(--s-principal);
 }
 .barra button[aria-pressed='true'] {
-  background: var(--verde-claro);
-  border-color: var(--verde);
+  background: var(--s-principal-claro);
+  border-color: var(--s-principal);
 }
 
 /* ---------- Página A4 ---------- */
@@ -80,12 +80,12 @@ body {
   width: 210mm;
   min-height: 297mm;
   height: 297mm;
-  margin: 16px auto;
+  margin: var(--s-espaco-4) auto;
   padding: 14mm 15mm;
-  background: #fff;
+  background: var(--s-papel);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--s-sombra);
   display: flex;
   flex-direction: column;
 }
@@ -93,22 +93,22 @@ body {
   margin-top: auto;
   padding-top: 4mm;
   font-size: 9pt;
-  color: var(--suave);
+  color: var(--s-suave);
   display: flex;
   justify-content: space-between;
-  border-top: 1px dashed var(--linha);
+  border-top: var(--s-borda) dashed var(--s-linha);
 }
 
 /* ---------- Páginas do educador ---------- */
 .educador h1 {
   font-size: 20pt;
   margin: 0 0 2mm;
-  color: var(--verde);
+  color: var(--s-principal);
 }
 .educador h2 {
   font-size: 12.5pt;
   margin: 5mm 0 2mm;
-  color: var(--verde);
+  color: var(--s-principal);
 }
 .educador p,
 .educador li {
@@ -124,13 +124,13 @@ body {
 .etiqueta {
   display: inline-block;
   font-size: 8.5pt;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--verde);
-  background: var(--verde-claro);
+  color: var(--s-principal);
+  background: var(--s-principal-claro);
   padding: 1mm 3mm;
-  border-radius: 99px;
+  border-radius: var(--s-raio-pilula);
   margin-bottom: 3mm;
 }
 .meta {
@@ -140,7 +140,7 @@ body {
   margin: 3mm 0;
 }
 .meta div {
-  background: var(--verde-claro);
+  background: var(--s-principal-claro);
   border-radius: 3mm;
   padding: 2.5mm 3mm;
   font-size: 9.5pt;
@@ -148,12 +148,12 @@ body {
 .meta b {
   display: block;
   font-size: 8pt;
-  color: var(--suave);
+  color: var(--s-suave);
   text-transform: uppercase;
 }
 .fala {
-  background: var(--amarelo);
-  border-left: 3px solid #e2b93b;
+  background: var(--s-destaque-claro);
+  border-left: var(--s-borda-marcada) solid var(--s-destaque);
   padding: 1.5mm 3mm;
   border-radius: 0 2mm 2mm 0;
   font-style: italic;
@@ -164,7 +164,7 @@ body {
   gap: 6mm;
 }
 .caixa {
-  border: 1px solid var(--linha);
+  border: var(--s-borda) solid var(--s-linha);
   border-radius: 3mm;
   padding: 3mm 4mm;
 }
@@ -174,7 +174,7 @@ body {
 }
 .check li::before {
   content: '☐ ';
-  color: var(--verde);
+  color: var(--s-principal);
 }
 .livro {
   display: grid;
@@ -185,12 +185,12 @@ body {
 .capa {
   height: 36mm;
   border-radius: 2mm;
-  background: linear-gradient(160deg, var(--azul), var(--lilas));
+  background: var(--s-principal-claro);
   display: grid;
   place-items: center;
   text-align: center;
   font-size: 8pt;
-  font-weight: 800;
+  font-weight: 600;
   padding: 2mm;
 }
 
@@ -206,7 +206,7 @@ body {
   margin-bottom: 4mm;
 }
 .cabecalho-crianca .campo {
-  border-bottom: 2px solid var(--linha);
+  border-bottom: var(--s-borda-campo) solid var(--s-linha);
   min-width: 60mm;
   display: inline-block;
   height: 7mm;
@@ -244,7 +244,7 @@ body {
   gap: 4mm;
   padding: 3mm 4mm;
   border-radius: 5mm;
-  background: var(--cor, var(--azul));
+  background: var(--cor, var(--s-principal-claro));
   position: relative;
 }
 .ligar .esq .item::after,
@@ -252,8 +252,8 @@ body {
   content: '';
   width: 5mm;
   height: 5mm;
+  background: var(--s-tinta);
   border-radius: 50%;
-  background: var(--tinta);
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -277,7 +277,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 5mm;
-  background: var(--amarelo);
+  background: var(--s-destaque-claro);
   border-radius: 6mm;
   padding: 4mm;
   margin: 0 auto 5mm;
@@ -304,9 +304,9 @@ body {
 .grade .item .quadrado {
   width: 9mm;
   height: 9mm;
-  border: 2.5px solid var(--tinta);
+  border: var(--s-borda-marcada) solid var(--s-tinta);
   border-radius: 2mm;
-  background: #fff;
+  background: var(--s-papel);
 }
 
 /* Folha 3: memória para recortar */
@@ -316,16 +316,16 @@ body {
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
   gap: 0;
-  border: 2px dashed var(--suave);
+  border: var(--s-borda-campo) dashed var(--s-suave);
 }
 .carta {
-  border: 2px dashed var(--suave);
+  border: var(--s-borda-campo) dashed var(--s-suave);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3mm;
-  background: var(--cor, #fff);
+  background: var(--cor, var(--s-papel));
 }
 .carta .emoji {
   font-size: 42pt;
@@ -334,10 +334,9 @@ body {
 /* Folha 4: desenho livre */
 .moldura {
   flex: 1;
-  border: 3px solid var(--cor, #b9d7c1);
+  border: var(--s-borda-marcada) solid var(--cor, var(--s-principal-claro));
   border-radius: 8mm;
   margin-top: 2mm;
-  background: repeating-linear-gradient(0deg, transparent 0 18mm, transparent 18mm 18mm);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -347,7 +346,7 @@ body {
   width: 100%;
 }
 .pauta div {
-  border-bottom: 2px solid var(--linha);
+  border-bottom: var(--s-borda-campo) solid var(--s-linha);
   height: 14mm;
 }
 
@@ -359,13 +358,13 @@ table.registro {
 }
 .registro th,
 .registro td {
-  border: 1px solid var(--linha);
+  border: var(--s-borda) solid var(--s-linha);
   padding: 1.6mm 2.5mm;
   text-align: left;
   vertical-align: top;
 }
 .registro th {
-  background: var(--verde-claro);
+  background: var(--s-principal-claro);
   font-size: 9pt;
 }
 .registro td.c {
@@ -385,7 +384,7 @@ table.registro {
   flex: 1 1 0;
   min-height: 7mm;
   max-height: 10mm;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: var(--s-borda) solid var(--s-linha);
 }
 /* Tabela inteira na mesma página: se não couber, quebra entre linhas, nunca no meio de uma. */
 .registro tr {
@@ -397,10 +396,15 @@ body.tablet .educador {
   display: none;
 }
 body.tablet {
-  background: #fff;
+  background: var(--s-papel);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
 body.tablet .paginas {
-  height: calc(100vh - 54px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   scroll-snap-type: y mandatory;
 }
@@ -427,7 +431,10 @@ body.tablet .dia-bloco.oculto {
 }
 @media print {
   body {
-    background: #fff;
+    background: none;
+  }
+  .pagina {
+    background: none;
   }
   .barra {
     display: none !important;
@@ -481,7 +488,7 @@ body.tablet .dia-bloco.oculto {
   padding: 4mm 5mm;
 }
 .cesto {
-  background: #fff;
+  background: var(--s-papel);
   border-radius: 3mm;
   padding: 3mm 4mm;
 }
@@ -496,7 +503,7 @@ body.tablet .dia-bloco.oculto {
   height: 14mm;
   display: grid;
   place-items: center;
-  background: #fff;
+  background: var(--s-papel);
   border-radius: 50%;
 }
 
@@ -504,14 +511,14 @@ body.tablet .dia-bloco.oculto {
 .dez {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border: 2.5px solid var(--tinta);
+  border: var(--s-borda-marcada) solid var(--s-tinta);
   border-radius: 1.5mm;
   overflow: hidden;
 }
 .dez i {
   aspect-ratio: 1;
-  border: 1px solid var(--tinta);
-  background: #fff;
+  border: var(--s-borda) solid var(--s-tinta);
+  background: var(--s-papel);
   position: relative;
 }
 .dez i.on::after {
@@ -519,7 +526,7 @@ body.tablet .dia-bloco.oculto {
   position: absolute;
   inset: 18%;
   border-radius: 50%;
-  background: var(--tinta);
+  background: var(--s-tinta);
 }
 .dois-dez {
   display: grid;
@@ -539,7 +546,7 @@ body.tablet .dia-bloco.oculto {
   grid-template-columns: 34mm 1fr;
   align-items: center;
   gap: 6mm;
-  background: var(--verde-claro);
+  background: var(--s-principal-claro);
   border-radius: 5mm;
   padding: 5mm;
 }
@@ -547,7 +554,7 @@ body.tablet .dia-bloco.oculto {
   font-size: 46pt;
   font-weight: 700;
   text-align: center;
-  background: #fff;
+  background: var(--s-papel);
   border-radius: 4mm;
   padding: 2mm 0;
 }
@@ -578,7 +585,7 @@ body.tablet .dia-bloco.oculto {
 .ou {
   text-align: center;
   font-size: 13pt;
-  color: var(--suave);
+  color: var(--s-suave);
 }
 .iguais {
   display: flex;
@@ -590,9 +597,9 @@ body.tablet .dia-bloco.oculto {
 .quadrado {
   width: 9mm;
   height: 9mm;
-  border: 2.5px solid var(--tinta);
+  border: var(--s-borda-marcada) solid var(--s-tinta);
   border-radius: 2mm;
-  background: #fff;
+  background: var(--s-papel);
   display: inline-block;
 }
 
@@ -609,7 +616,7 @@ body.tablet .dia-bloco.oculto {
 .dica {
   text-align: center;
   font-size: 11pt;
-  color: var(--suave);
+  color: var(--s-suave);
   margin: 0 0 3mm;
 }
 
@@ -641,30 +648,30 @@ body.tablet .dia-bloco.oculto {
 .educador .aviso-idade {
   margin: 2mm 0 3mm;
   padding: 1.5mm 3mm;
-  border: 1px solid var(--linha);
-  border-left: 1.2mm solid var(--verde);
+  border: var(--s-borda) solid var(--s-linha);
+  border-left: 1.2mm solid var(--s-principal);
   border-radius: 2mm;
-  background: var(--verde-claro);
-  color: var(--tinta);
+  background: var(--s-principal-claro);
+  color: var(--s-tinta);
   font-size: 10pt;
   line-height: 1.4;
   break-inside: avoid;
 }
 .atividade-sep {
-  border-top: 2px solid var(--verde-claro);
+  border-top: var(--s-borda-campo) solid var(--s-principal-claro);
   margin: 6mm 0 2mm;
   padding-top: 4mm;
 }
 .aviso-capa {
   font-size: 9.5pt;
-  color: var(--suave);
+  color: var(--s-suave);
 }
 
 /* Aviso único de conferência profissional no roteiro (ADR 0037): uma linha, sem estourar a folha. */
 .selo-conferencia {
   margin: 0 0 2mm;
   font-size: 8.5pt;
-  color: var(--suave);
+  color: var(--s-suave);
 }
 
 /* Um cuidado de saúde por atividade na página de materiais (#141, IMP-2). Rótulo "Atenção:" em texto,
@@ -672,11 +679,11 @@ body.tablet .dia-bloco.oculto {
 .caixa.aviso-cuidado {
   margin: 0 0 2mm;
   padding: 1mm 2.5mm;
-  border: 1px solid var(--tinta);
-  border-left: 1.2mm solid var(--tinta);
+  border: var(--s-borda) solid var(--s-tinta);
+  border-left: 1.2mm solid var(--s-tinta);
   border-radius: 2mm;
   background: transparent;
-  color: var(--tinta);
+  color: var(--s-tinta);
   font-size: 10pt;
   line-height: 1.3;
   break-inside: avoid;
@@ -686,7 +693,7 @@ body.tablet .dia-bloco.oculto {
 .aviso-ficha {
   margin: 2.5mm 0 0;
   font-size: 8.5pt;
-  color: var(--suave);
+  color: var(--s-suave);
   text-align: center;
 }
 
@@ -697,11 +704,87 @@ body.tablet .dia-bloco.oculto {
 .registro .cod {
   margin-left: 1.5mm;
   font-size: 8pt;
-  color: var(--suave);
+  color: var(--s-suave);
 }
 .registro .cod.sem-titulo {
   margin-left: 0;
   font-size: inherit;
-  color: var(--tinta);
+  color: var(--s-tinta);
   font-weight: 700;
+}
+
+/* ---------- Impressão em preto e branco, economia de tinta (#42, §5.8, DESIGN "Folhas impressas") ----------
+   No papel nenhum fundo carrega informação: o tom claro some e a moldura em tinta separa os itens.
+   Nada aqui usa print-color-adjust: a impressora econômica não gasta tinta com fundo. Os pontos e as
+   bolinhas do quadro de dez viram texto (●), que sai mesmo sem "imprimir fundos". */
+@media print {
+  .educador h1,
+  .educador h2,
+  .educador h3,
+  .educador .etiqueta,
+  .barra strong {
+    color: var(--s-tinta);
+  }
+  .educador h1 {
+    border-bottom: var(--s-borda-campo) solid var(--s-tinta);
+    padding-bottom: 1mm;
+  }
+  .etiqueta,
+  .meta div,
+  .fala,
+  .capa,
+  .registro th,
+  .aviso-idade,
+  .modelo,
+  .cesto,
+  .num,
+  .numero-grande,
+  .quadrado,
+  .grade .item .quadrado,
+  .dez i {
+    background: transparent;
+  }
+  .item,
+  .carta,
+  .conta,
+  .minicesto,
+  .representa,
+  .moldura {
+    background: transparent;
+    border: var(--s-borda-marcada) solid var(--s-tinta);
+  }
+  .carta {
+    border-style: dashed;
+  }
+  .rodape,
+  .registro th,
+  .registro td,
+  .caixa,
+  .linhas-nota div,
+  .pauta div,
+  .atividade-sep {
+    border-color: var(--s-suave);
+  }
+  .ligar .esq .item::after,
+  .ligar .dir .item::before {
+    background: transparent;
+    content: '●';
+    width: auto;
+    height: auto;
+    font-size: 14pt;
+    line-height: 1;
+    color: var(--s-tinta);
+  }
+  .dez i.on::after {
+    content: '●';
+    inset: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    font-size: 14pt;
+    color: var(--s-tinta);
+  }
+  .dois-dez.mini .dez i.on::after {
+    font-size: 10pt;
+  }
 }

@@ -3,11 +3,10 @@ import type { Folha, ItemFigura } from '../domain/tipos';
 import { html, type HtmlSeguro } from '../ui/html';
 
 const CORES = [
-  'var(--azul)',
-  'var(--pessego)',
-  'var(--amarelo)',
-  'var(--verde-claro)',
-  'var(--lilas)',
+  'var(--s-principal-claro)',
+  'var(--s-destaque-claro)',
+  'var(--s-alerta-claro)',
+  'var(--s-papel)',
 ];
 const cor = (i: number) => CORES[i % CORES.length]!;
 
@@ -85,12 +84,12 @@ function corpo(folha: Folha): HtmlSeguro {
         <div class="cartas">
           ${folha.cartas.map((c, i) => {
             if ('numero' in c) {
-              return html`<div class="carta" style="--cor:var(--amarelo)">
+              return html`<div class="carta" style="--cor:var(--s-destaque-claro)">
                 <span class="num-carta">${c.numero}</span>
               </div>`;
             }
             if ('quadroDez' in c) {
-              return html`<div class="carta" style="--cor:var(--azul)">
+              return html`<div class="carta" style="--cor:var(--s-principal-claro)">
                 ${doisQuadros(c.quadroDez, true)}
               </div>`;
             }
@@ -145,11 +144,11 @@ function corpo(folha: Folha): HtmlSeguro {
           ${folha.pares.map(
             (p) =>
               html`<div class="par">
-                <div class="minicesto" style="--cor:var(--pessego)">
+                <div class="minicesto" style="--cor:var(--s-alerta-claro)">
                   ${fileiras(p.a.emoji, p.a.quantidade, 5)}
                 </div>
                 <span class="ou">ou</span>
-                <div class="minicesto" style="--cor:var(--azul)">
+                <div class="minicesto" style="--cor:var(--s-principal-claro)">
                   ${fileiras(p.b.emoji, p.b.quantidade, 5)}
                 </div>
                 <span class="iguais"><span class="quadrado"></span> iguais</span>
