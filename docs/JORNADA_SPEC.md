@@ -392,6 +392,7 @@ São linhas ou marcos **adicionais**, que só aparecem quando a vertente é a pr
    - se **todas** as candidatas de uma linha ficam fora, a linha vira **lacuna** (a tela avisa "sem atividade adequada para N anos") e nenhuma atividade é forçada;
    - as complementares (§3.0) seguem a mesma regra (antes era um filtro rígido);
    - marco ativo antes da `idadeIntroducao` da vertente principal: -4 e aviso na atividade (§5.3).
+   - **inédita para esta criança** (#240): +2 (`PESO_INEDITA`) quando a criança ainda não fez a atividade em nenhuma sessão **registrada** (planejada ou impressa não conta). É peso, nunca proibição: uma atividade já feita continua candidata e pode ser sorteada; a tela só acrescenta a dica "feita há N meses".
    O botão **Trocar** só oferece atividades que passam por essas regras e cabem no teto de duração da idade.
 4. **Preencha a duração** (folga de cerca de 10%) **em rodadas por domínio**: no máximo uma atividade por domínio em cada rodada, o domínio com menos atividades na sessão vai primeiro e, dentro dele, a linha menos escolhida. Em cada vez entra a **melhor pontuada que caiba no tempo que resta**, dentro do **teto de duração da idade** e sem passar de **metade do tempo** da sessão (30% para menores de 4 anos, para dar 4 a 6 blocos curtos em 30 min). Uma atividade que passa da metade só entra depois de outra.
    - **Teto por atividade:** 2 anos até 10 min, 3 anos 12, 4 anos 15, 5 a 6 anos 20, 7 a 8 anos 25; Charlotte Mason até 20 em qualquer idade.
@@ -404,6 +405,12 @@ São linhas ou marcos **adicionais**, que só aparecem quando a vertente é a pr
 8. O pai revisa, troca o que quiser e gera o pacote.
 
 *Ainda por vir:* ritmo calma, ativa, calma (campo `energia`, depende de o Curador marcar as atividades; #146, etapa 4).
+
+### 5.6.1 Atividades já feitas (#240)
+"Feita" é derivada, sem campo novo e sem mudar o backup: a atividade consta numa **sessão registrada** (§5.5) da criança. A data da realização é o dia local de `criadaEm` da sessão. "Inédita" é **por criança**.
+- Na lista de Atividades, cada cartão mostra o selo "Inédita" ou "✓ Feita Nx, última em DD/MM" (só quando há criança), e o filtro **Situação** tem Todas, Inéditas, Já feitas e **Para repetir** (feita e a última vez há pelo menos 3 meses, `MESES_PARA_REPETIR`). Sem criança, o filtro fica desabilitado.
+- **Marcar como feita** abre uma folha com a data (hoje por padrão; vazia, inexistente ou futura é recusada) e grava uma **sessão avulsa já registrada**, às 12:00 do dia escolhido, sem eventos de marco: não é observação, então a jornada não avança. A folha lista as datas já registradas; **Desfazer** (só para a avulsa de uma atividade) pede confirmação em linha e apaga a sessão.
+- Sessões avulsas antigas já registradas passam a contar como feitas, na data de `criadaEm` (que pode ser a da impressão, e não a de quando foi registrada).
 
 ### 5.7 Pacote impresso da sessão
 1. **Roteiro do educador** (1 ou 2 páginas): objetivo, passo a passo, falas sugeridas, "o que observar" por marco.
