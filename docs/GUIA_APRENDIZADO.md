@@ -355,6 +355,12 @@ sessão ao tocar (e deixar uma sessão vazia se a mãe cancelar), `rascunhoSessa
 só **monta** a sessão, com id fixo (plano + dia) para abrir duas vezes não gerar duas. Quem grava é
 `registrarSessaoNova`, no repositório, numa transação única com as observações: se algo falha, nada fica pela metade.
 
+### Derivar um estado em vez de guardá-lo
+"Já feita" (#240) não é um campo: `domain/atividades-feitas.ts` olha as sessões registradas da criança e conta. Como nada novo
+é gravado, o esquema do banco e o formato do backup ficam intactos, e desfazer é apagar a sessão (o selo muda sozinho).
+O mesmo conjunto alimenta o gerador como **peso** (`PESO_INEDITA`), não como filtro: peso só reordena, então nunca deixa a
+sessão sem opção. A data escolhida é gravada às 12:00 locais para o dia não virar por causa do fuso.
+
 ## 6. Glossário rápido
 
 | Termo | Significado |

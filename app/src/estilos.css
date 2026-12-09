@@ -1371,10 +1371,18 @@ summary {
   position: absolute;
   inset: 0;
 }
-.lista-atividades .imprimir-cartao {
+.lista-atividades .acoes-cartao {
   position: relative;
   z-index: 1;
   margin-top: var(--s-espaco-3);
+}
+/* Selo "Inédita" / "✓ Feita Nx" no topo do cartão (#240): texto sempre, nunca só cor; quebra se for longo. */
+.lista-atividades .selo-situacao {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--s-espaco-2);
+  border-radius: var(--s-raio-pilula);
 }
 /* O anel de foco vai no cartão inteiro, não só no título (sem anel duplo). */
 .lista-atividades h2 a:focus-visible {
@@ -1410,4 +1418,88 @@ summary {
   border: var(--s-borda-campo) dashed var(--s-linha);
   box-shadow: none;
   color: var(--s-suave);
+}
+
+/* ---------- Atividades já feitas (#240) ---------- */
+.acoes-cartao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-espaco-2);
+}
+.vazio-feitas {
+  text-align: center;
+  padding: var(--s-espaco-6) var(--s-espaco-4);
+}
+.vazio-feitas .acoes-cartao {
+  justify-content: center;
+}
+/* Folha de "Marcar como feita": ancorada embaixo no celular, caixa centralizada no desktop. */
+.dialogo-feita {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  max-height: 85vh;
+  margin: auto 0 0;
+  padding: var(--s-espaco-4);
+  overflow: auto;
+  border: 0;
+  border-radius: var(--s-raio) var(--s-raio) 0 0;
+  background: var(--s-papel);
+  color: var(--s-tinta);
+  font-family: var(--s-fonte-texto);
+}
+.dialogo-feita::backdrop {
+  background: var(--s-veu);
+}
+.dialogo-feita-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-espaco-3);
+}
+.dialogo-feita-corpo :is(h2, h3, p, ul) {
+  margin: 0;
+}
+.dialogo-feita-corpo label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-espaco-1);
+  font-weight: 600;
+}
+.dialogo-feita-corpo input[type='date'] {
+  min-height: var(--s-alvo-toque);
+  border: var(--s-borda-campo) solid var(--s-borda-controle);
+  border-radius: var(--s-raio-p);
+  background: var(--s-papel);
+  color: var(--s-tinta);
+  font: inherit;
+  padding: 0 var(--s-espaco-3);
+}
+.dialogo-feita-corpo .alerta[hidden] {
+  display: none;
+}
+.datas-feitas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-espaco-2);
+}
+.datas-feitas > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-espaco-2);
+  border-top: var(--s-borda) solid var(--s-linha);
+  padding-top: var(--s-espaco-2);
+}
+.datas-feitas > li.alerta {
+  display: block;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .dialogo-feita {
+    width: var(--s-largura-campo-min);
+    margin: auto;
+    border-radius: var(--s-raio);
+  }
 }

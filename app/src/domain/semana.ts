@@ -1,5 +1,6 @@
 // Plano semanal (#8, §6 da especificação). Funções puras e determinísticas: tudo vem por parâmetro.
 import type { IndiceConteudo } from './conteudo';
+import { atividadesFeitas } from './atividades-feitas';
 import { dataLocalISO } from './datas';
 import { idPista, pistasDaCrianca, posicaoParaSugestao } from './jornada';
 import {
@@ -233,6 +234,7 @@ export function trocarAtividade(
 ): PlanoSemana | null {
   const ocupadas = new Set(plano.dias.flatMap((d) => d.atividadeIds));
   const recentes = atividadesRecentes(entrada.historico, entrada.crianca.id, entrada.agora);
+  const feitas = atividadesFeitas(entrada.historico, entrada.crianca.id);
   for (const pista of pistasDaCrianca(idx, entrada.familia, entrada.crianca)) {
     const pos = posicaoParaSugestao(
       idx,
@@ -241,9 +243,15 @@ export function trocarAtividade(
       entrada.idade,
       entrada.familia.vertentePrincipal,
     );
-    const fila = candidatas(idx, pista, pos.ativos, entrada.familia, entrada.idade, recentes).map(
-      (e) => ({ ...e, pista: idPista(pista) }),
-    );
+    const fila = candidatas(
+      idx,
+      pista,
+      pos.ativos,
+      entrada.familia,
+      entrada.idade,
+      recentes,
+      feitas,
+    ).map((e) => ({ ...e, pista: idPista(pista) }));
     if (!fila.some((e) => e.atividade.id === atividadeId)) continue;
     const teto = tetoDeDuracao(entrada.idade, entrada.familia.vertentePrincipal);
     const outra = proximaAlternativa(fila, atividadeId, ocupadas, teto);
