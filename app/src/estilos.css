@@ -367,6 +367,12 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   border-radius: var(--s-raio-p);
   background: var(--s-papel);
 }
+/* #243: os selects fora de .formulario (ficha: "Para quem imprimir"; plano: "O que imprimir") mediam 19 px.
+   Só a altura de toque muda; fonte, borda e cor seguem as do controle nativo. */
+.imprimir-atividade select,
+#modo-semana {
+  min-height: var(--s-alvo-toque);
+}
 fieldset {
   border: var(--s-borda) solid var(--s-linha);
   border-radius: var(--s-raio-p);
