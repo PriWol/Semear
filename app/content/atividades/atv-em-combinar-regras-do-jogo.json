@@ -1,0 +1,69 @@
+{
+  "id": "atv-em-combinar-regras-do-jogo",
+  "titulo": "Combinar as regras do jogo",
+  "marcos": ["EM.CON.04"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 7],
+  "duracaoMin": 25,
+  "preparoMin": 5,
+  "cuidados": "Escolha um jogo simples e sem peças pequenas se houver irmão menor por perto. Combine as regras antes de começar, nunca no meio da partida.",
+  "objetivo": "A criança **combina regras de um jogo** com os outros e as respeita, inclusive quando não está a favor dela.",
+  "passos": [
+    {
+      "titulo": "Escolher o jogo",
+      "minutos": 5,
+      "texto": "Escolham um jogo de casa (trilha com dado, jogo da memória, esconde-esconde). Pergunte: *“como a gente joga? quem começa?”*."
+    },
+    {
+      "titulo": "Combinar e anotar",
+      "minutos": 7,
+      "texto": "Combinem 3 regras (quem começa, o que acontece se discordarem, como terminar). Escrevam ou desenhem cada uma em um cartão, para olhar depois."
+    },
+    {
+      "titulo": "Jogar e conferir",
+      "minutos": 13,
+      "texto": "Joguem uma ou duas partidas. Se surgir dúvida, parem e olhem os cartões. No fim, pergunte *“as regras ajudaram? mudamos alguma?”*."
+    }
+  ],
+  "observar": {
+    "consolidado": ["participa de combinar as regras", "segue a regra mesmo quando não a favorece"],
+    "emDesenvolvimento": [
+      "lembra da regra só com o cartão",
+      "tenta mudar a regra no meio da partida"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Combine só uma regra e um jeito de decidir quem começa.",
+    "facil": "Peça que a criança invente uma regra nova e explique por que ela deixa o jogo mais justo."
+  },
+  "materiais": [
+    {
+      "item": "Um jogo de casa (dado, cartas ou peças grandes)",
+      "deCasa": true
+    },
+    {
+      "item": "Papel e canetinhas",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Participou de combinar as regras",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Seguiu a regra durante o jogo",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Qual regra a criança propôs?",
+  "palavrasChave": ["regras", "jogo", "combinar", "convivência"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}
