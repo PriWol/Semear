@@ -30,7 +30,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Rimas de chuva e de jardim ligam o inglês ao que a criança vê da janela, e as de mão têm o toque, o que ajuda quem se distrai fácil. O “de novo!” depois das cócegas é o melhor pedido. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Rimas de chuva e de jardim ligam o inglês ao que a criança vê da janela, e as de mão têm o toque, o que ajuda quem se distrai fácil. O “de novo!” depois das cócegas é o melhor pedido. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -53,6 +53,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Dar nome às emoções, em um momento calmo, é o primeiro passo para a criança usá-las no meio da raiva, em vez de gritar ou bater. “It's okay to feel angry” diz à criança que o sentimento é aceito, e o que se faz com ele é que muda. Repita muitas vezes: o vocabulário dos sentimentos leva tempo. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Dar nome às emoções, em um momento calmo, é o primeiro passo para a criança usá-las no meio da raiva, em vez de gritar ou bater. “It's okay to feel angry” diz à criança que o sentimento é aceito, e o que se faz com ele é que muda. Repita muitas vezes: o vocabulário dos sentimentos leva tempo. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

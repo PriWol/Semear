@@ -30,7 +30,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Canções de ninar cantadas baixinho, balançando, são uma das formas mais antigas de acalmar uma criança, e em inglês elas são tão boas quanto em português. A mesma canção, todas as noites, vira o sinal de que o dia acabou. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Canções de ninar cantadas baixinho, balançando, são uma das formas mais antigas de acalmar uma criança, e em inglês elas são tão boas quanto em português. A mesma canção, todas as noites, vira o sinal de que o dia acabou. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -53,6 +53,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

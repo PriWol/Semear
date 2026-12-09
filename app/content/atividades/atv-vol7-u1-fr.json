@@ -12,7 +12,7 @@
   "idade": [3, 6],
   "duracaoMin": 10,
   "preparoMin": 3,
-  "cuidados": "Se usar uma porta de verdade para o jogo, cuidado com os dedos da criança na dobradiça; a porta de papelão (ou de papel dobrado) é mais segura. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Orientação ainda sem conferência por profissional; em dúvida sobre fala ou audição, converse com o pediatra.",
+  "cuidados": "Se usar uma porta de verdade para o jogo, cuidado com os dedos da criança na dobradiça; a porta de papelão (ou de papel dobrado) é mais segura. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Em dúvida sobre fala ou audição, converse com o pediatra.",
   "palavrasChave": ["francês", "cumprimentos", "bonjour", "canção", "porta"],
   "objetivo": "A criança ouve uma canção francesa curta, acena e responde ao cumprimento do adulto num jogo de bater à porta, sem cobrar que repita.",
   "passos": [
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

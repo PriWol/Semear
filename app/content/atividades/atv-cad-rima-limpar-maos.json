@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: O sabão é para as mãos, não para beber; guarde-o fora do alcance depois, enxugue o chão molhado para a criança não escorregar. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: O sabão é para as mãos, não para beber; guarde-o fora do alcance depois, enxugue o chão molhado para a criança não escorregar. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["lavar as mãos", "sabão", "sapo", "rotina"],
   "objetivo": "A criança aprende uma rima fixa para a troca de atividade (pintar, lavar as mãos), o que avisa o fim e reduz o “não”.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

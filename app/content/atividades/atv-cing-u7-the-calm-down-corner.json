@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Visitar o cantinho nos momentos calmos, com as mesmas frases, faz dele um lugar conhecido e gostoso. Não é castigo: vocês vão juntos, e a criança sai quando quiser. As frases (“we sit, we breathe, we hug”) são curtas e podem ser ditas no meio de uma crise, em voz baixa. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Visitar o cantinho nos momentos calmos, com as mesmas frases, faz dele um lugar conhecido e gostoso. Não é castigo: vocês vão juntos, e a criança sai quando quiser. As frases (“we sit, we breathe, we hug”) são curtas e podem ser ditas no meio de uma crise, em voz baixa. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -80,6 +80,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

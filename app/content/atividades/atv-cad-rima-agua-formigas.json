@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Toque com dois dedos só se a criança gostar. Perto de rio, lago ou piscina, fique ao lado da criança. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Toque com dois dedos só se a criança gostar. Perto de rio, lago ou piscina, fique ao lado da criança. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["peixe vivo", "formiguinha", "devagar", "água"],
   "objetivo": "A criança canta cantigas lentas de água e de formigas, que terminam no “devagarzinho” e ajudam a baixar a agitação.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

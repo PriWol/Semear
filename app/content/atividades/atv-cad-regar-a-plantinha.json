@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 8,
-  "cuidados": "Atenção: Não deixe que a criança coma terra ou folhas; escolha uma planta que não seja tóxica. Com água por perto, nunca deixe a criança com água sem um adulto ao lado, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Não deixe que a criança coma terra ou folhas; escolha uma planta que não seja tóxica. Com água por perto, nunca deixe a criança com água sem um adulto ao lado, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["planta", "regar", "água", "terra", "cuidar"],
   "objetivo": "A criança despeja um pouco de água numa planta, para quando for suficiente e olha a água sumir na terra.",
   "passos": [
@@ -87,6 +87,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Trocar de roupa para dormir é uma troca que pode gerar “não”. Um aviso antes, uma escolha entre duas coisas e uma sequência de palavras sempre iguais ajudam a criança a aceitar. Se a criança recusar, diga “okay, then pajamas in two minutes”, e cumpra. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Trocar de roupa para dormir é uma troca que pode gerar “não”. Um aviso antes, uma escolha entre duas coisas e uma sequência de palavras sempre iguais ajudam a criança a aceitar. Se a criança recusar, diga “okay, then pajamas in two minutes”, e cumpra. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

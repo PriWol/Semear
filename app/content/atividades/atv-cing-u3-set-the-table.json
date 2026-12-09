@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Pôr a mesa é uma tarefa de verdade, dada à criança como ajuda (Montessori), que muita criança na fase do “não” aceita com orgulho. As palavras (plate, cup, spoon) vêm com o objeto na mão, e os comandos simples (“bring me”, “put it here”) são Resposta Física Total. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Pôr a mesa é uma tarefa de verdade, dada à criança como ajuda (Montessori), que muita criança na fase do “não” aceita com orgulho. As palavras (plate, cup, spoon) vêm com o objeto na mão, e os comandos simples (“bring me”, “put it here”) são Resposta Física Total. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

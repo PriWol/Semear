@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Bola leve (ou meia enrolada) e bem maior que a boca da criança; espaço livre de obstáculos e de quinas. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Bola leve (ou meia enrolada) e bem maior que a boca da criança; espaço livre de obstáculos e de quinas. Não substitui o pediatra.",
   "palavrasChave": ["revezar", "vez", "bola", "esperar"],
   "objetivo": "A criança reveza rolando uma bola e aprende a esperar a vez, com poucas palavras (“minha vez, sua vez”).",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

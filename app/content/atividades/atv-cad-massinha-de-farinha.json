@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 10,
-  "cuidados": "Atenção: A massa é salgada e não é comida: fique junto o tempo todo, não deixe que a criança a leve à boca e tire do alcance depois. Alergia a trigo: troque por massinha comprada atóxica. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: A massa é salgada e não é comida: fique junto o tempo todo, não deixe que a criança a leve à boca e tire do alcance depois. Alergia a trigo: troque por massinha comprada atóxica. Com água por perto, **nunca deixe a criança com água sem um adulto ao lado**, nem por um instante, mesmo rasa. Não substitui o pediatra.",
   "palavrasChave": ["massinha", "farinha", "modelar", "mãos"],
   "objetivo": "A criança aperta, bate, belisca e enrola uma massinha caseira, fortalecendo as mãos e descarregando a raiva sem machucar ninguém.",
   "passos": [
@@ -89,6 +89,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Ao balançar a criança no colo ou sentados de frente, segure a criança firme e sem sacudir; se usar cadeira de balanço, a cadeira precisa ser estável. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Ao balançar a criança no colo ou sentados de frente, segure a criança firme e sem sacudir; se usar cadeira de balanço, a cadeira precisa ser estável. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["ninar", "se essa rua fosse minha", "devagar", "coelho", "lesma"],
   "objetivo": "A criança ouve cantigas lentas, balançando, e vê o contraste entre depressa e devagar, terminando sempre no devagar.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

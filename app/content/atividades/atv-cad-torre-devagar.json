@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Copos ou almofadas estáveis; derrube a torre longe do rosto da criança. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Copos ou almofadas estáveis; derrube a torre longe do rosto da criança. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["torre", "devagar", "copos", "calma"],
   "objetivo": "A criança se move de propósito devagar, empilhando copos ou almofadas, treinando o controle do impulso.",
   "passos": [
@@ -93,6 +93,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

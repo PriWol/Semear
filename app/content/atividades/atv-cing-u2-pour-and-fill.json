@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Encher e despejar é ciência de verdade para quem tem 2 anos, e as palavras (full, empty, big, small, float, sink) vêm com o objeto na mão, que é o modo mais seguro de aprender uma palavra. A atividade também acalma: o movimento repetido de despejar tem ritmo. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Encher e despejar é ciência de verdade para quem tem 2 anos, e as palavras (full, empty, big, small, float, sink) vêm com o objeto na mão, que é o modo mais seguro de aprender uma palavra. A atividade também acalma: o movimento repetido de despejar tem ritmo. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Dar nome aos gostos e permitir um “no, thank you” educado leva a briga para um lugar seguro: a recusa vira palavra, e não choro. Provar “um pedacinho”, sem pressão, é uma das orientações mais comuns para crianças que recusam comida. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Dar nome aos gostos e permitir um “no, thank you” educado leva a briga para um lugar seguro: a recusa vira palavra, e não choro. Provar “um pedacinho”, sem pressão, é uma das orientações mais comuns para crianças que recusam comida. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

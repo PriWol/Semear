@@ -12,7 +12,7 @@
   "idade": [3, 6],
   "duracaoMin": 10,
   "preparoMin": 3,
-  "cuidados": "O corpo da criança é da criança: peça licença antes de tocar (“posso fazer cócegas no pé?”) e pare quando a criança disser não, em qualquer idioma. Espaço livre de quinas e degraus para se mexer. Na roda, segurem as mãos sem puxar. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Orientação ainda sem conferência por profissional; em dúvida sobre fala ou audição, converse com o pediatra.",
+  "cuidados": "O corpo da criança é da criança: peça licença antes de tocar (“posso fazer cócegas no pé?”) e pare quando a criança disser não, em qualquer idioma. Espaço livre de quinas e degraus para se mexer. Na roda, segurem as mãos sem puxar. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em francês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Em dúvida sobre fala ou audição, converse com o pediatra.",
   "palavrasChave": ["francês", "corpo", "comandos", "savez-vous planter les choux", "roda"],
   "objetivo": "A criança canta e faz o gesto de plantar com o pé e com a mão numa canção de roda francesa, e faz o gesto de comandos curtos em francês (“Touche ton nez !”).",
   "passos": [
@@ -77,6 +77,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }
