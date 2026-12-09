@@ -6,7 +6,7 @@
   "idade": [3, 6],
   "duracaoMin": 12,
   "preparoMin": 10,
-  "cuidados": "Chocalhos devem ser feitos pelo adulto, com tampa selada com cola e fita (nunca com grãos soltos). Tambores de lata devem ter bordas lixadas e cobertas. Volume moderado: sons muito altos cansam os ouvidos. Volume sempre baixo ou moderado: sons muito altos cansam e podem machucar o ouvido da criança.",
+  "cuidados": "Chocalhos devem ser feitos pelo adulto, com tampa selada com cola e fita (nunca com grãos soltos). O arroz do chocalho é risco de engasgo: para menores de 4 anos, só com o adulto ao lado, e confira que a tampa segue presa e que nenhum grão caiu no chão. Tambores de lata devem ter bordas lixadas e cobertas. Volume moderado: sons muito altos cansam os ouvidos. Volume sempre baixo ou moderado: sons muito altos cansam e podem machucar o ouvido da criança.",
   "objetivo": "A criança acompanha o pulso de uma cantiga com um instrumento simples.",
   "passos": [
     {
@@ -68,6 +68,7 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": { "estado": "pendente" }
   }
 }
