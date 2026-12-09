@@ -52,5 +52,6 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0043](0043-processo-to-be-da-retro-194.md) | Processo proposto pela retro #194: mock antes do código, perguntas com prazo e mescla com portão duro | Aceito |
 | [0044](0044-delegacao-de-mescla-conteudo-e-visual.md) | Delegação de mescla: conteúdo em rascunho e PR visual | Aceito |
 | [0045](0045-v1-fica-em-priwol-github-io-semear.md) | A v1 fica em priwol.github.io/Semear/, sem landing em domínio próprio | Proposto |
+| [0046](0046-nunca-bloquear-no-humano.md) | Nunca bloquear no humano: levar ao portão, seguir em frente e decisão provisória reversível | Aceito |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.

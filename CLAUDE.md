@@ -73,6 +73,10 @@ Siga `docs/DESIGN.md` (direção A, "Caderno de botânica"; ADR 0014). Cores, fo
    (conferência da dona depois, em lote). **Só a dona mescla** `.github/`, dados e backup, privacidade, CSP, dependência
    nova, textos legais, afirmação de saúde sem conferência profissional e ADR de decisão de produto (ADR 0038 e 0044).
    Com e2e vermelho o cartão não chega a "Pronto para mesclar".
+6. **Nunca bloquear no humano (ADR 0046):** nenhum agente fica parado esperando a dona. Leve o trabalho até o portão (PR pronto e verde,
+   opções A/B/C com recomendação), siga para outro cartão e, sem resposta em 4 horas, aplique a recomendação como **decisão provisória
+   reversível**. Só param no portão: `.github/`, dados e backup, privacidade, CSP, dependência nova, textos legais, saúde sem conferência
+   profissional e ADR de decisão de produto.
 
 Agentes em `.claude/agents/`; guia em `docs/PROCESSO_AI_SDLC.md`; use `/ciclo` para rodar o fluxo e `/retro` na retro semanal. Leia `docs/APRENDIZADOS.md` ao começar.
 
