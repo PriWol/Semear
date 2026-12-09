@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock #4 · Tela inicial, layout A (referência, não é código do app)</title>
+<!-- Mock estático. Usa os tokens reais do app; o tema escuro segue o aparelho. Estados: ?estado=sem-familia (padrão) ou ?estado=com-familia -->
+<link rel="stylesheet" href="../../app/src/tokens.css">
+<link rel="stylesheet" href="../../app/src/tokens-escuro.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--s-fundo); color: var(--s-tinta); font: var(--s-texto-p)/1.5 var(--s-fonte-texto); }
+  h1, h2, h3 { font-family: var(--s-fonte-titulo); line-height: 1.25; font-weight: 500; color: var(--s-principal); margin: 0 0 var(--s-espaco-3); }
+  h1 { font-size: var(--s-texto-h1-p); } h2 { font-size: var(--s-texto-h2); } h3 { font-size: var(--s-texto-h3); }
+  @media (min-width: 48rem) { h1 { font-size: var(--s-texto-h1); } }
+  a { color: var(--s-principal); }
+  a:focus-visible, button:focus-visible { outline: var(--s-foco-largura) solid var(--s-foco); outline-offset: var(--s-foco-recuo); }
+  .topo { background: var(--s-topo); color: var(--s-topo-texto); padding: var(--s-espaco-3) var(--s-margem-pagina); font-family: var(--s-fonte-titulo); }
+  main { max-width: var(--s-largura-app); margin: 0 auto; padding: var(--s-espaco-5) var(--s-margem-pagina); }
+  .cartao { background: var(--s-papel); border: var(--s-borda) solid var(--s-linha); border-radius: var(--s-raio); box-shadow: var(--s-sombra); padding: var(--s-espaco-5) var(--s-espaco-4); margin-bottom: var(--s-espaco-4); }
+  p { margin: 0 0 var(--s-espaco-3); max-width: var(--s-medida-leitura); }
+  .nota { color: var(--s-suave); }
+  /* Botões e links com alvo de toque */
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-espaco-2); min-height: var(--s-alvo-toque); padding: var(--s-espaco-2) var(--s-espaco-4); border: var(--s-borda-campo) solid var(--s-principal); border-radius: var(--s-raio-p); background: var(--s-papel); color: var(--s-principal); font: 600 var(--s-texto-p) var(--s-fonte-texto); text-decoration: none; }
+  .botao.primario { background: var(--s-principal); color: var(--s-papel); }
+  .link { display: inline-flex; align-items: center; min-height: var(--s-alvo-toque); padding: 0 var(--s-espaco-2); }
+
+  /* ---- Sem família: coluna de leitura única, centralizada ---- */
+  .coluna { max-width: var(--s-medida-leitura); margin: 0 auto; }
+  .boas-vindas { text-align: center; }
+  .boas-vindas .gravura { display: block; margin: 0 auto var(--s-espaco-4); max-height: var(--s-gravura-m); width: auto; max-width: 100%; }
+  @media (min-width: 48rem) { .boas-vindas .gravura { max-height: var(--s-gravura-g); } }
+  .boas-vindas p { margin-left: auto; margin-right: auto; }
+  .proposta { font-size: var(--s-texto-h3); }
+  .cta { display: flex; flex-direction: column; align-items: center; gap: var(--s-espaco-2); margin: var(--s-espaco-4) 0; }
+  .cta .botao { width: 100%; max-width: 22rem; }
+  /* Aviso das telas: fato do produto, tom de acolhimento (verde-claro, não terracota) */
+  .aviso-telas { display: flex; gap: var(--s-espaco-3); align-items: flex-start; text-align: left; background: var(--s-principal-claro); border-left: var(--s-borda-marcada) solid var(--s-principal); border-radius: var(--s-raio-p); padding: var(--s-espaco-3) var(--s-espaco-4); color: var(--s-tinta); font-weight: 600; margin: var(--s-espaco-4) 0 0; }
+  .aviso-telas svg { width: var(--s-icone-g); height: var(--s-icone-g); flex-shrink: 0; color: var(--s-principal); }
+  /* Como funciona: número visível */
+  .passos { list-style: none; counter-reset: p; padding: 0; margin: 0 0 var(--s-espaco-4); }
+  .passos li { counter-increment: p; display: flex; gap: var(--s-espaco-3); align-items: center; min-height: var(--s-alvo-toque); padding: var(--s-espaco-2) 0; }
+  .passos li::before { content: counter(p); flex: none; width: var(--s-icone-g); height: var(--s-icone-g); border-radius: var(--s-raio-pilula); background: var(--s-principal); color: var(--s-papel); display: grid; place-items: center; font: 600 var(--s-texto-p) var(--s-fonte-titulo); }
+  .vertentes { list-style: none; padding: 0; margin: 0 0 var(--s-espaco-3); display: flex; flex-wrap: wrap; gap: var(--s-espaco-2); }
+  .vertentes li { background: var(--s-destaque-claro); color: var(--s-destaque-texto); border-radius: var(--s-raio-pilula); padding: var(--s-espaco-1) var(--s-espaco-3); font-size: var(--s-texto-selo); font-weight: 600; }
+  /* Desktop: passos em linha de 3 colunas dentro do mesmo cartão */
+  @media (min-width: 64rem) { .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-espaco-4); } .passos li { flex-direction: column; align-items: flex-start; } .coluna.larga { max-width: 56rem; } }
+  .rodape-links { text-align: center; }
+
+  /* ---- Com família ---- */
+  .alerta { display: flex; gap: var(--s-espaco-3); align-items: center; flex-wrap: wrap; background: var(--s-alerta-claro); border-left: var(--s-borda-marcada) solid var(--s-alerta); border-radius: var(--s-raio-p); padding: var(--s-espaco-3) var(--s-espaco-4); margin-bottom: var(--s-espaco-4); }
+  .alerta p { margin: 0; flex: 1 1 14rem; }
+  .hoje { border: var(--s-borda) solid var(--s-principal); }
+  .hoje header { display: flex; align-items: center; gap: var(--s-espaco-3); flex-wrap: wrap; margin-bottom: var(--s-espaco-3); }
+  .hoje header h2 { margin: 0; }
+  .hoje header .link { margin-left: auto; }
+  .acoes-principais { display: flex; flex-wrap: wrap; gap: var(--s-espaco-2); margin-bottom: var(--s-espaco-2); }
+  .acoes-principais .primario { flex: 1 1 100%; max-width: var(--s-medida-leitura); }
+  .acoes-sec { display: flex; flex-wrap: wrap; gap: var(--s-espaco-1) var(--s-espaco-4); margin-bottom: var(--s-espaco-4); }
+  progress { width: 100%; accent-color: var(--s-principal); }
+  .prog li { display: grid; grid-template-columns: 1fr; gap: var(--s-espaco-1); padding: var(--s-espaco-2) 0; }
+  .prog { list-style: none; padding: 0; margin: 0; }
+  @media (min-width: 48rem) { .prog li { grid-template-columns: 12rem 1fr var(--s-coluna-progresso); align-items: center; } }
+  .atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--s-largura-filtro-min), 1fr)); gap: var(--s-espaco-2); margin: var(--s-espaco-4) 0; }
+  .grade-2 { display: grid; gap: var(--s-espaco-4); }
+  @media (min-width: 64rem) { .grade-2 { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .sessoes { list-style: none; padding: 0; margin: 0; }
+  .sessoes a { display: block; min-height: var(--s-alvo-toque); padding: var(--s-espaco-2) 0; border-bottom: var(--s-borda) solid var(--s-linha); text-decoration: none; color: var(--s-tinta); }
+  [hidden] { display: none !important; }
+  .nav-mock { background: var(--s-papel); border-bottom: var(--s-borda) solid var(--s-linha); padding: var(--s-espaco-2) var(--s-margem-pagina); font-size: var(--s-texto-selo); }
+</style>
+</head>
+<body>
+<div class="nav-mock">Mock: <a href="?estado=sem-familia">sem família</a> · <a href="?estado=com-familia">com família</a> (claro e escuro seguem o aparelho)</div>
+<div class="topo">Semear</div>
+
+<main id="sem-familia">
+  <!-- Ordem de foco = ordem de leitura: 1 Cadastrar a família, 2 Termos de uso (aviso gratuito), 3 Conheça as vertentes, 4 Privacidade, 5 Termos (nota) -->
+  <div class="coluna larga">
+    <section class="cartao boas-vindas">
+      <img class="gravura" src="../../app/public/gravuras/girassol.webp" alt="" data-gravura="girassol">
+      <h1>Bem-vindo ao Semear</h1>
+      <p class="proposta">Semear: prepara educadores para estarem presentes e ativos no desenvolvimento de seus filhos, por meio de atividades pensadas por curadores e pedagogos especializados.</p>
+      <div class="cta">
+        <a class="botao primario" href="#/familia">Cadastrar a família</a>
+        <p class="nota" style="margin:0">Gratuito por ora, sem conta. <a href="#/termos">Termos de uso</a></p>
+      </div>
+      <p class="aviso-telas" role="note"><svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="12"><circle cx="128" cy="128" r="96"/><path d="M128 72v64l36 24"/></svg><span>Nenhuma atividade do Semear exige que a criança acesse telas.</span></p>
+    </section>
+
+    <section class="cartao" aria-labelledby="como">
+      <h2 id="como">Como funciona</h2>
+      <ol class="passos">
+        <li>Cadastre a família e as crianças (de 2 a 8 anos)</li>
+        <li>Posicione cada criança na jornada</li>
+        <li>Comece a atividade</li>
+      </ol>
+      <p>Escolha a pedagogia da sua família:</p>
+      <ul class="vertentes"><li>Montessori</li><li>Waldorf</li><li>Clássica</li><li>Religiosa</li><li>Charlotte Mason</li></ul>
+      <a class="link" href="#/guia">Conheça as vertentes</a>
+    </section>
+
+    <p class="nota rodape-links">Seus dados ficam só neste aparelho; sem anúncios nem análise de uso. <a href="#/privacidade">Política de privacidade</a> · <a href="#/termos">Termos de uso</a></p>
+  </div>
+</main>
+
+<main id="com-familia" hidden>
+  <h1>Olá, Marina!</h1>
+  <!-- Aviso único: ícone + texto + ação; tom de convite, sem cobrança -->
+  <div class="alerta" role="note"><span aria-hidden="true">&#9679;</span><p>Que tal guardar uma cópia? Os dados ficam só neste aparelho.</p><a class="link" href="#/config">Guardar cópia agora</a></div>
+  <div class="grade-2">
+    <div>
+      <article class="cartao hoje">
+        <header><h2>Hoje com Lia</h2><span class="nota">5 anos</span><a class="link" href="#/crianca/1" aria-label="Editar Lia">Editar</a></header>
+        <p class="nota">Sugestão de hoje · cerca de 30 min</p>
+        <ul><li>Contar sementes <span class="nota">10 min</span></li><li>Roda de histórias <span class="nota">15 min</span></li></ul>
+        <div class="acoes-principais"><button class="botao primario" type="button">Preparar sessão de hoje</button><a class="botao" href="#">Mudar</a></div>
+        <!-- Secundárias sempre visíveis, em linha de links, cada uma com alvo de 48 px -->
+        <nav class="acoes-sec" aria-label="Mais sobre Lia"><a class="link" href="#">Registrar sessão</a><a class="link" href="#">Planejar semana</a><a class="link" href="#" aria-label="Ver jornada de Lia">Ver jornada</a></nav>
+        <ul class="prog">
+          <li><span>Linguagem</span><progress max="10" value="4" aria-label="Linguagem: 4 de 10"></progress><span class="nota">4 de 10</span></li>
+          <li><span>Matemática</span><progress max="10" value="2" aria-label="Matemática: 2 de 10"></progress><span class="nota">2 de 10</span></li>
+        </ul>
+        <p class="nota"><b>Trabalhando agora:</b> Conta até 10 · Rima</p>
+      </article>
+      <div class="atalhos"><a class="botao" href="#">+ Adicionar criança</a><a class="botao" href="#">Biblioteca</a><a class="botao" href="#">Acervo gratuito</a><a class="botao" href="#">Guia das vertentes</a></div>
+    </div>
+    <section class="cartao"><h2>Últimas sessões</h2>
+      <ul class="sessoes"><li><a href="#"><b>S-014</b> · Lia · 05/12<br><span class="nota">Contar sementes + Roda de histórias</span></a></li><li><a href="#"><b>S-013</b> · Lia · 03/12<br><span class="nota">Letras na areia</span></a></li></ul>
+      <a class="link" href="#/sessoes">Ver todas as sessões</a>
+    </section>
+  </div>
+</main>
+<script>
+  if (new URLSearchParams(location.search).get('estado') === 'com-familia') {
+    document.getElementById('sem-familia').hidden = true; document.getElementById('com-familia').hidden = false;
+  }
+</script>
+</body>
+</html>

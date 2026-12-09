@@ -189,6 +189,16 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
 .alerta p {
   margin: var(--s-espaco-1) 0;
 }
+.alerta.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-espaco-1) var(--s-espaco-3);
+}
+.alerta.linha p {
+  flex: 1 1 var(--s-largura-filtro-min);
+  margin: 0;
+}
 .alerta.erro {
   border: var(--s-borda-campo) solid var(--s-alerta);
 }
@@ -196,7 +206,7 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   font-size: var(--s-texto-selo);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: var(--s-espaco-letras);
   color: var(--s-principal);
   background: var(--s-principal-claro);
   padding: var(--s-espaco-1) var(--s-espaco-2);
@@ -266,6 +276,14 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
+}
+.link-alvo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-alvo-toque);
+  padding: 0 var(--s-espaco-2);
+  color: var(--s-principal);
+  font-weight: 600;
 }
 .acoes {
   display: flex;
@@ -458,8 +476,135 @@ label.opcao input {
   margin: 0 auto var(--s-espaco-4);
 }
 .boas-vindas .gravura img {
-  max-height: var(--s-gravura-g);
+  max-height: var(--s-gravura-m);
   margin: 0 auto;
+}
+@media (min-width: 48rem) {
+  .boas-vindas .gravura img {
+    max-height: var(--s-gravura-g);
+  }
+}
+.boas-vindas p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--s-medida-leitura);
+}
+.proposta {
+  font-size: var(--s-texto-h3);
+}
+.chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-espaco-2);
+  margin: var(--s-espaco-4) 0;
+}
+.chamada .botao {
+  width: 100%;
+  max-width: var(--s-largura-campo-min);
+}
+.chamada .nota {
+  margin: 0;
+}
+/* Aviso das telas: fato do produto, em verde de acolhimento (a terracota fica para os alertas). */
+.boas-vindas .aviso-telas {
+  display: flex;
+  gap: var(--s-espaco-3);
+  align-items: flex-start;
+  text-align: left;
+  background: var(--s-principal-claro);
+  border-left: var(--s-borda-marcada) solid var(--s-principal);
+  border-radius: var(--s-raio-p);
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  color: var(--s-tinta);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.aviso-telas .icone {
+  width: var(--s-icone-g);
+  height: var(--s-icone-g);
+  color: var(--s-principal);
+}
+/* "Como funciona": número visível em pílula, uma linha por passo no celular e 3 colunas no computador. */
+.passos {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  margin: 0 0 var(--s-espaco-4);
+}
+.passos li {
+  counter-increment: passo;
+  display: flex;
+  gap: var(--s-espaco-3);
+  align-items: center;
+  min-height: var(--s-alvo-toque);
+  padding: var(--s-espaco-2) 0;
+}
+.passos li::before {
+  content: counter(passo);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--s-icone-g);
+  height: var(--s-icone-g);
+  border-radius: var(--s-raio-pilula);
+  background: var(--s-principal);
+  color: var(--s-papel);
+  font: 600 var(--s-texto-p) var(--s-fonte-titulo);
+}
+.vertentes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-espaco-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-espaco-2);
+}
+.vertentes li {
+  background: var(--s-destaque-claro);
+  color: var(--s-destaque-texto);
+  border-radius: var(--s-raio-pilula);
+  padding: var(--s-espaco-1) var(--s-espaco-3);
+  font-size: var(--s-texto-selo);
+  font-weight: 600;
+}
+.boas-vindas,
+.como-funciona {
+  max-width: var(--s-medida-leitura);
+  margin-left: auto;
+  margin-right: auto;
+}
+.como-funciona {
+  text-align: center;
+}
+.como-funciona .passos li {
+  text-align: left;
+}
+.como-funciona .vertentes {
+  justify-content: center;
+}
+.rodape-inicio {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--s-medida-leitura);
+}
+@media (min-width: 64rem) {
+  /* Com mais largura o cartão acompanha os 3 passos em colunas. */
+  .boas-vindas,
+  .como-funciona,
+  .rodape-inicio {
+    max-width: var(--s-largura-passos);
+  }
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-espaco-4);
+  }
+  .passos li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 .vazio-criancas {
   text-align: center;
@@ -534,6 +679,43 @@ label.opcao input {
   /* Em janela larga o botão não vira uma faixa de 1.500 px (#176). */
   max-width: var(--s-medida-leitura);
 }
+/* "Editar" é link com alvo de toque, à direita do cabeçalho do cartão. */
+.crianca-cartao .editar {
+  margin-left: auto;
+}
+/* Ações secundárias: sempre visíveis, em linha, sem esconder nada atrás de "Mais". */
+.acoes-sec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-espaco-1) var(--s-espaco-4);
+  margin-bottom: var(--s-espaco-3);
+}
+.acoes-sec .link-alvo {
+  padding: 0;
+}
+.crianca-cartao .acoes {
+  margin-bottom: var(--s-espaco-2);
+}
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--s-largura-filtro-min), 1fr));
+  gap: var(--s-espaco-2);
+  margin: var(--s-espaco-4) 0;
+}
+/* Computador: o cartão da criança e "Últimas sessões" lado a lado, em vez de a lista ficar sob a tela. */
+.inicio-familia {
+  display: grid;
+  gap: var(--s-espaco-4);
+}
+.inicio-principal {
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .inicio-familia {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
 .hoje-sugestao {
   margin: 0 0 var(--s-espaco-3);
 }
@@ -555,13 +737,17 @@ label.opcao input {
 }
 .progresso-dominios li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--s-coluna-progresso);
-  gap: var(--s-espaco-1) var(--s-espaco-2);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-espaco-1);
   align-items: center;
 }
-/* "4 de 33 marcos consolidados" é longo: vai numa linha própria, abaixo do nome e da barra. */
-.progresso-dominios li .nota {
-  grid-column: 1 / -1;
+/* Janela larga, no cartão de hoje (que ocupa a linha toda): rótulo, barra e contagem na mesma linha. Nos cartões
+   estreitos das outras crianças o empilhado continua, senão o rótulo quebra letra a letra. */
+@media (min-width: 48rem) {
+  .crianca-cartao.hoje .progresso-dominios li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+    gap: var(--s-espaco-2);
+  }
 }
 /* Legenda dos três estados do marco (QA2-05): os mesmos ícones dos botões. */
 .legenda-estados {

@@ -84,7 +84,7 @@ test('os dados continuam no aparelho depois de recarregar', async ({ page }) => 
   await expect(page.getByRole('heading', { name: /Jornada de Ana/ })).toBeVisible();
   await page.getByRole('link', { name: 'Início' }).click();
   await expect(page.getByRole('heading', { name: 'Olá, Maria!' })).toBeVisible();
-  await expect(page.locator('.alerta')).toContainText('ainda não fez nenhum backup');
+  await expect(page.locator('.alerta')).toContainText('Que tal guardar uma cópia?');
 });
 
 test('cópia de segurança: guardar, apagar tudo e trazer de volta', async ({ page }) => {
