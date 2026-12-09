@@ -1006,29 +1006,45 @@ progress {
   color: var(--s-suave);
 }
 
+/* #245: o aviso fica em fluxo, logo abaixo do topo, e empurra a tela em vez de flutuar sobre ela:
+   assim nunca cobre "Imprimir" ou "Registrar" (nem a barra fixa nem a área segura entram na conta).
+   Sem sticky: rolada a tela, ele cobriria botões. O nome "flutuante" ficou por compatibilidade. */
 .aviso-flutuante {
-  position: fixed;
-  left: 50%;
-  /* Acima da barra fixa do registro e da área segura do iPhone, e sem capturar o toque: o aviso
-     some sozinho e nunca fica entre a pessoa e um botão. */
-  bottom: calc(var(--s-barra-fixa) + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  max-width: calc(100% - 2 * var(--s-espaco-4));
-  pointer-events: none;
-  text-align: center;
-  z-index: 10;
-  background: var(--s-tinta);
-  color: var(--s-papel);
-  padding: var(--s-espaco-3) var(--s-espaco-5);
-  border-radius: var(--s-raio-pilula);
-  box-shadow: var(--s-sombra);
+  display: flex;
+  align-items: center;
+  gap: var(--s-espaco-3);
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--s-margem-pagina), var(--s-largura-app) - 2 * var(--s-margem-pagina));
+  margin: var(--s-espaco-3) auto;
+  scroll-margin-block: var(--s-alvo-toque);
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  background: var(--s-aviso-fundo);
+  color: var(--s-aviso-texto);
+  border: var(--s-borda) solid var(--s-aviso-borda);
+  border-radius: var(--s-raio);
+}
+.aviso-flutuante[hidden] {
+  display: none;
+}
+.aviso-flutuante > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Alerta: só a borda muda; o texto já diz o que houve, então a cor não é o único sinal. */
+.aviso-flutuante.alerta {
+  border-color: var(--s-alerta);
+}
+@media print {
+  .aviso-flutuante {
+    display: none;
+  }
 }
 
-/* O aviso não captura o toque, mas o botão Fechar precisa receber (QA2-12). */
 .aviso-fechar {
-  pointer-events: auto;
+  flex-shrink: 0;
   min-height: var(--s-alvo-toque);
-  margin-left: var(--s-espaco-2);
+  min-width: var(--s-alvo-toque);
   padding: var(--s-espaco-2) var(--s-espaco-3);
   background: none;
   border: var(--s-borda) solid currentColor;

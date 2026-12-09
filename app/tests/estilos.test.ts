@@ -71,13 +71,33 @@ describe('conforto e movimento', () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*transition-duration/);
   });
 
-  it('o aviso flutuante respeita a área segura e não captura o toque', () => {
-    const bloco = css.slice(
-      css.indexOf('.aviso-flutuante {'),
-      css.indexOf('}', css.indexOf('.aviso-flutuante {')),
-    );
-    expect(bloco).toContain('env(safe-area-inset-bottom)');
-    expect(bloco).toContain('pointer-events: none');
+  it('o aviso fica em fluxo (não fixo) e usa só tokens de cor (#245)', () => {
+    const ini = css.indexOf('.aviso-flutuante {');
+    const bloco = css.slice(ini, css.indexOf('}', ini));
+    expect(bloco).not.toMatch(/position:\s*fixed/);
+    expect(bloco).toContain('var(--s-aviso-fundo)');
+    expect(bloco).toContain('var(--s-aviso-texto)');
+    expect(bloco).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl/i);
+  });
+
+  it('o botão Fechar do aviso mantém o alvo de toque', () => {
+    const ini = css.indexOf('.aviso-fechar {');
+    const bloco = css.slice(ini, css.indexOf('}', ini));
+    expect(bloco).toMatch(/min-height:\s*var\(--s-alvo-toque\)/);
+    expect(bloco).toMatch(/min-width:\s*var\(--s-alvo-toque\)/);
+  });
+
+  it('o aviso fica antes do <main> no index.html, com os ids e a região viva', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    expect(html.indexOf('id="aviso"')).toBeGreaterThan(-1);
+    expect(html.indexOf('id="aviso"')).toBeLessThan(html.indexOf('<main'));
+    expect(html).toMatch(/id="aviso"[^>]*role="status"[^>]*aria-live="polite"[^>]*hidden/);
+    expect(html).toContain('id="aviso-texto"');
+    expect(html).toContain('id="aviso-fechar"');
+  });
+
+  it('o aviso some na impressão', () => {
+    expect(css).toMatch(/@media print\s*\{[^}]*\.aviso-flutuante[^}]*display:\s*none/);
   });
 
   it('o texto corrido é limitado a 65 caracteres e a lista de atividades não tem marcadores', () => {

@@ -67,6 +67,14 @@ export function lerHash(hash: string): { caminho: string; query: Record<string, 
   return { caminho, query: Object.fromEntries(new URLSearchParams(busca)) };
 }
 
+/** Só rola se o aviso estiver fora da janela (não puxa a pessoa à toa); sem animação se ela pediu menos movimento. */
+function rolarAteOAviso(aviso: HTMLElement): void {
+  const r = aviso.getBoundingClientRect();
+  if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  aviso.scrollIntoView({ block: 'nearest', behavior: reduzido ? 'auto' : 'smooth' });
+}
+
 export function iniciarApp(
   raiz: HTMLElement,
   base: Omit<Contexto, 'ir' | 'atualizar' | 'avisar'>,
@@ -93,6 +101,8 @@ export function iniciarApp(
       const texto = document.getElementById('aviso-texto');
       if (texto) texto.textContent = mensagem;
       aviso.hidden = false;
+      aviso.classList.toggle('alerta', nivel === 'alerta');
+      rolarAteOAviso(aviso);
       clearTimeout(timer);
       const prazo = duracaoDoAviso(mensagem, nivel);
       if (prazo !== null) timer = window.setTimeout(() => (aviso.hidden = true), prazo);

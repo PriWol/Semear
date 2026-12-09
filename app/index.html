@@ -79,6 +79,10 @@
       Nova versão disponível.
       <button type="button" id="atualizar-app" class="link-botao">Atualizar</button>
     </div>
+    <div id="aviso" class="aviso-flutuante" role="status" aria-live="polite" hidden>
+      <span id="aviso-texto"></span>
+      <button type="button" id="aviso-fechar" class="aviso-fechar">Fechar</button>
+    </div>
     <main id="app" class="conteudo-app"><p class="nota">Carregando…</p></main>
     <footer class="rodape">
       <span>Seus dados ficam só neste aparelho.</span>
@@ -87,10 +91,6 @@
       <span aria-hidden="true">·</span>
       <a href="#/privacidade">Privacidade</a>
     </footer>
-    <div id="aviso" class="aviso-flutuante" role="status" aria-live="polite" hidden>
-      <span id="aviso-texto"></span>
-      <button type="button" id="aviso-fechar" class="aviso-fechar">Fechar</button>
-    </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
