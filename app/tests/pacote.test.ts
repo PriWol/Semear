@@ -173,3 +173,56 @@ describe('gerarPacote com marco em rascunho (atividade aprovada que o cita)', ()
     expect(d).not.toContain('ZZ.ESC');
   });
 });
+
+// #42: o pacote impresso no "Caderno de botânica" sem afrouxar a CSP (ADR 0004, ADR 0014).
+describe('gerarPacote: fontes, paleta e CSP (#42)', () => {
+  const CSP_ESPERADA =
+    "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'";
+  const docs: Record<string, string> = {
+    '5 anos': gerarPacote(entrada()),
+    '2 anos': gerarPacote(entrada({ idade: 2 })),
+    '8 anos': gerarPacote(entrada({ idade: 8 })),
+    cursiva: gerarPacote(entrada({ letra: 'cursiva' })),
+  };
+
+  it.each(Object.entries(docs))(
+    'sem Nunito, com Fraunces e Inter em uma só <link> (%s)',
+    (_n, doc) => {
+      expect(doc).not.toMatch(/nunito/i);
+      expect(contar(doc, 'family=Fraunces')).toBe(1);
+      expect(contar(doc, 'family=Inter')).toBe(1);
+      expect(doc).toContain('family=Fraunces:wght@400;600&family=Inter:wght@400;500;600');
+    },
+  );
+
+  it('a CSP é a mesma de antes e as únicas origens externas são as das fontes', () => {
+    const doc = docs['5 anos']!;
+    expect(doc).toContain(`content="${CSP_ESPERADA}"`);
+    expect(doc).not.toMatch(/font-src[^;"]*data:/);
+    expect(doc).not.toContain('<img');
+    const hosts = new Set([...doc.matchAll(/https?:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]));
+    expect([...hosts].sort()).toEqual(['fonts.googleapis.com', 'fonts.gstatic.com']);
+  });
+
+  it('nenhuma folha usa a paleta antiga (azul, pêssego, amarelo, lilás)', () => {
+    for (const doc of Object.values(docs)) {
+      expect(doc).not.toMatch(/var\(--(azul|pessego|amarelo|lilas|verde|verde-claro|tinta)\)/);
+    }
+  });
+
+  it('o tom de --cor nunca é a única pista: o item tem texto ou o quadro de dez', () => {
+    const doc = docs['5 anos']!;
+    const itens = [...doc.matchAll(/style="--cor:[^"]*">([\s\S]{0,400})/g)];
+    expect(itens.length).toBeGreaterThan(0);
+    for (const m of itens) {
+      const trecho = m[1]!;
+      const texto = trecho.replace(/<[^>]+>/g, '').trim();
+      expect(texto.length > 0 || trecho.includes('class="dez"'), m[0]).toBe(true);
+    }
+  });
+
+  it('sem ornamento nesta entrega: só há gravuras em WebP colorido, não em traço (DESIGN, Folhas impressas)', () => {
+    const doc = docs['5 anos']!;
+    expect(doc).not.toContain('<svg');
+  });
+});

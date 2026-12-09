@@ -52,7 +52,7 @@ Tamanho: P (pequeno, poucas horas de agente), M (médio), G (grande). Rótulos s
 | 32 | CSP no app | Já entregue (fechar) | ADR 0022, `public/previa.html`, `e2e/csp.spec.ts`. | |
 | 34 | Domínio próprio | Decisão pendente | Ação dela (comprar e apontar o domínio). Trocar o endereço **perde os dados locais** das famílias: exige aviso e backup. Faz mais sentido antes da abertura. | P |
 | 41 | Visual novo no app | Já entregue (fechar) | ADR 0014, `docs/DESIGN.md`, `app/src/tokens.css`. Pedir ao Designer uma conferência rápida antes de fechar. | |
-| 42 | Visual novo nas folhas | Já entregue (fechar) | Mesmas evidências; ficha em 1 página testada (`e2e/ficha-uma-pagina.spec.ts`). Mesma conferência. | |
+| 42 | Visual novo nas folhas | Entregue no PR da #42 (fechar ao mesclar) | Reaberta em 21/11: o pacote ainda usava Nunito. Agora usa tokens `--s-*`, Fraunces + Inter e P&B sem fundo (`tests/estilos-pacote.test.ts`, `docs/DESIGN.md` "Folhas impressas"); ficha em 1 página (`e2e/ficha-uma-pagina.spec.ts`). Ornamento botânico fica para estória nova (falta gravura em traço SVG). | |
 | 71 | Faixa de 2 a 8 anos | Já entregue (fechar) | ADR 0023, commit cd6ea50, `domain/faixa.ts`. | |
 | 72 | Domínio emocional | Já entregue (fechar) | ADR 0024, `marcos/EM.json` (16 marcos) e 5 atividades, **em rascunho**: a aprovação pedagógica dela segue pendente (portão 2). | |
 | 73 | Obras e músicas + indicação | Já entregue (fechar) | Commit 2c56c40; `livros.json` e `acervo.json` com tipos. | |
