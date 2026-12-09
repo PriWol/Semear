@@ -51,5 +51,6 @@ quando uma decisão muda, cria-se um novo ADR que **substitui** o anterior.
 | [0042](0042-previa-por-pr-no-cloudflare-pages.md) | Prévia por PR no Cloudflare Pages | Aceito |
 | [0043](0043-processo-to-be-da-retro-194.md) | Processo proposto pela retro #194: mock antes do código, perguntas com prazo e mescla com portão duro | Aceito |
 | [0044](0044-delegacao-de-mescla-conteudo-e-visual.md) | Delegação de mescla: conteúdo em rascunho e PR visual | Aceito |
+| [0045](0045-v1-fica-em-priwol-github-io-semear.md) | A v1 fica em priwol.github.io/Semear/, sem landing em domínio próprio | Proposto |
 
 Modelo para um novo ADR: copie `0000-modelo.md`.
