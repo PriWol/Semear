@@ -291,6 +291,13 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   gap: var(--s-espaco-2);
   align-items: center;
 }
+/* Com texto a 200% o rótulo de um botão pode ser mais largo que a tela: ele quebra linha em vez de passar (TEL-5, #143). */
+.acoes > :is(.botao, button) {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
 :focus-visible {
   outline: var(--s-foco-largura) solid var(--s-foco);
   outline-offset: var(--s-foco-recuo);
@@ -299,6 +306,9 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
 /* ---------- Formulários ---------- */
 .formulario {
   display: grid;
+  /* Trilha com minmax(0, 1fr): sem isso a coluna implícita cresce até o conteúdo mais largo (select, botão) e
+     estoura a tela com texto a 200% (TEL-5, #143). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-espaco-4);
   /* Campos de formulário seguem a medida de leitura em janela larga (#176). */
   max-width: var(--s-medida-leitura);
@@ -396,6 +406,8 @@ fieldset {
   border-radius: var(--s-raio-p);
   padding: var(--s-espaco-3) var(--s-espaco-4);
   margin: 0;
+  /* O padrão do fieldset é min-width: min-content, que o faz passar da tela com texto ampliado (TEL-5, #143). */
+  min-width: 0;
 }
 legend {
   font-weight: 600;
@@ -409,6 +421,7 @@ label.opcao {
   font-weight: 400;
   min-height: var(--s-alvo-toque);
   min-width: 0;
+  overflow-wrap: anywhere;
   /* Linha inteira é o alvo de toque, com fundo e borda de controle (TEL-13). Repouso 2 px; marcada 3 px com o
      preenchimento menor, para a linha não pular ao marcar. */
   padding: var(--s-espaco-2) var(--s-espaco-3);
@@ -662,7 +675,7 @@ label.opcao input {
 }
 .grade-cartoes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* "Hoje com X" (D19): o cartão da criança de hoje ocupa a linha inteira, com a sugestão já pronta. */
@@ -769,7 +782,7 @@ progress {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-2);
 }
 .lista-sessoes a {
@@ -1147,10 +1160,21 @@ summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--s-espaco-1) var(--s-espaco-3);
   padding: var(--s-espaco-2) var(--s-espaco-4);
   background: var(--s-principal-claro);
+}
+.faixa-atualizar .faixa-texto {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Centralizada só em tela larga; no celular e com texto ampliado, alinhada à esquerda para ler (Designer, #143). */
+@media (min-width: 64rem) {
+  .faixa-atualizar {
+    justify-content: center;
+  }
 }
 .faixa-atualizar[hidden] {
   display: none;
@@ -1179,7 +1203,7 @@ summary {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* Na grade o espaço entre cartões vem do gap, não da margem do cartão. */
@@ -1203,7 +1227,7 @@ summary {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* Título de cartão: h2 na estrutura (sem pular nível), com o tamanho de h3. */
