@@ -87,6 +87,9 @@ jobs:
               ideia) coluna="Detalhando" ;;
               aguardando-aprovacao) coluna="Aprovar estória" ;;
               aprovada) coluna="Em desenvolvimento" ;;
+              # Aprovada esperando vaga (máximo 3 em desenvolvimento): já não é vez da dona, então sai de "Aprovar estória"
+              # (retro #229). Não há coluna própria; recriar as opções do Status apagaria a coluna de todos os cartões.
+              na-fila) coluna="Em desenvolvimento" ;;
               quadro:pergunta) coluna="Pergunta para você" ;;
               quadro:testando) coluna="Testando" ;;
               quadro:aprovar-entrega) coluna="Aprovar entrega" ;;
