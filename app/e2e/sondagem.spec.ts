@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { marcoNaJornada } from './jornada';
 
 // #17: a sondagem tem etapa base e etapa de ajuste, e grava a posição na jornada.
 test('sondagem: etapa base, ajuste só na linha indefinida e posição gravada', async ({ page }) => {
@@ -37,9 +38,9 @@ test('sondagem: etapa base, ajuste só na linha indefinida e posição gravada',
   await page.getByRole('button', { name: 'Lançar resultados' }).click();
 
   await expect(page.getByRole('heading', { name: /Jornada de Ana/ })).toBeVisible();
-  await expect(page.locator('li.marco[data-marco="LG.FON.09"]')).toContainText('trabalhando agora');
+  await expect(await marcoNaJornada(page, 'LG.FON.09')).toContainText('trabalhando agora');
   await expect(
-    page.locator('li.marco[data-marco="LG.FON.05"]').getByRole('button', { name: /Consolidado/ }),
+    (await marcoNaJornada(page, 'LG.FON.05')).getByRole('button', { name: /Consolidado/ }),
   ).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -57,8 +58,9 @@ test('ressondagem: o início avisa depois de 8 semanas e a folha traz só essas 
   await page.getByLabel('Data de nascimento').fill('2021-03-15');
   await page.getByRole('button', { name: 'Salvar' }).click();
   await irParaJornadaDepoisDeCadastrar(page, 'Ana');
-  await page
-    .locator('li.marco[data-marco="LG.FON.04"]')
+  await (
+    await marcoNaJornada(page, 'LG.FON.04')
+  )
     .getByRole('button', { name: 'Está aqui' })
     .click();
 

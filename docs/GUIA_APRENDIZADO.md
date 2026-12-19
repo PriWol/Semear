@@ -331,6 +331,16 @@ o "agora" por parâmetro, como todo o `domain/`), e a tela guarda a sessão ante
 recarregar, o registro simplesmente vale. O botão "Tudo foi bem" segue a mesma cautela: só **sugere**
 (`sugerirTudoFoiBem`), nunca marca *Consolidado* e nunca salva sozinho. (#142, ADR 0030)
 
+### Recolher e abrir com `<details>`: a tela refeita não pode perder o lugar
+O elemento HTML `<details>` com `<summary>` abre e fecha sozinho, sem JavaScript, e já funciona com teclado
+(Enter e Espaço) e leitor de tela. Na jornada (#143) cada linha é um `<details>`, e só a linha ativa vem
+aberta (regra pura `escolherLinhaAtiva`). O cuidado é que a tela é **refeita inteira** a cada clique em "Consolidado":
+sem ajuda, tudo voltaria ao padrão e o botão que a pessoa tocou sumiria, levando o foco para o começo da página.
+Por isso, antes de refazer, a tela lê quais `<details>` estão abertos e os devolve abertos (`linhasAbertas`), e a
+rolagem e o foco são restaurados. A "linha ativa" só é calculada na primeira vez: recalcular a cada redesenho faria
+uma linha abrir ou fechar sob o dedo. O título (h2) fica fora do `<summary>` porque o resumo tem papel de botão e
+esconderia o título de quem navega por títulos.
+
 ### Caixa de confirmação com `<dialog>`
 `confirm()` e `alert()` do navegador aparecem diferentes em cada celular e não deixam oferecer um botão
 como "Guardar uma cópia primeiro". O elemento HTML `<dialog>`, aberto com `showModal()`, já traz o que

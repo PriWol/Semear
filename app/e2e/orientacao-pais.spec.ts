@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { marcoNaJornada } from './jornada';
 
 // "Para os pais": texto pedagógico de cada marco, recolhido por padrão e adaptado à vertente da família.
 
@@ -18,13 +19,11 @@ async function cadastrarFamiliaECrianca(page: Page) {
   await irParaJornadaDepoisDeCadastrar(page, 'Ana');
 }
 
-function marco(page: Page, id: string) {
-  return page.locator(`li.marco[data-marco="${id}"]`);
-}
+const marco = marcoNaJornada;
 
 test('o texto para os pais fica recolhido e abre sob demanda', async ({ page }) => {
   await cadastrarFamiliaECrianca(page);
-  const bloco = marco(page, 'LG.FON.04').locator('details.para-os-pais');
+  const bloco = (await marco(page, 'LG.FON.04')).locator('details.para-os-pais');
 
   await expect(bloco).not.toHaveAttribute('open', '');
   await expect(bloco.getByText('Por que importa')).toBeHidden();
@@ -38,7 +37,7 @@ test('mostra a vertente principal, as inspirações e as referências da famíli
   page,
 }) => {
   await cadastrarFamiliaECrianca(page);
-  const bloco = marco(page, 'LG.FON.04').locator('details.para-os-pais');
+  const bloco = (await marco(page, 'LG.FON.04')).locator('details.para-os-pais');
   await bloco.getByText('Para os pais').click();
 
   await expect(bloco.getByRole('heading', { name: 'Na pedagogia Montessori' })).toBeVisible();
@@ -59,7 +58,7 @@ test('abrir o texto não muda o estado do marco, e marcar o estado não fecha o 
   page,
 }) => {
   await cadastrarFamiliaECrianca(page);
-  const m = marco(page, 'LG.FON.04');
+  const m = await marco(page, 'LG.FON.04');
   const naoObservado = m.getByRole('button', { name: /Não observado/ });
   await expect(naoObservado).toHaveAttribute('aria-pressed', 'true');
 
@@ -77,7 +76,7 @@ test('abrir o texto não muda o estado do marco, e marcar o estado não fecha o 
 test('Matemática também traz o texto para os pais', async ({ page }) => {
   await cadastrarFamiliaECrianca(page);
   await page.getByRole('link', { name: /Matemática/ }).click();
-  const bloco = marco(page, 'MA.SEN.03').locator('details.para-os-pais');
+  const bloco = (await marco(page, 'MA.SEN.03')).locator('details.para-os-pais');
 
   await expect(bloco.getByText('Por que importa')).toBeHidden();
   await bloco.getByText('Para os pais').click();
@@ -92,7 +91,7 @@ test('a linha Operações aparece com texto para os pais e pré-requisito de out
   await page.getByRole('link', { name: /Matemática/ }).click();
   await expect(page.getByRole('heading', { name: 'Operações' })).toBeVisible();
 
-  const m = marco(page, 'MA.OPE.04');
+  const m = await marco(page, 'MA.OPE.04');
   // MA.OPE.04 depende de MA.SEN.07 e MA.OPE.02, que ainda não estão consolidados
   await expect(m).toContainText('Aguardando');
   await m.getByText('Para os pais').click();
@@ -107,7 +106,7 @@ test('a linha Sistema de numeração mostra o texto e a idade de introdução da
   await page.getByRole('link', { name: /Matemática/ }).click();
   await expect(page.getByRole('heading', { name: /Sistema de numeração/ })).toBeVisible();
 
-  const m = marco(page, 'MA.SND.03');
+  const m = await marco(page, 'MA.SND.03');
   await m.getByText('Para os pais').click();
   await expect(m.getByRole('heading', { name: 'Na pedagogia Montessori' })).toBeVisible();
   await expect(m.getByRole('heading', { name: 'Inspiração Waldorf' })).toBeVisible();
@@ -122,7 +121,7 @@ test('a linha Escrita mostra a idade Waldorf já preenchida, sem o marcador {ida
   await cadastrarFamiliaECrianca(page);
   await expect(page.getByRole('heading', { name: 'Escrita', exact: true })).toBeVisible();
 
-  const m = marco(page, 'LG.ESC.05');
+  const m = await marco(page, 'LG.ESC.05');
   await m.getByText('Para os pais').click();
   await expect(m.getByRole('heading', { name: 'Na pedagogia Montessori' })).toBeVisible();
   await expect(m.getByRole('heading', { name: 'Inspiração Waldorf' })).toBeVisible();
@@ -136,7 +135,7 @@ test('a linha Geometria e espaço mostra o texto e as referências de espaço', 
   await page.getByRole('link', { name: /Matemática/ }).click();
   await expect(page.getByRole('heading', { name: /Geometria e espaço/ })).toBeVisible();
 
-  const m = marco(page, 'MA.GEO.07');
+  const m = await marco(page, 'MA.GEO.07');
   await m.getByText('Para os pais').click();
   await expect(m.getByRole('heading', { name: 'Na pedagogia Montessori' })).toBeVisible();
   await expect(m.getByRole('heading', { name: 'Inspiração Waldorf' })).toBeVisible();
@@ -150,7 +149,7 @@ test('a linha Grandezas e medidas mostra o texto e depende de marcos de outras l
   await page.getByRole('link', { name: /Matemática/ }).click();
   await expect(page.getByRole('heading', { name: /Grandezas e medidas/ })).toBeVisible();
 
-  const m = marco(page, 'MA.MED.07');
+  const m = await marco(page, 'MA.MED.07');
   // A régua depende de medir com unidades (MA.MED.04) e de ler números até 20 (MA.SND.04)
   await expect(m).toContainText('Aguardando');
   await m.getByText('Para os pais').click();

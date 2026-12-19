@@ -5,7 +5,9 @@ import { idadeEmAnos } from '../domain/datas';
 import { ESTADOS, IDIOMAS, type EstadoMarco } from '../domain/tipos';
 import {
   avisosTrilhas,
+  escolherLinhaAtiva,
   idPista,
+  linhasAbertas,
   pistasDaCrianca,
   posicaoDaLinha,
   posicionarAqui,
@@ -13,7 +15,7 @@ import {
 } from '../domain/jornada';
 import { formatarReferencia, orientacaoParaFamilia } from '../domain/orientacao';
 import { seloDeConferencia } from '../ui/selo';
-import { anos, ICONE_ESTADO, NOME_ESTADO, textoProgresso } from '../ui/rotulos';
+import { anos, ICONE_ESTADO, NOME_ESTADO, textoProgresso, textoResumoLinha } from '../ui/rotulos';
 import { icone } from '../ui/icones';
 import { restaurarFoco, seletorPorDados } from '../ui/foco';
 
@@ -30,6 +32,12 @@ const ICONE_BROTO = confiavel(
  */
 let reabrir = new Set<string>();
 
+/**
+ * Linhas abertas quando a tela foi redesenhada (ao marcar um estado), por criança e domínio. Só vale para o
+ * redesenho seguinte: abrir a tela de novo, ou trocar de domínio, volta ao padrão (só a linha ativa).
+ */
+let linhasGuardadas: { chave: string; abertas: Set<string> } | null = null;
+
 export const paginaJornada: FabricaPagina = async (ctx, params) => {
   const familia = await ctx.repo.familia();
   const crianca = params.id ? await ctx.repo.crianca(params.id) : null;
@@ -42,16 +50,32 @@ export const paginaJornada: FabricaPagina = async (ctx, params) => {
   const dominios = ctx.idx.conteudo.dominios.filter((d) => d.comJornada);
   const dominioAtual = dominios.find((d) => d.id === params.d) ?? dominios[0];
   const pistasDoDominio = pistas.filter((p) => p.dominio.id === dominioAtual?.id);
+  const posicoes = new Map(
+    pistasDoDominio.map((p) => [
+      idPista(p),
+      posicaoDaLinha(ctx.idx, p, estados, idade, familia.vertentePrincipal),
+    ]),
+  );
   // Linhas sem marcos ("em breve") ficam recolhidas com a contagem, mas não somem: esconder demais passa a
   // impressão de app pequeno (D21, #130 decisão 5).
-  const temMarcos = (p: Pista) =>
-    posicaoDaLinha(ctx.idx, p, estados, idade, familia.vertentePrincipal).total > 0;
+  const temMarcos = (p: Pista) => (posicoes.get(idPista(p))?.total ?? 0) > 0;
   const pistasComMarcos = pistasDoDominio.filter(temMarcos);
   const pistasEmBreve = pistasDoDominio.filter((p) => !temMarcos(p));
   const avisos = avisosTrilhas(ctx.idx, crianca, idade, estados);
   const porId = new Map(pistas.map((p) => [idPista(p), p]));
   const abertos = reabrir;
   reabrir = new Set();
+  // Só a linha ativa abre na primeira vez (TEL-2, #143); depois de marcar um estado vale o que a pessoa deixou aberto.
+  const chaveTela = `${crianca.id}|${dominioAtual?.id ?? ''}`;
+  const guardadas = linhasGuardadas?.chave === chaveTela ? linhasGuardadas.abertas : null;
+  linhasGuardadas = null;
+  const linhasAbertasAgora = linhasAbertas(
+    escolherLinhaAtiva(
+      pistasComMarcos.map((p) => ({ id: idPista(p), posicao: posicoes.get(idPista(p))! })),
+    ),
+    guardadas,
+    pistasComMarcos.map(idPista),
+  );
 
   /** "Não substitui o pediatra" é fixo em "Para os pais" da Caderneta, com ou sem conferência pendente. */
   const marcoDaCaderneta = (marcoId: string) => ctx.idx.marco(marcoId)?.linha === 'DI.CAD';
@@ -91,18 +115,28 @@ export const paginaJornada: FabricaPagina = async (ctx, params) => {
   };
 
   const cartaoPista = (pista: Pista) => {
-    const pos = posicaoDaLinha(ctx.idx, pista, estados, idade, familia.vertentePrincipal);
+    const id = idPista(pista);
+    const pos = posicoes.get(id)!;
     const nome = pista.idioma ? `${pista.linha.nome} · ${IDIOMAS[pista.idioma]}` : pista.linha.nome;
-    return html`<section class="cartao linha" id="linha-${idPista(pista)}">
+    // O título (h2) fica FORA do <details>: o <summary> tem papel de botão e esconderia o título da navegação por
+    // títulos dos leitores de tela. O resumo visível é só o progresso; o nome acessível leva o nome da linha.
+    return html`<section class="cartao linha" id="linha-${id}">
       <header>
         <h2>${nome}</h2>
         ${pista.linha.vertentes ? html`<span class="etiqueta">extra ${pista.linha.vertentes.join('/')}</span>` : ''}
-        ${pos.total ? html`<span class="nota">${textoProgresso(pos.consolidados, pos.total)}</span>` : ''}
       </header>
       ${
         pos.total === 0
           ? html`<p class="nota">${icone('note-pencil')} Conteúdo desta linha em breve.</p>`
-          : html`<ol class="marcos">
+          : html`<details
+              class="linha-detalhes"
+              data-linha="${id}"
+              ${linhasAbertasAgora.has(id) ? 'open' : ''}
+            >
+              <summary aria-label="${textoResumoLinha(nome, pos.consolidados, pos.total)}">
+                <span class="resumo-linha">${textoProgresso(pos.consolidados, pos.total)}</span>
+              </summary>
+              <ol class="marcos">
               ${pos.marcos.map(
                 (s) =>
                   html`<li
@@ -184,7 +218,8 @@ export const paginaJornada: FabricaPagina = async (ctx, params) => {
                     </div>
                   </li>`,
               )}
-            </ol>`
+            </ol>
+            </details>`
       }
     </section>`;
   };
@@ -275,6 +310,14 @@ export const paginaJornada: FabricaPagina = async (ctx, params) => {
           pista: alvo.dataset.pista,
           marco: alvo.dataset.marco,
         });
+        linhasGuardadas = {
+          chave: chaveTela,
+          abertas: new Set(
+            [...raiz.querySelectorAll<HTMLElement>('details.linha-detalhes[open]')].flatMap((d) =>
+              d.dataset.linha ? [d.dataset.linha] : [],
+            ),
+          ),
+        };
         reabrir = new Set(
           [...raiz.querySelectorAll<HTMLElement>('details.para-os-pais[open]')].flatMap((d) =>
             d.dataset.marco ? [d.dataset.marco] : [],

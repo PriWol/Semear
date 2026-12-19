@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { abrirTodasAsLinhas } from './jornada';
 
 // #130, ADR 0034: ícones de linha fina (Phosphor) no lugar dos emojis da interface.
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{23E9}-\u{23FF}\u{2197}\u{2B07}]/u;
@@ -59,6 +60,7 @@ test('telas principais trocam o emoji por svg.icone, com nome acessível pelo te
   // Jornada: abas de domínio, estados, "Para os pais".
   await irPara(page, '/jornada/exemplo-ana', /^Jornada de/);
   await expect(page.locator('nav.abas a svg.icone').first()).toBeVisible();
+  await abrirTodasAsLinhas(page);
   await expect(page.locator('.estado-botao svg.icone').first()).toBeVisible();
   await expect(page.locator('.para-os-pais summary svg.icone').first()).toBeVisible();
 

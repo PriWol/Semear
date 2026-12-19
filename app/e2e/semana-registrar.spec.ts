@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { abrirTodasAsLinhas } from './jornada';
 
 // Estória #142 (PRE-5): lembrete junto de "Marcar como feito" e "Registrar como foi" no plano da semana,
 // mesmo antes de marcar e sem sessão ligada ao dia.
@@ -62,9 +63,9 @@ test('sem sessão ligada: cancelar não cria nada; Tudo foi bem + Salvar cria 1 
   expect(await totalDeSessoes(page)).toBe(antes);
   await expect(page.locator('section.dia-plano').first()).not.toContainText('Registrada ✓');
 
-  const estadoAntes = await page
-    .goto('./#/jornada/exemplo-ana')
-    .then(() => page.locator('li.marco').allInnerTexts());
+  await page.goto('./#/jornada/exemplo-ana');
+  await abrirTodasAsLinhas(page);
+  const estadoAntes = await page.locator('li.marco').allInnerTexts();
   await page.goto('./#/semana/exemplo-ana');
   await page
     .locator('section.dia-plano')
@@ -82,6 +83,7 @@ test('sem sessão ligada: cancelar não cria nada; Tudo foi bem + Salvar cria 1 
   await expect(dia.getByRole('link', { name: 'Corrigir registro' })).toBeVisible();
   // ADR 0030: registrar não muda o estado do marco.
   await page.goto('./#/jornada/exemplo-ana');
+  await abrirTodasAsLinhas(page);
   expect(await page.locator('li.marco').allInnerTexts()).toEqual(estadoAntes);
 });
 

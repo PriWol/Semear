@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   avisosTrilhas,
   chaveMarco,
+  escolherLinhaAtiva,
   idPista,
+  linhasAbertas,
   linhasVisiveis,
   pistasDaCrianca,
   posicaoDaLinha,
   posicionarAqui,
+  type PosicaoLinha,
 } from '../src/domain/jornada';
 import type { EstadoMarco, EstadosCrianca } from '../src/domain/tipos';
 import { AGORA, crianca, familia, indiceBase } from './fabricas';
@@ -214,5 +217,123 @@ describe('avisos das trilhas de língua', () => {
     expect(
       avisosTrilhas(idx, { trilhas: ['la'] }, 6, estados({ 'LG.FON.01': 'em-desenvolvimento' })),
     ).toEqual([]);
+  });
+});
+
+// #143 (TEL-2): só a linha ativa abre; as outras viram "Nome: X de Y".
+describe('linha ativa da jornada', () => {
+  const marcoSit = (estado: EstadoMarco, ativo = false) =>
+    ({ estado, ativo }) as PosicaoLinha['marcos'][number];
+  /** Posição mínima: só o que `escolherLinhaAtiva` lê (marcos, ativos e total). */
+  const pos = (estadosDosMarcos: EstadoMarco[], ativos: string[] = []): PosicaoLinha => ({
+    marcos: estadosDosMarcos.map((e) => marcoSit(e)),
+    fronteira: null,
+    ativos,
+    consolidados: estadosDosMarcos.filter((e) => e === 'consolidado').length,
+    total: estadosDosMarcos.length,
+  });
+  const linha = (id: string, p: PosicaoLinha) => ({ id, posicao: p });
+
+  it('a linha com marco em desenvolvimento vence a primeira da ordem', () => {
+    const r = escolherLinhaAtiva([
+      linha('A', pos(['nao-observado'], ['a1'])),
+      linha('B', pos(['nao-observado'], ['b1'])),
+      linha('C', pos(['consolidado', 'em-desenvolvimento'], ['c2'])),
+    ]);
+    expect(r).toBe('C');
+  });
+  it('duas em desenvolvimento: vence a primeira na ordem do conteúdo', () => {
+    const r = escolherLinhaAtiva([
+      linha('A', pos(['nao-observado'], ['a1'])),
+      linha('B', pos(['em-desenvolvimento'], ['b1'])),
+      linha('C', pos(['em-desenvolvimento'], ['c1'])),
+    ]);
+    expect(r).toBe('B');
+  });
+  it('sem nenhuma em desenvolvimento, vence a primeira com marco ativo', () => {
+    const r = escolherLinhaAtiva([
+      linha('A', pos(['consolidado'], [])),
+      linha('B', pos(['consolidado', 'nao-observado'], ['b2'])),
+      linha('C', pos(['nao-observado'], ['c1'])),
+    ]);
+    expect(r).toBe('B');
+  });
+  it('tudo consolidado: vence a primeira com marcos', () => {
+    const r = escolherLinhaAtiva([
+      linha('A', pos(['consolidado'])),
+      linha('B', pos(['consolidado', 'consolidado'])),
+    ]);
+    expect(r).toBe('A');
+  });
+  it('linha sem marcos (total 0) nunca é a ativa, mesmo sendo a primeira', () => {
+    const r = escolherLinhaAtiva([
+      linha('vazia', pos([])),
+      linha('B', pos(['nao-observado'], ['b1'])),
+    ]);
+    expect(r).toBe('B');
+  });
+  it('lista vazia ou só com linhas sem marcos: nenhuma ativa', () => {
+    expect(escolherLinhaAtiva([])).toBeNull();
+    expect(escolherLinhaAtiva([linha('A', pos([])), linha('B', pos([]))])).toBeNull();
+  });
+
+  /** Posições reais do conteúdo de teste para uma idade e estados dados. */
+  const linhasReais = (idade: number, e: EstadosCrianca) =>
+    pistasDaCrianca(idx, familia(), crianca()).map((p) => ({
+      id: idPista(p),
+      posicao: posicaoDaLinha(idx, p, e, idade, 'Montessori'),
+    }));
+
+  it('criança de 2 anos, sem registro: devolve uma linha que existe (a primeira com marcos)', () => {
+    const linhas = linhasReais(2, {});
+    const r = escolherLinhaAtiva(linhas);
+    expect(r).toBe('LG.FON');
+    expect(linhas.map((l) => l.id)).toContain(r);
+  });
+  it('criança de 8 anos, quase tudo consolidado: vence a primeira com marco ativo', () => {
+    const linhas = linhasReais(
+      8,
+      estados({
+        'LG.FON.01': 'consolidado',
+        'LG.FON.02': 'consolidado',
+        'LG.FON.03': 'consolidado',
+        'LG.FON.04': 'consolidado',
+        'MA.SEN.01': 'consolidado',
+      }),
+    );
+    expect(escolherLinhaAtiva(linhas)).toBe('MA.SEN');
+  });
+  it('criança de 8 anos com tudo consolidado: a primeira com marcos', () => {
+    const tudo = estados(
+      Object.fromEntries(
+        ['LG.FON.01', 'LG.FON.02', 'LG.FON.03', 'LG.FON.04', 'MA.SEN.01', 'MA.SEN.02'].map((m) => [
+          m,
+          'consolidado' as const,
+        ]),
+      ),
+    );
+    expect(escolherLinhaAtiva(linhasReais(8, tudo))).toBe('LG.FON');
+  });
+});
+
+describe('linhas abertas na jornada', () => {
+  const visiveis = ['A', 'B', 'C'];
+  it('primeira abertura (nada guardado): só a ativa', () => {
+    expect([...linhasAbertas('B', null, visiveis)]).toEqual(['B']);
+  });
+  it('sem linha ativa e nada guardado: nenhuma aberta', () => {
+    expect(linhasAbertas(null, null, visiveis).size).toBe(0);
+  });
+  it('depois do redesenho vale exatamente o que a pessoa deixou aberto, filtrado pelos ids que existem', () => {
+    const r = linhasAbertas('B', new Set(['B', 'C', 'sumiu']), visiveis);
+    expect([...r].sort()).toEqual(['B', 'C']);
+  });
+  it('a pessoa fechou a ativa: ela NÃO reabre', () => {
+    const r = linhasAbertas('B', new Set(['C']), visiveis);
+    expect(r.has('B')).toBe(false);
+    expect([...r]).toEqual(['C']);
+  });
+  it('conjunto guardado vazio (a pessoa fechou tudo) segue vazio, sem recalcular a ativa', () => {
+    expect(linhasAbertas('B', new Set(), visiveis).size).toBe(0);
   });
 });
