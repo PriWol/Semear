@@ -1,0 +1,74 @@
+{
+  "id": "atv-em-cantinho-da-calma",
+  "titulo": "Meu cantinho da calma",
+  "marcos": ["EM.REG.05"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 7],
+  "duracaoMin": 25,
+  "preparoMin": 5,
+  "cuidados": "O cantinho é um convite, nunca castigo. Deixe-o longe de tomadas e sem objetos pequenos que possam ser engolidos por irmãos menores. Monte fora de um momento de raiva.",
+  "objetivo": "A criança **escolhe uma estratégia para se acalmar** e sabe onde encontrar o que a ajuda.",
+  "passos": [
+    {
+      "titulo": "Escolher o lugar",
+      "minutos": 6,
+      "texto": "Escolham juntos um canto da casa (perto de uma janela, ao lado do sofá). Estendam uma manta ou almofadas para ficar macio e acolhedor."
+    },
+    {
+      "titulo": "Montar a caixa",
+      "minutos": 9,
+      "texto": "Montem uma caixa com 3 a 4 coisas que a criança escolher: um livro, uma almofada, papel para desenhar, uma garrafa com água para olhar. Decorem o cartaz “meu cantinho”."
+    },
+    {
+      "titulo": "Ensaiar",
+      "minutos": 10,
+      "texto": "Combinem como usar: *“quando o corpo esquenta, posso ir ao cantinho”*. Ensaiem uma vez, respirando devagar como quem sopra uma vela. Você pode ir junto, se ela quiser."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "escolhe o que vai na caixa",
+      "usa o cantinho por conta própria",
+      "volta à brincadeira depois"
+    ],
+    "emDesenvolvimento": ["usa o cantinho só quando convidada", "esquece de usar na hora da raiva"]
+  },
+  "ajustes": {
+    "dificil": "Monte só a manta e uma coisa preferida, e vá junto com ela nas primeiras vezes.",
+    "facil": "Peça que a criança ensine o cantinho a um irmão ou amigo e explique cada objeto."
+  },
+  "materiais": [
+    {
+      "item": "Manta ou almofadas",
+      "deCasa": true
+    },
+    {
+      "item": "Caixa de papelão",
+      "deCasa": true
+    },
+    {
+      "item": "Papel, lápis, um livro e outros objetos de casa",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Escolheu uma estratégia",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Voltou à atividade depois de se acalmar",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "O que a criança colocou na caixa da calma?",
+  "palavrasChave": ["calma", "regulação", "cantinho", "respirar"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

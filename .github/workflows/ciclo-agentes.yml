@@ -70,12 +70,18 @@ jobs:
          !contains(github.event.comment.body, ' '))))
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Uma execução do Dev por estória de cada vez; a seguinte espera na fila (nunca cancela a que está rodando).
+    concurrency:
+      group: dev-${{ github.event.issue.number }}
+      cancel-in-progress: false
     steps:
       - name: Marca o início da execução
         id: inicio
         run: echo "quando=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-      # Evita o segundo PR para a mesma estória (aconteceu em 26/11: #179 e #183 duplicaram #178 e #182).
-      - name: Já existe PR aberto para esta estória?
+      # Evita o segundo PR para a mesma estória em execuções SIMULTÂNEAS (26/11: #179 e #183 duplicaram #178 e #182). Só conta PR aberto
+      # há menos de 30 minutos: um PR antigo, esperando mescla, não pode impedir a próxima fatia (impasse de 08 a 16/12: o /aprovar
+      # era ignorado enquanto o PR da fatia anterior esperava). A fila por estória (`concurrency`, no topo do job) cobre o resto.
+      - name: Já existe PR RECENTE para esta estória?
         id: dup
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,11 +89,12 @@ jobs:
           NUM: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          achou=$(gh pr list --repo "$REPO" --state open --limit 100 --json number,body \
-            | jq --arg n "$NUM" '[.[] | select((.body // "") | test("(closes|fixes|resolves|refs) #" + $n + "([^0-9]|$)"; "i"))] | length')
+          limite=$(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          achou=$(gh pr list --repo "$REPO" --state open --limit 100 --json number,body,createdAt \
+            | jq --arg n "$NUM" --arg lim "$limite" '[.[] | select(.createdAt >= $lim and ((.body // "") | test("(closes|fixes|resolves|refs) #" + $n + "([^0-9]|$)"; "i")))] | length')
           if [ "$achou" != "0" ]; then
             echo "existe=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Já há PR aberto ligado à estória #$NUM: o agente não vai abrir outro."
+            echo "::notice::Já há PR aberto há menos de 30 min ligado à estória #$NUM: o agente não vai abrir outro."
           else
             echo "existe=false" >> "$GITHUB_OUTPUT"
           fi
