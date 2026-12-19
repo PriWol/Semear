@@ -3,6 +3,7 @@ import {
   atividadesRecentes,
   complementares,
   gerarCodigoSessao,
+  PESO_INEDITA,
   pontuar,
   proporSessao,
   proximaAlternativa,
@@ -249,5 +250,57 @@ describe('marcos escondidos na proposta de sessão', () => {
     const aDI = atividade('atv-so-di', ['DI.CAD.04'], { dominio: 'AR' });
     const idx2 = indiceBase({ atividades: [aDI] });
     expect(sugerirLivro(idx2, [{ atividade: aDI }], familia(), 5)).toBeNull();
+  });
+});
+
+// #240: inédita para a criança é peso, nunca proibição.
+describe('peso de atividade inédita (#240)', () => {
+  const a = atividade('x', ['LG.FON.01'], { vertentes: ['Montessori'], idade: [3, 8] });
+  const f = familia();
+
+  it('sem `feitas`, a pontuação é a de sempre', () => {
+    expect(pontuar(a, f, 5, new Set()).pontos).toBe(pontuar(a, f, 5, new Set(), undefined).pontos);
+  });
+
+  it('inédita soma PESO_INEDITA e explica o motivo; a feita não', () => {
+    const base = pontuar(a, f, 5, new Set());
+    const inedita = pontuar(a, f, 5, new Set(), new Set());
+    const feita = pontuar(a, f, 5, new Set(), new Set(['x']));
+    expect(inedita.pontos).toBe(base.pontos + PESO_INEDITA);
+    expect(inedita.motivos).toContain('inédita para esta criança');
+    expect(feita.pontos).toBe(base.pontos);
+  });
+
+  const duas = indiceBase({
+    atividades: [atividade('atv-fon-1', ['LG.FON.01']), atividade('atv-fon-1b', ['LG.FON.01'])],
+  });
+  const registrada = (ids: string[]): Sessao => ({
+    ...sessao(ids, '2026-01-10T10:00:00.000Z'),
+    registradaEm: '2026-01-10T11:00:00.000Z',
+  });
+
+  it('a inédita vem antes da feita, e a feita continua na proposta', () => {
+    const p = proporSessao(
+      duas,
+      pedido({ foco: ['LG.FON'], historico: [registrada(['atv-fon-1'])] }),
+    );
+    expect(p.escolhas.map((e) => e.atividade.id)).toEqual(['atv-fon-1b', 'atv-fon-1']);
+  });
+
+  it('feita é sorteável quando é a única: nunca é excluída', () => {
+    const so = indiceBase({ atividades: [atividade('atv-fon-1', ['LG.FON.01'])] });
+    const p = proporSessao(
+      so,
+      pedido({ foco: ['LG.FON'], historico: [registrada(['atv-fon-1'])] }),
+    );
+    expect(p.escolhas.map((e) => e.atividade.id)).toEqual(['atv-fon-1']);
+  });
+
+  it('sessão só planejada não tira a atividade de "inédita"', () => {
+    const p = proporSessao(
+      duas,
+      pedido({ foco: ['LG.FON'], historico: [sessao(['atv-fon-1'], '2026-01-10T10:00:00.000Z')] }),
+    );
+    expect(p.escolhas[0]?.motivos).toContain('inédita para esta criança');
   });
 });

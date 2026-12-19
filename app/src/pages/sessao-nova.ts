@@ -2,7 +2,8 @@ import type { FabricaPagina } from '../ui/app';
 import { lerFormulario, lista, novoId } from '../ui/app';
 import { html, type HtmlSeguro } from '../ui/html';
 import { icone } from '../ui/icones';
-import { idadeEmAnos } from '../domain/datas';
+import { dataLocalISO, idadeEmAnos } from '../domain/datas';
+import { atividadesFeitas, mesesDesdeUltima, resumoDeFeitas } from '../domain/atividades-feitas';
 import { criancaPadrao } from '../domain/criancas';
 import { marcosVisiveis } from '../domain/conteudo';
 import { IDIOMAS } from '../domain/tipos';
@@ -58,14 +59,26 @@ export const paginaSessaoNova: FabricaPagina = async (ctx, params) => {
   let proposta: PropostaSessao | null = null;
 
   const recentes = atividadesRecentes(historico, crianca.id, agora);
+  const feitas = atividadesFeitas(historico, crianca.id);
+  const resumos = resumoDeFeitas(historico, crianca.id);
+  const hoje = dataLocalISO(new Date(agora));
+  // Dica só de exibição (#240): atividade já feita há meses pode voltar; nada é excluído por isso.
+  const dicaFeita = (id: string): string[] => {
+    const ultima = resumos.get(id)?.ultima;
+    const meses = ultima ? mesesDesdeUltima(ultima, hoje) : 0;
+    return meses >= 1 ? [`feita há ${meses} ${meses === 1 ? 'mês' : 'meses'}`] : [];
+  };
   const alternativas = (e: Escolha): Escolha[] => {
-    if (e.pista === PISTA_COMPLEMENTAR) return complementares(ctx.idx, familia, idade, recentes);
+    if (e.pista === PISTA_COMPLEMENTAR)
+      return complementares(ctx.idx, familia, idade, recentes, feitas);
     const pista = pistasComAtivos.find((x) => idPista(x.p) === e.pista);
     if (!pista) return [];
-    return candidatas(ctx.idx, pista.p, pista.pos.ativos, familia, idade, recentes).map((c) => ({
-      ...c,
-      pista: e.pista,
-    }));
+    return candidatas(ctx.idx, pista.p, pista.pos.ativos, familia, idade, recentes, feitas).map(
+      (c) => ({
+        ...c,
+        pista: e.pista,
+      }),
+    );
   };
 
   const teto = tetoDeDuracao(idade, familia.vertentePrincipal);
@@ -98,7 +111,7 @@ export const paginaSessaoNova: FabricaPagina = async (ctx, params) => {
                             ? 'Atividade de apoio'
                             : `Complementar · ${e.atividade.categoria ?? ''}`
                       }
-                      — ${e.motivos.join(', ')}
+                      — ${[...e.motivos, ...dicaFeita(e.atividade.id)].join(', ')}
                     </p>
                   </div>
                   <div class="acoes">
