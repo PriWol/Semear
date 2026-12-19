@@ -43,13 +43,20 @@ const CAMPOS_DO_FILTRO = ['texto', 'dominio', 'vertente', 'duracao', 'idade', 's
  * sessão planejada. A sessão avulsa entra no histórico como as demais.
  */
 export const paginaAtividades: FabricaPagina = async (ctx, params) => {
+  // Eventos de marco ligados a sessões: avulsas antigas podem tê-los, e apagar a sessão apaga a observação (#240).
+  const lerFeitas = async (criancaId: string): Promise<Map<string, ResumoFeitas>> => {
+    const [sessoes, historico] = await Promise.all([
+      ctx.repo.sessoes(criancaId),
+      ctx.repo.historico(criancaId),
+    ]);
+    const comEventos = new Set(historico.flatMap((e) => (e.sessaoId ? [e.sessaoId] : [])));
+    return resumoDeFeitas(sessoes, criancaId, comEventos);
+  };
   const familia = await ctx.repo.familia();
   const criancas = await ctx.repo.criancas();
   const crianca = criancas.find((c) => c.id === params.crianca) ?? criancas[0] ?? null;
   // O que cada criança já fez vem das sessões registradas (#240); só a criança escolhida é lida de cada vez.
-  let resumos: Map<string, ResumoFeitas> = crianca
-    ? resumoDeFeitas(await ctx.repo.sessoes(crianca.id), crianca.id)
-    : new Map();
+  let resumos: Map<string, ResumoFeitas> = crianca ? await lerFeitas(crianca.id) : new Map();
   const publicadas = ctx.idx.conteudo.atividades.filter((a) => a.autoria.status === 'publicado');
   const dominios = ctx.idx.conteudo.dominios.filter((d) =>
     publicadas.some((a) => dominioDaAtividade(a, ctx.idx) === d.id),
@@ -278,7 +285,7 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
       const trocarResumos = async () => {
         const alvo = escolhida();
         const minha = ++leitura;
-        const novo = alvo ? resumoDeFeitas(await ctx.repo.sessoes(alvo.id), alvo.id) : new Map();
+        const novo = alvo ? await lerFeitas(alvo.id) : new Map();
         if (minha !== leitura) return; // outra troca chegou depois
         resumos = novo;
         atualizar();
@@ -437,7 +444,7 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
 
       // Cartão atualizado no lugar; se ele sair da lista por causa do filtro, o foco vai à contagem.
       const depoisDeMudar = async (atividadeId: string, quem: Crianca) => {
-        resumos = resumoDeFeitas(await ctx.repo.sessoes(quem.id), quem.id);
+        resumos = await lerFeitas(quem.id);
         atualizar(true);
         desenharDialogo();
         const cartao = resultado.querySelector<HTMLElement>(`[data-atividade="${atividadeId}"]`);

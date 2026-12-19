@@ -92,6 +92,18 @@ describe('resumoDeFeitas e selo', () => {
     });
   });
 
+  it('avulsa antiga com eventos de marco não é desfazível (apagar levaria a observação junto)', () => {
+    const r = resumoDeFeitas(
+      [sessao({ id: 'a', data: '2026-11-12' }), sessao({ id: 'b', data: '2026-11-13' })],
+      'ana',
+      new Set(['b']),
+    ).get('x');
+    expect(Object.fromEntries(r!.registros.map((g) => [g.sessaoId, g.desfazivel]))).toEqual({
+      a: true,
+      b: false,
+    });
+  });
+
   it('dado importado estranho não quebra: data inválida é ignorada', () => {
     const ruim = sessao({ id: 's1', data: '2026-11-12', criadaEm: 'lixo' });
     expect(resumoDeFeitas([ruim], 'ana').size).toBe(0);

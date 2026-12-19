@@ -30,14 +30,20 @@ export const MESES_PARA_REPETIR = 3;
  * Por atividade, o que a criança já fez. Só conta sessão registrada dela; planejada ou impressa não conta (CA 2).
  * Sessões de outra criança e ids que não existem no conteúdo são irrelevantes aqui: o resumo é só por id.
  */
-export function resumoDeFeitas(sessoes: Sessao[], criancaId: string): Map<string, ResumoFeitas> {
+export function resumoDeFeitas(
+  sessoes: Sessao[],
+  criancaId: string,
+  /** ids de sessões que geraram eventos de marco: apagar levaria a observação junto, então não se desfaz por aqui */
+  sessoesComEventos: ReadonlySet<string> = new Set(),
+): Map<string, ResumoFeitas> {
   const mapa = new Map<string, ResumoFeitas>();
   for (const s of sessoes) {
     if (s.criancaId !== criancaId || !sessaoRegistrada(s)) continue;
     const quando = new Date(s.criadaEm);
     if (Number.isNaN(quando.getTime())) continue; // dado importado estranho: ignora em vez de quebrar a lista
     const data = dataLocalISO(quando);
-    const desfazivel = s.tipo === 'avulsa' && s.atividadeIds.length === 1;
+    const desfazivel =
+      s.tipo === 'avulsa' && s.atividadeIds.length === 1 && !sessoesComEventos.has(s.id);
     for (const id of new Set(s.atividadeIds)) {
       const atual = mapa.get(id) ?? { vezes: 0, ultima: null, registros: [] };
       atual.registros.push({ sessaoId: s.id, data, desfazivel });
