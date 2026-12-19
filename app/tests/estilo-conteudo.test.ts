@@ -99,6 +99,26 @@ describe('estilo do conteúdo: nota de conferência nos textos', () => {
     expect(fracos).toEqual([]);
   });
 
+  // Invariante central da migração (#147 Fatia B): a frase saiu do texto E o aviso foi para o campo.
+  // Pisos de 2026-12-05 (149 atividades e 81 marcos migrados); só sobem. Quando a especialista conferir
+  // um item, ele sai de "pendente" e o piso é revisto no mesmo PR, com o motivo.
+  it('itens migrados mantêm conferenciaProfissional: { estado: "pendente" }', () => {
+    const c = carregarConteudoBruto();
+    const pendentes = (itens: { revisao?: Revisao }[]) =>
+      itens.filter((i) => i.revisao?.conferenciaProfissional?.estado === 'pendente').length;
+    expect(pendentes(c.atividades)).toBeGreaterThanOrEqual(149);
+    expect(pendentes(c.marcos)).toBeGreaterThanOrEqual(81);
+  });
+
+  // Marcos: o cuidado concreto (`sinaisDeAtencao`) não pode sumir na migração. 234 = marcos com o campo
+  // não vazio em 2026-12-05; o piso só sobe.
+  it('mantém os sinais de atenção dos marcos (piso 234)', () => {
+    const comSinais = carregarConteudoBruto().marcos.filter(
+      (m) => (m.orientacaoPais?.sinaisDeAtencao ?? '').trim() !== '',
+    );
+    expect(comSinais.length).toBeGreaterThanOrEqual(234);
+  });
+
   // JÁ falha: item que tem o campo não repete a nota no texto (seria o aviso duplicado).
   it('item com conferenciaProfissional não pode ter a frase no texto', () => {
     const duplicados = acharFrasesInternas(carregarConteudoBruto()).filter(
