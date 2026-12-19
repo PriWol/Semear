@@ -6,7 +6,7 @@
   "idade": [5, 6],
   "duracaoMin": 20,
   "preparoMin": 2,
-  "cuidados": "Deixe a criança ganhar e perder de verdade, sem facilitar sempre. Não ria dela ao perder. Jogos de cartas ou tabuleiro sem peças pequenas se houver bebês na casa.",
+  "cuidados": "Deixe a criança ganhar e perder de verdade, sem facilitar sempre. Não ria da criança ao perder. Jogos de cartas ou tabuleiro sem peças pequenas se houver bebês na casa.",
   "objetivo": "A criança **espera a vez e lida com a frustração de perder**, usando uma frase ou gesto combinado.",
   "passos": [
     {
@@ -17,7 +17,7 @@
     {
       "titulo": "Jogar rápido",
       "minutos": 10,
-      "texto": "Joguem 3 partidas curtas (par ou ímpar, memória, corrida de dedos). Perca ao menos uma de propósito, para mostrar como se faz, e comente: *“fiquei chateada, mas respirei”*."
+      "texto": "Joguem 3 partidas curtas (par ou ímpar, memória, corrida de dedos). Perca ao menos uma de propósito, para mostrar como se faz, e comente: *“senti raiva, mas respirei”*."
     },
     {
       "titulo": "Conversar no fim",
@@ -31,13 +31,10 @@
       "usa a frase combinada ao perder",
       "quer jogar de novo"
     ],
-    "emDesenvolvimento": [
-      "fica chateada, mas se recompõe com ajuda",
-      "desiste da partida ao perder"
-    ]
+    "emDesenvolvimento": ["se chateia, mas se recompõe com ajuda", "desiste da partida ao perder"]
   },
   "ajustes": {
-    "dificil": "Faça uma só partida, bem curta, e relembre a frase antes de ela perder.",
+    "dificil": "Faça uma só partida, bem curta, e relembre a frase antes de a criança perder.",
     "facil": "Proponha um jogo mais longo e peça que a criança lembre o grupo da frase combinada."
   },
   "materiais": [
@@ -64,6 +61,7 @@
     "status": "rascunho"
   },
   "revisao": {
-    "estado": "rascunho"
+    "estado": "rascunho",
+    "conferenciaProfissional": { "estado": "pendente" }
   }
 }

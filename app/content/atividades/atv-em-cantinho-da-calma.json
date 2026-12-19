@@ -4,25 +4,25 @@
   "marcos": ["EM.REG.05"],
   "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
   "idade": [5, 7],
-  "duracaoMin": 25,
+  "duracaoMin": 20,
   "preparoMin": 5,
   "cuidados": "O cantinho é um convite, nunca castigo. Deixe-o longe de tomadas e sem objetos pequenos que possam ser engolidos por irmãos menores. Monte fora de um momento de raiva.",
   "objetivo": "A criança **escolhe uma estratégia para se acalmar** e sabe onde encontrar o que a ajuda.",
   "passos": [
     {
       "titulo": "Escolher o lugar",
-      "minutos": 6,
+      "minutos": 5,
       "texto": "Escolham juntos um canto da casa (perto de uma janela, ao lado do sofá). Estendam uma manta ou almofadas para ficar macio e acolhedor."
     },
     {
       "titulo": "Montar a caixa",
-      "minutos": 9,
+      "minutos": 8,
       "texto": "Montem uma caixa com 3 a 4 coisas que a criança escolher: um livro, uma almofada, papel para desenhar, uma garrafa com água para olhar. Decorem o cartaz “meu cantinho”."
     },
     {
       "titulo": "Ensaiar",
-      "minutos": 10,
-      "texto": "Combinem como usar: *“quando o corpo esquenta, posso ir ao cantinho”*. Ensaiem uma vez, respirando devagar como quem sopra uma vela. Você pode ir junto, se ela quiser."
+      "minutos": 7,
+      "texto": "Combinem como usar: *“quando o corpo esquenta, posso ir ao cantinho”*. Ensaiem uma vez, respirando devagar como quem sopra uma vela. Você pode ir junto, se a criança quiser."
     }
   ],
   "observar": {
@@ -31,10 +31,13 @@
       "usa o cantinho por conta própria",
       "volta à brincadeira depois"
     ],
-    "emDesenvolvimento": ["usa o cantinho só quando convidada", "esquece de usar na hora da raiva"]
+    "emDesenvolvimento": [
+      "usa o cantinho só quando alguém a convida",
+      "esquece de usar na hora da raiva"
+    ]
   },
   "ajustes": {
-    "dificil": "Monte só a manta e uma coisa preferida, e vá junto com ela nas primeiras vezes.",
+    "dificil": "Monte só a manta e uma coisa preferida, e vá junto com a criança nas primeiras vezes.",
     "facil": "Peça que a criança ensine o cantinho a um irmão ou amigo e explique cada objeto."
   },
   "materiais": [
@@ -69,6 +72,7 @@
     "status": "rascunho"
   },
   "revisao": {
-    "estado": "rascunho"
+    "estado": "rascunho",
+    "conferenciaProfissional": { "estado": "pendente" }
   }
 }
