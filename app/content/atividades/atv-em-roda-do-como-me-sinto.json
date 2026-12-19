@@ -22,7 +22,7 @@
     {
       "titulo": "Escutar sem consertar",
       "minutos": 5,
-      "texto": "Responda só com *“entendi”* ou *“obrigada por me contar”*. Pergunte: *“o que ajudou?”* e guardem os cartões para outro dia."
+      "texto": "Responda só com *“entendi”* ou *“valeu por me contar”*. Pergunte: *“o que ajudou?”* e guardem os cartões para outro dia."
     }
   ],
   "observar": {
@@ -31,7 +31,7 @@
   },
   "ajustes": {
     "dificil": "Use só 3 cartões (alegre, triste, bravo) e aceite que a criança apenas aponte.",
-    "facil": "Peça que a criança invente um cartão novo (cansada, orgulhosa) e conte quando se sentiu assim."
+    "facil": "Peça que a criança invente um cartão novo (cansaço, orgulho) e conte quando se sentiu assim."
   },
   "materiais": [
     {

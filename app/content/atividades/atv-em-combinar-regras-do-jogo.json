@@ -4,10 +4,10 @@
   "marcos": ["EM.CON.04"],
   "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
   "idade": [5, 7],
-  "duracaoMin": 25,
+  "duracaoMin": 20,
   "preparoMin": 5,
   "cuidados": "Escolha um jogo simples e sem peças pequenas se houver irmão menor por perto. Combine as regras antes de começar, nunca no meio da partida.",
-  "objetivo": "A criança **combina regras de um jogo** com os outros e as respeita, inclusive quando não está a favor dela.",
+  "objetivo": "A criança **combina regras de um jogo** com os outros e as respeita, inclusive quando não a favorece.",
   "passos": [
     {
       "titulo": "Escolher o jogo",
@@ -16,12 +16,12 @@
     },
     {
       "titulo": "Combinar e anotar",
-      "minutos": 7,
+      "minutos": 6,
       "texto": "Combinem 3 regras (quem começa, o que acontece se discordarem, como terminar). Escrevam ou desenhem cada uma em um cartão, para olhar depois."
     },
     {
       "titulo": "Jogar e conferir",
-      "minutos": 13,
+      "minutos": 9,
       "texto": "Joguem uma ou duas partidas. Se surgir dúvida, parem e olhem os cartões. No fim, pergunte *“as regras ajudaram? mudamos alguma?”*."
     }
   ],
