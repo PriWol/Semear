@@ -3,6 +3,7 @@ import { escolherAtividade } from './proposta';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { semearComExemplo } from './dados-exemplo';
+import { marcoNaJornada } from './jornada';
 
 // #11 "informar progresso": registrar a sessão pela ficha, sem mudar o estado do marco (§5.2),
 // e o selo "parece pronto" quando a observação Consolidado se repete em 2 sessões diferentes.
@@ -46,8 +47,6 @@ const grupoDoMarco = (page: Page, marco: string) =>
   // O código do marco fica só no title da legend (TEL-8); o nome acessível é o título.
   page.locator('fieldset.reg-marco').filter({ has: page.locator(`legend[title^="${marco}"]`) });
 
-const marcoNaJornada = (page: Page, id: string) => page.locator(`li.marco[data-marco="${id}"]`);
-
 async function abrirJornadaDaAna(page: Page) {
   await page.getByRole('link', { name: 'Início' }).click();
   await anaCartao(page).getByRole('link', { name: 'Ver jornada' }).click();
@@ -72,9 +71,9 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
   await semearComExemplo(page);
   // A Ana já tem UMA sessão registrada com Consolidado em LG.FON.04: sozinha, não acende o selo.
   await abrirJornadaDaAna(page);
-  await expect(marcoNaJornada(page, 'LG.FON.04')).not.toContainText('parece pronto');
+  await expect(await marcoNaJornada(page, 'LG.FON.04')).not.toContainText('parece pronto');
   await expect(
-    marcoNaJornada(page, 'LG.FON.04').getByRole('button', { name: /Em desenvolvimento/ }),
+    (await marcoNaJornada(page, 'LG.FON.04')).getByRole('button', { name: /Em desenvolvimento/ }),
   ).toHaveAttribute('aria-pressed', 'true');
 
   // Gera uma segunda sessão e registra: a ficha de registro do app é a do pacote.
@@ -112,7 +111,7 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
 
   // Agora são 2 sessões diferentes com Consolidado: o selo aparece, e o estado continua "Em desenvolvimento".
   await abrirJornadaDaAna(page);
-  const marco = marcoNaJornada(page, 'LG.FON.04');
+  const marco = await marcoNaJornada(page, 'LG.FON.04');
   await expect(marco).toContainText('parece pronto');
   await expect(marco.getByRole('button', { name: /Em desenvolvimento/ })).toHaveAttribute(
     'aria-pressed',
@@ -125,7 +124,7 @@ test('gerar, registrar e ver na jornada: o selo só aparece com 2 sessões difer
   // O selo é só uma dica (sem botão). O pai confirma no mapa e o selo some.
   await expect(marco.locator('.selo-pronto').getByRole('button')).toHaveCount(0);
   await marco.getByRole('button', { name: /Consolidado/ }).click();
-  await expect(marcoNaJornada(page, 'LG.FON.04')).not.toContainText('parece pronto');
+  await expect(await marcoNaJornada(page, 'LG.FON.04')).not.toContainText('parece pronto');
 
   expect(externos).toEqual([]);
 });

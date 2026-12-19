@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { marcoNaJornada } from './jornada';
 
 // QA2-02: marcar um estado por teclado redesenha a tela, mas o foco volta ao botão que a pessoa usou.
 
@@ -10,10 +11,9 @@ test('jornada: depois de marcar um estado por teclado, o foco volta ao mesmo bot
   await page.goto('./#/jornada/exemplo-ana');
   await expect(page.getByRole('heading', { name: /Jornada de Ana/ })).toBeVisible();
 
-  const botao = page
-    .locator('li.marco')
-    .first()
-    .locator('button[data-acao=estado][data-estado=em-desenvolvimento]');
+  const botao = (await marcoNaJornada(page, 'LG.FON.01')).locator(
+    'button[data-acao=estado][data-estado=em-desenvolvimento]',
+  );
   const chave = await botao.getAttribute('data-chave');
   await botao.focus();
   await page.keyboard.press('Enter');

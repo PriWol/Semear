@@ -1,6 +1,7 @@
 import { escolherAtividade } from './proposta';
 import { expect, test, type Page } from '@playwright/test';
 import { copiaComCriancas, semearComCopia, semearComExemplo } from './dados-exemplo';
+import { abrirTodasAsLinhas, marcoNaJornada } from './jornada';
 
 // Estórias #142 e #143: "Hoje com X" no Início (D19), "Tudo foi bem" (D10), resumo e Desfazer (D20),
 // próximo passo depois de cadastrar (D21), linhas "em breve" recolhidas e caixas próprias no lugar do confirm().
@@ -113,8 +114,6 @@ test.describe('Registro rápido: "Tudo foi bem" (D10)', () => {
 });
 
 test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
-  const marcoNaJornada = (page: Page, id: string) => page.locator(`li.marco[data-marco="${id}"]`);
-
   test('mostra "observados" (nunca "avançou"), não muda o estado e oferece Ver jornada e a próxima sessão', async ({
     page,
   }) => {
@@ -133,7 +132,9 @@ test.describe('Resumo depois de registrar e Desfazer (D20)', () => {
 
     await resumo.getByRole('link', { name: 'Ver jornada' }).click();
     await expect(
-      marcoNaJornada(page, 'LG.FON.04').getByRole('button', { name: /Em desenvolvimento/ }),
+      (await marcoNaJornada(page, 'LG.FON.04')).getByRole('button', {
+        name: /Em desenvolvimento/,
+      }),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -228,10 +229,12 @@ test('jornada: as linhas "em breve" ficam recolhidas, com a contagem, e não sã
   expect(await emBreve.count()).toBeGreaterThan(0);
   await expect(emBreve.first()).toBeHidden();
   // Fora do bloco só ficam linhas com marcos.
-  await expect(page.locator('section.linha:not(details *)').first()).toBeVisible();
-  await expect(page.locator('section.linha:not(details *)', { hasText: 'em breve' })).toHaveCount(
-    0,
-  );
+  await expect(page.locator('section.linha:not(details.linhas-em-breve *)').first()).toBeVisible();
+  await expect(
+    page.locator('section.linha:not(details.linhas-em-breve *)', {
+      hasText: 'em breve',
+    }),
+  ).toHaveCount(0);
   await bloco.locator('summary').click();
   await expect(emBreve.first()).toBeVisible();
   await expect(emBreve.first()).toContainText('Conteúdo desta linha em breve');
@@ -340,7 +343,8 @@ test.describe('Desfazer: bordas (#174)', () => {
   /** Marcos que a jornada da Ana mostra como marcados (aria-pressed), por marco. */
   async function estadosNaJornada(page: Page): Promise<string[]> {
     await page.goto('./#/jornada/exemplo-ana');
-    await expect(page.locator('li.marco[data-marco="LG.FON.04"]')).toBeVisible();
+    await marcoNaJornada(page, 'LG.FON.04');
+    await abrirTodasAsLinhas(page);
     return page.locator('li.marco').evaluateAll((itens) =>
       itens.map((li) => {
         const marcados = [...li.querySelectorAll('button[aria-pressed="true"]')];

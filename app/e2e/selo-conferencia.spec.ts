@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
+import { marcoNaJornada } from './jornada';
 
 // Selo único de conferência profissional (#147, #138 D2, ADR 0037). O conteúdo real ainda não traz o
 // campo `conferenciaProfissional` (a migração é uma leva à parte), então estes testes marcam UM item
@@ -69,7 +70,7 @@ for (const largura of [320, 390]) {
       await marcarPendentes(context, [{ id: MARCO_SEM_REVISAO, temRevisao: false }]);
       await abrirExemplo(page);
       await page.goto('./#/jornada/exemplo-ana');
-      await expect(page.locator(`li.marco[data-marco="${MARCO_SEM_REVISAO}"]`)).toBeVisible();
+      await expect(await marcoNaJornada(page, MARCO_SEM_REVISAO)).toBeVisible();
       await expect(selo(page)).toHaveCount(1);
       await semRolagemLateral(page);
     });
@@ -104,7 +105,7 @@ test('"Para os pais" da Caderneta mantém "Não substitui o pediatra", mesmo sem
 }) => {
   await abrirExemplo(page);
   await page.goto('./#/jornada/exemplo-ana?d=DI');
-  const bloco = page.locator('li.marco[data-marco="DI.CAD.01"] details.para-os-pais');
+  const bloco = (await marcoNaJornada(page, 'DI.CAD.01')).locator('details.para-os-pais');
   await bloco.getByText('Para os pais').click();
   await expect(
     bloco.getByRole('note').filter({ hasText: 'Não substitui o pediatra.' }),
