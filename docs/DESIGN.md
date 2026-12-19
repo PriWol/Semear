@@ -91,6 +91,27 @@ O ocre `--s-destaque` e a linha `--s-linha` **nunca** são cor de texto.
   variante de tinta clara para o tema escuro. Registro, SHA-256 e crédito em `app/src/gravuras.ts`; `alt=""` (ornamento).
 - Substituem os emojis da interface. Exceção: emoji que a atividade usa como **conteúdo** (contar, circular).
 
+## Folhas impressas (#42)
+
+O pacote (roteiro, folhas da criança e ficha) usa os mesmos tokens do app: `gerar.ts` embute `tokens.css` e
+`pacote.css` só usa `var(--s-*)` (teste `tests/estilos-pacote.test.ts`). Medidas do papel ficam em `mm` e `pt`;
+na tela o corpo é `--s-texto-p` (16 px).
+
+- **Fontes:** títulos do educador em Fraunces 600, texto em Inter, com Georgia e system-ui como alternativas (offline o
+  pacote continua legível). Uma só `<link>` do Google Fonts, nos mesmos hosts que a CSP já permite. **Não embutimos
+  fonte em base64**: exigiria `font-src data:` (afrouxar a CSP) e incharia cada pacote. Fonte local fica como melhoria futura.
+  A letra da criança segue Andika ou Playwrite BR (§5.8), sem mudança.
+- **Paleta das folhas:** rodízio de tons dos tokens (`--s-principal-claro`, `--s-destaque-claro`, `--s-alerta-claro`,
+  `--s-papel`). Na tela o tom preenche o item; **no papel o fundo some** e a moldura em `--s-tinta` com
+  `--s-borda-marcada` separa os itens (carta, conta, minicesto, ligar). Filetes e separadores em `--s-suave` com `--s-borda`.
+  `--s-linha` e `--s-destaque` são só decoração: não carregam informação na impressão.
+- **P&B e tinta:** sem `print-color-adjust`; pontos de ligar e bolinhas do quadro de dez viram texto (●), que sai mesmo
+  sem "imprimir fundos". O tom nunca é a única pista: número, rótulo e posição dizem o mesmo.
+- **Texto no papel:** só `--s-tinta` ou `--s-suave`; título do educador em tinta com filete inferior (o verde-musgo é só da tela).
+- **Ornamento botânico:** só SVG inline de gravura em traço, **apenas na ficha e no roteiro**, nunca na folha da criança,
+  um por documento, altura máxima `--s-gravura-p` e a ficha continua em 1 página. Hoje as gravuras de `app/public/gravuras/`
+  existem só em WebP colorido (ADR 0035), então **a #42 fecha sem ornamento**; falta estória "gravura em traço (SVG) para impressão".
+
 ## Ícones e tom de voz
 
 - Ícones de linha fina **Phosphor, peso regular** (1,5 px a 24 px), copiados como SVG (ADR 0034): use `icone('nome')` de `app/src/ui/icones.ts`, nunca um emoji.
