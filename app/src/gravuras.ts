@@ -120,6 +120,23 @@ export const GRAVURAS: Readonly<Record<string, Gravura>> = {
   }),
 };
 
+/**
+ * Imagem de compartilhamento do link (estória #4): public/compartilhar.png, 1200x630, só referenciada em
+ * <meta og:image> no index.html (nunca carregada pela página). Gerada por scripts/og_imagem.py a partir da
+ * gravura do girassol (mesmo original e SHA-256 acima) com o nome "Semear" em Fraunces (OFL). Fica fora de
+ * public/gravuras/ porque é PNG com fundo, não tinta sobre transparência. tests/compartilhar.test.ts confere.
+ */
+export const IMAGEM_COMPARTILHAR = {
+  arquivo: 'compartilhar.png',
+  largura: 1200,
+  altura: 630,
+  gravuraId: 'girassol',
+  sha256Png: '3023b487a11a915701e529244c3bdb71c70f6e54d1eecdd141c46596fb55edf6',
+  fonte:
+    'Fraunces (SIL Open Font License 1.1), https://github.com/google/fonts/tree/main/ofl/fraunces',
+  alt: 'Gravura botânica de um girassol, ao lado do nome Semear.',
+} as const;
+
 /** Texto da tela "Sobre" (Ajustes). */
 export const CREDITO_GRAVURAS =
   'Gravuras: Besler, Hortus Eystettensis (1640); Redouté, Les Liliacées (1802–1816), via Biodiversity Heritage Library / Missouri Botanical Garden, no Internet Archive; domínio público.';

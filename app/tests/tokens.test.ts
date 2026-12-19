@@ -47,6 +47,8 @@ const pares: [string, string][] = [
   ['topo-texto', 'topo'],
   ['topo-ativo-texto', 'topo-ativo'],
   ['topo-ativo', 'topo'],
+  // aviso em fluxo (#245)
+  ['aviso-texto', 'aviso-fundo'],
 ];
 
 // Componentes sem texto (WCAG 1.4.11): borda de campo e anel de foco precisam de 3:1 sobre o fundo.
@@ -96,5 +98,19 @@ describe('tema escuro: regras de forma', () => {
     css = `${escuro}\n${claro}`;
     expect(luminancia(token('fundo'))).toBeLessThan(0.05);
     expect(luminancia(token('tinta'))).toBeGreaterThan(0.6);
+  });
+});
+
+describe('tokens do aviso (#245)', () => {
+  it('existem nos dois temas e só apontam para outros tokens, sem hex solto', () => {
+    for (const fonte of [claro, escuro]) {
+      expect(fonte).toMatch(/--s-aviso-fundo:\s*var\(--s-[a-z-]+\)/);
+      expect(fonte).toMatch(/--s-aviso-texto:\s*var\(--s-[a-z-]+\)/);
+    }
+  });
+
+  it('no escuro o fundo do aviso não é o bege claro', () => {
+    css = `${escuro}\n${claro}`;
+    expect(luminancia(token('aviso-fundo'))).toBeLessThan(0.1);
   });
 });

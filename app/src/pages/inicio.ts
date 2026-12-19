@@ -21,43 +21,51 @@ import {
 export const paginaInicio: FabricaPagina = async (ctx) => {
   const familia = await ctx.repo.familia();
   if (!familia) {
+    // Layout A (#4, prototipos/design/inicio-layout-a.html): a ordem do DOM é a da leitura e a do foco.
+    // O <h1> e o h2 "Como funciona" não mudam de nome: vários testes e o leitor de tela dependem deles.
     return {
-      titulo: 'Bem-vindo',
+      titulo: 'Jornada para educar em casa',
       conteudo: html`<section class="cartao boas-vindas">
-        ${figuraGravura('girassol')}
-        <h1>Bem-vindo ao Semear</h1>
-        <p>
-          Organize a jornada de aprendizado dos seus filhos por domínios e gere, antes de cada
-          sessão, um pacote pronto para imprimir ou abrir no tablet. <b>A criança não usa o app</b>:
-          só você.
-        </p>
-        <p class="nota">Seus dados ficam guardados só neste aparelho.</p>
-        <div class="acoes">
-          <a class="botao primario grande" href="#/familia">Cadastrar a família</a>
-        </div>
-      </section>
-      <section class="cartao como-funciona" aria-labelledby="como-funciona">
-        <h2 id="como-funciona">Como funciona</h2>
-        <ol>
-          <li><b>Cadastre</b> a família e as crianças (de 2 a 8 anos).</li>
-          <li>
-            <b>Posicione</b> cada criança na jornada: em cada linha, toque no marco em que ela está.
-          </li>
-          <li>
-            <b>Imprima a sessão</b>: roteiro para você, folhas para a criança e uma ficha de
-            registro. Também abre no tablet, sem internet.
-          </li>
-        </ol>
-        <p>
-          Escolha a pedagogia da sua família: Montessori, Waldorf, Clássica, Religiosa ou Charlotte
-          Mason. <a href="#/guia">Conheça as vertentes</a>.
-        </p>
-        <p class="nota">
-          Privacidade: os dados das crianças ficam só neste aparelho, e o app não usa anúncios nem
-          análise de uso. <a href="#/privacidade">Leia a política de privacidade</a> e os
-          <a href="#/termos">Termos de uso</a>.
-        </p>
-      </section>`,
+          ${figuraGravura('girassol')}
+          <h1>Bem-vindo ao Semear</h1>
+          <p class="proposta">
+            Semear: prepara educadores para estarem presentes e ativos no desenvolvimento de seus
+            filhos, por meio de atividades pensadas por curadores e pedagogos especializados.
+          </p>
+          <div class="chamada">
+            <a class="botao primario grande" href="#/familia">Cadastrar a família</a>
+            <p class="nota gratuito">
+              Gratuito por ora, sem conta. <a class="link-alvo" href="#/termos">Termos de uso</a>
+            </p>
+          </div>
+          <div class="aviso-telas" role="note">
+            ${icone('leaf', { tamanho: 'g' })}
+            <span>Nenhuma atividade do Semear exige que a criança acesse telas.</span>
+          </div>
+        </section>
+        <section class="cartao como-funciona" aria-labelledby="como-funciona">
+          <h2 id="como-funciona">Como funciona</h2>
+          <ol class="passos">
+            <li>Cadastre a família e as crianças (de 2 a 8 anos)</li>
+            <li>Posicione cada criança na jornada</li>
+            <li>Comece a atividade</li>
+          </ol>
+          <p>Escolha a pedagogia da sua família:</p>
+          <ul class="vertentes">
+            <li>Montessori</li>
+            <li>Waldorf</li>
+            <li>Clássica</li>
+            <li>Religiosa</li>
+            <li>Charlotte Mason</li>
+          </ul>
+          <a class="link-alvo" href="#/guia">Conheça as vertentes</a>
+        </section>
+        <p class="nota rodape-inicio">
+          Seus dados ficam só neste aparelho; sem anúncios nem análise de uso.
+          <a class="link-alvo" href="#/privacidade">Política de privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a class="link-alvo" href="#/termos">Termos de uso</a>
+        </p>`,
     };
   }
 
@@ -159,6 +167,8 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
                 </ul>
               </div>`
         : '';
+      // Uma ação principal (e "Mudar") em destaque; as demais são links sempre visíveis, sem esconder nada
+      // atrás de "Mais" (cada um com alvo de toque). Os rótulos acessíveis seguem os de antes.
       const blocoAcoes = html`
         <div class="acoes">
           ${
@@ -184,19 +194,21 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
                   >Preparar sessão</a
                 >`
           }
+        </div>
+        <div class="acoes-sec">
           <a
-            class="botao"
+            class="link-alvo"
             href="#/sessao/registrar?crianca=${c.id}"
             aria-label="Registrar sessão de ${c.nome}"
             >Registrar sessão</a
           >
-          <a class="botao" href="#/semana/${c.id}" aria-label="Planejar semana de ${c.nome}"
+          <a class="link-alvo" href="#/semana/${c.id}" aria-label="Planejar semana de ${c.nome}"
             >Planejar semana</a
           >
           <a
-            class="botao"
+            class="link-alvo"
             href="#/jornada/${c.id}"
-            aria-label="${posicionada ? 'Ver jornada' : 'Posicionar'} de ${c.nome}"
+            aria-label="${posicionada ? `Ver jornada de ${c.nome}` : `Posicionar ${c.nome} na jornada`}"
             >${posicionada ? 'Ver jornada' : 'Posicionar'}</a
           >
         </div>
@@ -207,15 +219,18 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
         <header>
           <h2>${c.id === padrao?.id ? `Hoje com ${c.nome}` : c.nome}</h2>
           <span class="nota">${anos(idade)}</span>
-          <a class="link-discreto" href="#/crianca/${c.id}" aria-label="Editar ${c.nome}">editar</a>
+          <a class="link-alvo editar" href="#/crianca/${c.id}" aria-label="Editar ${c.nome}">Editar</a>
         </header>
         ${
           paraRessondar.length > 0
-            ? html`<p class="alerta" role="note">
-                ${paraRessondar.length === 1 ? '1 linha' : `${paraRessondar.length} linhas`} de
-                ${c.nome} pedem uma ressondagem.
-                <a href="#/sondagem/${c.id}?ressondagem=1">Fazer a ressondagem</a>
-              </p>`
+            ? html`<div class="alerta linha" role="note">
+                ${icone('arrows-clockwise')}
+                <p>
+                  ${paraRessondar.length === 1 ? '1 linha' : `${paraRessondar.length} linhas`} de
+                  ${c.nome} pedem uma ressondagem.
+                </p>
+                <a class="link-alvo" href="#/sondagem/${c.id}?ressondagem=1">Fazer a ressondagem</a>
+              </div>`
             : ''
         }
         ${ehHoje ? blocoSugestao : ''}
@@ -232,24 +247,27 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
       <h1>${familiaSemNome(familia) ? 'Olá!' : `Olá, ${familia.educador}!`}</h1>
       ${
         familiaSemNome(familia)
-          ? html`<p class="alerta" id="pendencia-nome" role="note">
-              <b>Complete o nome da família.</b> <a href="#/familia">Completar agora</a>
-            </p>`
+          ? html`<div class="alerta linha" id="pendencia-nome" role="note">
+              ${icone('note-pencil')}
+              <p><b>Complete o nome da família.</b></p>
+              <a class="link-alvo" href="#/familia">Completar agora</a>
+            </div>`
           : ''
       }
       ${
         precisaBackup
-          ? html`<div class="alerta">
+          ? html`<div class="alerta linha" role="note">
               ${icone('floppy-disk')}
-              ${
-                ultimoBackup
-                  ? `Seu último backup foi em ${dataCurta(ultimoBackup)}.`
-                  : 'Você ainda não fez nenhum backup.'
-              }
-              Os dados ficam só neste aparelho. <a href="#/config">Fazer backup agora</a>
+              <p>
+                ${ultimoBackup ? `Seu último backup foi em ${dataCurta(ultimoBackup)}. ` : ''}Que tal
+                guardar uma cópia? Os dados ficam só neste aparelho.
+              </p>
+              <a class="link-alvo" href="#/config">Guardar cópia agora</a>
             </div>`
           : ''
       }
+      <div class="inicio-familia">
+      <div class="inicio-principal">
       ${
         criancas.length === 0
           ? html`<section class="cartao vazio-criancas">
@@ -260,14 +278,15 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
             </section>`
           : html`<div class="grade-cartoes">${cartoes}</div>`
       }
-      <div class="acoes" id="atalhos-inicio">
+      <div class="atalhos" id="atalhos-inicio">
         <a class="botao" href="#/crianca/nova">+ Adicionar criança</a>
         <a class="botao" href="#/biblioteca">${icone('books')} Biblioteca</a>
         <a class="botao" href="#/acervo">${icone('gift')} Acervo gratuito</a>
         <a class="botao" href="#/guia">${icone('compass')} Guia das vertentes</a>
       </div>
-
-      <h2>Últimas sessões</h2>
+      </div>
+      <section class="ultimas-sessoes" aria-labelledby="ultimas-sessoes">
+      <h2 id="ultimas-sessoes">Últimas sessões</h2>
       ${
         sessoes.length
           ? html`<ul class="lista-sessoes">
@@ -288,6 +307,8 @@ export const paginaInicio: FabricaPagina = async (ctx) => {
             <p><a class="link-discreto" href="#/sessoes">Ver todas as sessões</a></p>`
           : html`<p class="nota">Nenhuma sessão ainda. Prepare a primeira!</p>`
       }
+      </section>
+      </div>
     `,
     montar(raiz) {
       const botao = raiz.querySelector<HTMLButtonElement>('#preparar-hoje');
