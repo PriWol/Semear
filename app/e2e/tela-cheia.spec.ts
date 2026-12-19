@@ -118,8 +118,21 @@ test('sessão: o painel abre, imprime, fica isolado do app e fecha por Esc e pel
     expect(caixa!.width).toBeGreaterThanOrEqual(44);
   }
 
-  // Esc fecha e o foco volta ao botão que abriu.
+  // Esc com o foco na barra do painel (caminho nativo do <dialog>) fecha e devolve o foco ao botão que abriu.
+  // Não usamos `keyboard.press` com o foco dentro do iframe: o pacote avisa o app, que remove o iframe
+  // enquanto o Playwright ainda espera o ack do input naquele frame, e o `press` podia pendurar (#218).
+  await painel.getByRole('button', { name: 'Imprimir', exact: true }).focus();
   await page.keyboard.press('Escape');
+  await expect(page.locator('dialog.painel-pacote')).toHaveCount(0);
+  await expect(abrir).toBeFocused();
+
+  // Esc dentro do pacote: o pacote manda `semear:fechar` e o app fecha o painel (mesmo contrato, sem input real).
+  await abrir.click();
+  await expect(page.getByRole('dialog', { name: /Sessão/ })).toBeVisible();
+  const { frame: frame2 } = await espiarImpressao(page);
+  await frame2.evaluate(() =>
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })),
+  );
   await expect(page.locator('dialog.painel-pacote')).toHaveCount(0);
   await expect(abrir).toBeFocused();
 

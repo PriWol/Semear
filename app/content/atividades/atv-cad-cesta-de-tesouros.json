@@ -69,6 +69,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Esconda um objeto num pano (“o que será?”) e deixe que a criança tateie e adivinhe."
+  },
   "materiais": [
     {
       "item": "Uma cesta e 5 objetos de casa, sem peças pequenas (colher de pau, tigela, escova de cabelo, pano macio, pedra lisa maior que o punho da criança)",

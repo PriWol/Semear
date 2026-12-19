@@ -1,0 +1,78 @@
+{
+  "id": "atv-ma-tabuada-de-grupos",
+  "titulo": "Tabuada de grupos: 2, 5 e 10",
+  "marcos": ["MA.OPE.09", "MA.OPE.07"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason"],
+  "idade": [7, 9],
+  "duracaoMin": 25,
+  "preparoMin": 8,
+  "cuidados": "Use só objetos grandes e seguros (palitos de picolé, pratos de papel, feijões só com a criança maior de 5 anos e à vista, guardados depois).",
+  "objetivo": "A criança **escreve a soma de grupos iguais** e usa as tabuadas do 2, 5 e 10.",
+  "passos": [
+    {
+      "titulo": "Grupos de verdade",
+      "minutos": 7,
+      "texto": "Ponha 3 pratos de papel e 4 palitos em cada. Pergunte *“quantos palitos ao todo?”*. Escreva 4 + 4 + 4 e só depois 3 × 4."
+    },
+    {
+      "titulo": "Contar em saltos",
+      "minutos": 8,
+      "texto": "Contem de 2 em 2 os sapatos da família, de 5 em 5 os dedos de uma mão de cada pessoa e de 10 em 10 com moedas de brinquedo. Anote as sequências."
+    },
+    {
+      "titulo": "Problemas",
+      "minutos": 8,
+      "texto": "Proponha problemas simples: *“5 amigos, 2 biscoitos cada, quantos biscoitos?”*. A criança desenha, soma e escreve a multiplicação."
+    },
+    {
+      "titulo": "Batida de ritmo",
+      "minutos": 2,
+      "texto": "Digam a tabuada do 2 com palmas, e a do 5 com pés e palmas."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "escreve uma multiplicação como soma de parcelas iguais",
+      "usa as tabuadas do 2, 5 e 10"
+    ],
+    "emDesenvolvimento": ["conta de um em um mesmo com grupos", "confunde mais e vezes"]
+  },
+  "ajustes": {
+    "dificil": "Use só grupos de 2 e a contagem de 2 em 2 com objetos.",
+    "facil": "Peça tabuada do 3 ou do 4 usando as do 2 e do 5 como apoio."
+  },
+  "materiais": [
+    {
+      "item": "Pratos de papel",
+      "deCasa": true
+    },
+    {
+      "item": "Palitos de picolé",
+      "deCasa": true
+    },
+    {
+      "item": "Moedas de brinquedo",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Escreveu a soma de grupos iguais",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Usou as tabuadas do 2, 5 e 10",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Qual tabuada ficou mais fácil para a criança?",
+  "palavrasChave": ["multiplicação", "tabuada", "grupos iguais", "vezes"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

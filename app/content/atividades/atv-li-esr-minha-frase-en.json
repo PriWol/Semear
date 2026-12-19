@@ -1,0 +1,74 @@
+{
+  "id": "atv-li-esr-minha-frase-en",
+  "titulo": "Minha frase: My name is…",
+  "marcos": ["LI.ESR.03"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [8, 8],
+  "duracaoMin": 20,
+  "preparoMin": 5,
+  "cuidados": "Sem pressa e sem comparar com a escrita em português. Lápis comum e papel; se a criança cansar, pare e retome outro dia.",
+  "objetivo": "A criança completa um modelo com frases verdadeiras sobre si mesma e lê o que escreveu.",
+  "passos": [
+    {
+      "titulo": "Ler o modelo",
+      "minutos": 5,
+      "texto": "Escreva o modelo: “My name is ___.” / “I am ___ years old.” / “I like ___.”. Leiam juntos e confira que a criança entende cada frase."
+    },
+    {
+      "titulo": "Completar",
+      "minutos": 10,
+      "texto": "A criança copia o modelo e completa as lacunas com o que é verdade para ela (nome, idade, gosto). Ela pode perguntar como se escreve uma palavra; mostre-a escrita, sem ditar letra por letra."
+    },
+    {
+      "titulo": "Ler para alguém",
+      "minutos": 5,
+      "texto": "A criança lê as frases em voz alta para alguém da casa, que responde em português."
+    }
+  ],
+  "observar": {
+    "consolidado": ["Escreve 1 ou 2 frases usando o modelo", "Lê a própria frase em voz alta"],
+    "emDesenvolvimento": [
+      "Copia o modelo sem completar (volte à conversa sobre ela mesma)",
+      "Mistura palavras do português (aceite; mostre a palavra na língua da trilha)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Complete só a primeira frase, com a palavra escrita à vista.",
+    "facil": "Peça que acrescente uma frase nova sobre a família, copiando de um modelo."
+  },
+  "materiais": [
+    {
+      "item": "Folha de papel",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis",
+      "deCasa": true
+    },
+    {
+      "item": "Modelo escrito em letra grande",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Frases escritas",
+      "resposta": "_____ de 3"
+    },
+    {
+      "texto": "Leu a própria frase",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quais frases a criança escreveu sobre si mesma?",
+  "palavrasChave": ["escrita", "frase", "apresentação", "en"],
+  "idioma": "en",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

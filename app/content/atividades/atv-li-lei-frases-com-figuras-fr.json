@@ -1,0 +1,77 @@
+{
+  "id": "atv-li-lei-frases-com-figuras-fr",
+  "titulo": "Frases com figuras: Je vois un…",
+  "marcos": ["LI.LEI.02"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 8],
+  "duracaoMin": 15,
+  "preparoMin": 10,
+  "cuidados": "Sem pressa e sem comparar com a leitura ou a escrita em português. Se a criança cansar, pare e retome outro dia. Se usar tesoura para recortar os cartões, o adulto recorta ou fica junto (ponta redonda).",
+  "objetivo": "A criança lê frases curtas, com a figura ao lado, e diz em português o que elas querem dizer.",
+  "passos": [
+    {
+      "titulo": "Escrever as frases",
+      "minutos": 4,
+      "texto": "Escreva em tiras de papel, em letra grande: “Je vois un chat.”, “Je vois un chien.” e “Je vois un oiseau rouge.”. Coloque ao lado de cada tira a figura correspondente."
+    },
+    {
+      "titulo": "Ler junto e sozinha",
+      "minutos": 7,
+      "texto": "Leia a primeira frase apontando cada palavra. Na segunda, a criança lê com você. Na terceira, tenta sozinha. Se travar, leia a palavra e siga."
+    },
+    {
+      "titulo": "O que diz?",
+      "minutos": 4,
+      "texto": "A criança diz em português o que cada frase quer dizer (Eu vejo um gato.; Eu vejo um cachorro.; Eu vejo um pássaro vermelho.). Depois escolhe a frase de que mais gostou e a lê de novo."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "Lê 3 frases com apoio das figuras",
+      "Diz em português o sentido de cada frase"
+    ],
+    "emDesenvolvimento": [
+      "Lê palavra por palavra (releia em dupla)",
+      "Adivinha pela figura, sem olhar as letras (peça que aponte cada palavra)"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Leiam só uma frase, em dupla, com a figura bem à vista.",
+    "facil": "Peça que a criança escreva uma frase parecida, trocando a figura."
+  },
+  "materiais": [
+    {
+      "item": "Tiras de papel",
+      "deCasa": true
+    },
+    {
+      "item": "Figuras ou desenhos",
+      "deCasa": true
+    },
+    {
+      "item": "Lápis ou canetinha",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Frases lidas com figura",
+      "resposta": "_____ de 3"
+    },
+    {
+      "texto": "Disse o sentido em português",
+      "resposta": "☐ ainda não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quais frases a criança leu e entendeu?",
+  "palavrasChave": ["leitura", "frases", "figuras", "fr"],
+  "idioma": "fr",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

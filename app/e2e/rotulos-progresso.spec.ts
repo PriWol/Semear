@@ -16,7 +16,7 @@ test('Início: links e botões repetidos por criança dizem de quem são, sem mu
     .filter({ has: page.getByRole('heading', { name: 'Hoje com Ana', exact: true }) });
   const editar = cartao.getByRole('link', { name: 'Editar Ana', exact: true });
   await expect(editar).toBeVisible();
-  await expect(editar).toHaveText('editar');
+  await expect(editar).toHaveText('Editar');
   // A criança de hoje (D19) tem o botão grande; "Mudar" abre o formulário e diz de quem é.
   await expect(cartao.getByRole('button', { name: 'Preparar sessão de hoje' })).toBeVisible();
   await expect(
@@ -33,7 +33,7 @@ test('Início: links e botões repetidos por criança dizem de quem são, sem mu
     cartao.getByRole('link', { name: 'Planejar semana de Ana', exact: true }),
   ).toHaveText('Planejar semana');
   await expect(
-    cartao.getByRole('link', { name: /^(Ver jornada|Posicionar) de Ana$/ }),
+    cartao.getByRole('link', { name: /^(Ver jornada de Ana|Posicionar Ana na jornada)$/ }),
   ).toBeVisible();
 });
 

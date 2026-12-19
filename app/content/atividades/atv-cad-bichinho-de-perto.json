@@ -62,6 +62,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Siga uma formiga por um minuto e, depois, desenhe o bicho com giz."
+  },
   "materiais": [
     {
       "item": "Nenhum material; uma lupa de brinquedo, se quiser; um jardim, uma praça ou um vaso",

@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Siga em silêncio, só com gestos, e varie o chefe: bem devagar, bem rápido."
+  },
   "materiais": [
     {
       "item": "Um espaço livre",

@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Olhem de manhã e de noite e pergunte o que mudou no céu."
+  },
   "materiais": [
     {
       "item": "Uma janela, uma varanda ou a porta aberta",

@@ -1,0 +1,66 @@
+{
+  "id": "atv-li-historia-sem-figuras-en",
+  "titulo": "Uma história para ouvir, em inglês",
+  "marcos": ["LI.ESC.04"],
+  "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf", "Religioso"],
+  "idade": [7, 9],
+  "duracaoMin": 15,
+  "preparoMin": 5,
+  "cuidados": "Atividade só de escuta e conversa, sem riscos. O educador precisa dominar o texto; se tiver dúvida de pronúncia, procure uma gravação de falante nativo.",
+  "objetivo": "A criança **entende uma história curta sem figuras** e responde a perguntas simples.",
+  "passos": [
+    {
+      "titulo": "Ouvir",
+      "minutos": 4,
+      "texto": "Conte devagar, sem figuras: “A small dog is hungry. He goes to the kitchen. He sees a bone. He eats it and sleeps.” Use gestos só no primeiro momento."
+    },
+    {
+      "titulo": "Perguntas",
+      "minutos": 6,
+      "texto": "Pergunte: “Who is hungry?”, “Where does he go?”, “What does he eat?”. Aceite resposta com gesto, uma palavra ou desenho."
+    },
+    {
+      "titulo": "Outra vez",
+      "minutos": 5,
+      "texto": "Conte de novo e peça que a criança desenhe a história, ou a conte em português e depois diga uma frase em inglês."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "responde a 2 ou 3 perguntas sobre a história",
+      "mostra com gesto ou palavra que entendeu"
+    ],
+    "emDesenvolvimento": ["precisa da figura para entender", "responde só em português (esperado)"]
+  },
+  "ajustes": {
+    "dificil": "Conte com figuras ou gestos e faça só uma pergunta.",
+    "facil": "Aumente a história para 6 frases e peça que a criança conte de volta."
+  },
+  "materiais": [
+    {
+      "item": "Papel e lápis para desenhar",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Respondeu às perguntas",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Entendeu sem figuras",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "O que a criança entendeu sem ajuda?",
+  "palavrasChave": ["história", "escuta", "inglês"],
+  "idioma": "en",
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

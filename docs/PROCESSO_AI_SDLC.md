@@ -57,6 +57,32 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
 11. **Aprovação por comentário.** Um comentário seu que seja só "aprovada", "aprovado" ou "aprovo", em estória que está em "Aprovar
     estória", vale como `/aprovar`. Comentário com mais palavras não vale: o agente pergunta antes.
 
+12. **Delegação de mescla (05/12/2026, aprovada pela dona: "quero manter o ritmo de entrega sem depender de mim").** Para a estória que a
+    dona aprovou, o time mescla **sem esperar o OK dela** nestes dois casos, além do que já era do time (código, testes, documentação):
+    - **Conteúdo em rascunho** (`conteudo`): quando o Curador pedagógico (e o Teólogo, se for conteúdo religioso), a Segurança e a CI aprovam,
+      com os 4 revisores sem `bloqueado`. O conteúdo continua marcado como rascunho e, em saúde, com "conferência profissional pendente" (ADR 0037).
+    - **PR visual** (`ui`, telas, folhas, pacote impresso): quando o Designer e o QA aprovam, com **prints em 390, 1280 e 1920 px**, a **prévia
+      aberta** (ADR 0042) e a prova de cada critério no cartão.
+    **Como a dona confere depois:** em lote, uma vez por semana, nos cartões em "Em produção"; o time deixa em cada cartão o comentário
+    "Mesclado por delegação" com o PR, os prints e como desfazer (reverter o PR). Se a dona recusar algo, o time reverte e a estória volta
+    ao desenvolvimento.
+    **Nunca delegado, sempre com o OK da dona:** `.github/` (workflows, segredos, token), dados e backup, privacidade, CSP, dependência nova,
+    textos legais (como termos de uso), qualquer afirmação de saúde sem conferência profissional e decisão de produto (ADR de produto).
+    As regras 6 e 11 continuam valendo para todo o resto.
+
+13. **Nunca bloquear no humano (09/12/2026, princípio da dona: "never block on the human").** Nenhum agente fica parado esperando a dona.
+    - **Prepare até o portão e siga em frente.** Quando algo precisa dela, o agente leva o trabalho até o ponto em que a resposta é uma
+      palavra (PR pronto e verde, opções A/B/C com a recomendação, prints) e **passa para outra coisa** no mesmo instante. Esperar é trabalho
+      de outro cartão, nunca ociosidade.
+    - **Decisão provisória reversível (amplia a regra 10).** Pergunta sem resposta em **4 horas** ganha a decisão da recomendação, marcada
+      "DECISÃO PROVISÓRIA (reversível)", **inclusive de tela, texto e conteúdo** (a mescla segue a regra 12: Designer, QA e Curador aprovando,
+      prints e conferência da dona depois, em lote; desfazer é reverter o PR). A dona desfaz com um comentário.
+    - **Continua com a dona** (o trabalho vai até o portão, a mescla espera): `.github/`, dados e backup, privacidade, CSP, dependência nova,
+      textos legais, afirmação de saúde sem conferência profissional e ADR de decisão de produto. Esses PRs ficam prontos e verdes, e o pedido
+      sai agrupado num resumo diário, com a resposta de uma palavra.
+    - **Ferramenta quebrada nunca é motivo para parar:** falha de prévia, de revisor ou de CI vira correção imediata ou trabalho
+      alternativo; só se avisa a dona do que ela precisa fazer (e em uma linha).
+
 ## Como o cartão se move (rótulos)
 | Rótulo na estória | Coluna |
 |---|---|
@@ -102,6 +128,7 @@ produção (`quadro:feito`). Qualquer agente pode abrir `quadro:pergunta` com a 
 | `dev-senior-b` | plano técnico, ADR, revisão de PR | `app/`, ADRs |
 | `qa` | casos de teste antes, evidência por critério, roteiro de produção | `app/tests`, `app/e2e` |
 | `curador-pedagogico` | conteúdo e orientação aos pais | `app/content/` |
+| `teologo` | revisão de conteúdo religioso (tradição católica, D13); só comenta, o Curador edita | nada (só comenta) |
 | `seguranca-privacidade` | revisão com veto | nada (só comenta) |
 | `devops-release` | CI, release, rollback, workflows | `.github/`, ADRs |
 

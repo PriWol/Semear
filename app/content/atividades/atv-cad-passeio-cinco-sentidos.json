@@ -67,6 +67,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Faça o passeio com um só sentido por vez: hoje, só escutar; amanhã, só tocar."
+  },
   "materiais": [
     {
       "item": "Nenhum material; um quintal, uma praça, uma varanda ou até a janela",

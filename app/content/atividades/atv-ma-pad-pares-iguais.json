@@ -1,0 +1,69 @@
+{
+  "id": "atv-ma-pad-pares-iguais",
+  "titulo": "Pares iguais: a cesta de meias",
+  "marcos": ["MA.PAD.01"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason"],
+  "idade": [2, 4],
+  "duracaoMin": 10,
+  "preparoMin": 3,
+  "cuidados": "Use só objetos maiores que o punho da criança e sem partes soltas (meias, colheres, copos de plástico, bloquinhos grandes). Nada de botões, tampinhas ou contas, que podem ir à boca. Fique ao lado o tempo todo.",
+  "objetivo": "A criança **junta dois objetos iguais** e usa as palavras “mais” e “um”.",
+  "passos": [
+    {
+      "titulo": "Olhar a cesta",
+      "minutos": 2,
+      "texto": "Mostre uma cesta com 3 pares de meias de cores diferentes, misturados. Pegue uma e diga: *“Esta é vermelha. Cadê a outra igual?”*"
+    },
+    {
+      "titulo": "Achar o par",
+      "minutos": 5,
+      "texto": "Deixe a criança procurar a meia igual, pegar e pôr as duas lado a lado. Comemore cada par. Repita com colheres ou copos iguais."
+    },
+    {
+      "titulo": "Mais e um",
+      "minutos": 3,
+      "texto": "Ofereça *“um”* biscoito de cada vez e pergunte *“quer mais?”*. Deixe a criança dizer ou apontar."
+    }
+  ],
+  "observar": {
+    "consolidado": ["junta dois objetos iguais", "usa “mais” ou “um” em palavra ou gesto"],
+    "emDesenvolvimento": [
+      "pega qualquer objeto e para (esperado aos 2 anos)",
+      "ainda não repara se são iguais"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só dois pares, bem diferentes (vermelho e azul), e mostre o modelo ao lado.",
+    "facil": "Use quatro pares e peça que a criança diga a cor de cada par."
+  },
+  "materiais": [
+    {
+      "item": "Meias ou luvas em pares",
+      "deCasa": true
+    },
+    {
+      "item": "Duas ou três colheres e copos iguais",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Juntou pares iguais",
+      "resposta": "_____ de 3   ☐ sem ajuda   ☐ com ajuda"
+    },
+    {
+      "texto": "Disse ou apontou “mais” e “um”",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Quantos pares a criança achou sem ajuda?",
+  "palavrasChave": ["pares", "igual", "meias", "mais", "um"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

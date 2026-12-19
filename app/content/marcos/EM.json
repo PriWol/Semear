@@ -373,6 +373,54 @@
         "por": "Dona do produto",
         "em": "2026-11-21"
       }
+    },
+    {
+      "id": "EM.REG.05",
+      "linha": "EM.REG",
+      "ordem": 5,
+      "titulo": "Percebe os sinais do corpo antes de se alterar e escolhe uma estratégia",
+      "descricaoPais": "Nota o coração acelerado, o rosto quente ou as mãos apertadas e escolhe sozinha respirar, pedir um tempo ou ir beber água.",
+      "evidencias": [
+        "Diz o que sente no corpo antes de perder a calma",
+        "Escolhe uma estratégia para se acalmar, com ou sem lembrete"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["EM.REG.04", "EM.NOM.04"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Perceber o corpo **antes** de perder a calma dá tempo para escolher o que fazer. Isso é autorregulação: a criança aprende que o sentimento tem sinais e que há caminhos além de gritar ou desistir.",
+        "comoParticipar": "Fora dos momentos difíceis, desenhem juntos um “termômetro do corpo” com os sinais de cada intensidade (calmo, esquentando, muito forte) e escolham 2 ou 3 estratégias (respirar, beber água, pedir um tempo, apertar uma almofada). Quando a emoção subir, pergunte baixinho *“como está o seu termômetro?”* e deixe a criança escolher.",
+        "sinaisDeAtencao": "Aos 8 anos ainda são comuns explosões em dias de cansaço ou fome. Se as crises são muito frequentes, muito intensas ou afetam a escola e as amizades, converse com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["siegel-bryson-cerebro-crianca", "bncc"]
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
+    },
+    {
+      "id": "EM.CON.05",
+      "linha": "EM.CON",
+      "ordem": 5,
+      "titulo": "Combina e cumpre acordos em grupo e discorda sem ofender",
+      "descricaoPais": "Participa de uma conversa para combinar acordos, cumpre o que ficou combinado e diz “eu penso diferente” sem ofender.",
+      "evidencias": [
+        "Combina e cumpre acordos em grupo",
+        "Diz que discorda usando frases que não ofendem"
+      ],
+      "idadeTipica": 8,
+      "idadeIntroducao": {},
+      "preRequisitos": ["EM.CON.04"],
+      "bncc": [],
+      "orientacaoPais": {
+        "porQueImporta": "Acordos de grupo ensinam **justiça e escuta**: cada um fala, todos ouvem e a decisão vale para todos. Discordar sem ofender é uma habilidade que a criança vai usar a vida inteira, na família, na escola e com os amigos.",
+        "comoParticipar": "Marque uma “reunião da família” curta e combine um tema simples (a arrumação da sala, o uso do tempo de jogo). Cada um diz sua ideia, vocês escolhem juntos e escrevem o acordo. Ensine frases como *“eu penso diferente porque…”*. Volte ao acordo quando alguém esquecer, sem castigo.",
+        "sinaisDeAtencao": "Aos 8 anos ainda é comum se zangar quando o grupo decide contra. Se a dificuldade de lidar com discordâncias é constante, causa muita agressividade ou afasta outras crianças, converse com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
+        "referencias": ["siegel-bryson-cerebro-crianca", "bncc"]
+      },
+      "revisao": {
+        "estado": "rascunho"
+      }
     }
   ]
 }
