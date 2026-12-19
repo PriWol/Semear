@@ -1,0 +1,69 @@
+{
+  "id": "atv-em-perder-e-ganhar-com-bom-humor",
+  "titulo": "Perder, ganhar e jogar de novo",
+  "marcos": ["EM.REG.04"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 6],
+  "duracaoMin": 20,
+  "preparoMin": 2,
+  "cuidados": "Deixe a criança ganhar e perder de verdade, sem facilitar sempre. Não ria dela ao perder. Jogos de cartas ou tabuleiro sem peças pequenas se houver bebês na casa.",
+  "objetivo": "A criança **espera a vez e lida com a frustração de perder**, usando uma frase ou gesto combinado.",
+  "passos": [
+    {
+      "titulo": "Combinar a frase",
+      "minutos": 4,
+      "texto": "Antes de jogar, combinem uma frase para perder (*“foi divertido, quero jogar de novo”*) e outra para ganhar (*“bom jogo!”*) e um gesto, como um aperto de mão."
+    },
+    {
+      "titulo": "Jogar rápido",
+      "minutos": 10,
+      "texto": "Joguem 3 partidas curtas (par ou ímpar, memória, corrida de dedos). Perca ao menos uma de propósito, para mostrar como se faz, e comente: *“fiquei chateada, mas respirei”*."
+    },
+    {
+      "titulo": "Conversar no fim",
+      "minutos": 6,
+      "texto": "Pergunte *“como foi perder?”* e *“o que ajudou?”*. Reconheça o esforço, não o resultado: *“gostei de como você esperou sua vez”*."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "espera a vez sem reclamar",
+      "usa a frase combinada ao perder",
+      "quer jogar de novo"
+    ],
+    "emDesenvolvimento": [
+      "fica chateada, mas se recompõe com ajuda",
+      "desiste da partida ao perder"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Faça uma só partida, bem curta, e relembre a frase antes de ela perder.",
+    "facil": "Proponha um jogo mais longo e peça que a criança lembre o grupo da frase combinada."
+  },
+  "materiais": [
+    {
+      "item": "Um jogo de casa (cartas, dados ou jogo da memória)",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Esperou a vez",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Usou a frase ou o gesto ao perder",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "O que a criança fez quando perdeu?",
+  "palavrasChave": ["perder", "frustração", "jogo", "esperar a vez"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

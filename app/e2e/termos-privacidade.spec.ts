@@ -80,9 +80,11 @@ test('a boas-vindas tem os links de política de privacidade e de termos de uso'
   page,
 }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Termos de uso' }).click();
+  // "Termos de uso" aparece também no aviso "Gratuito por ora" (#4): aqui vale o do fim da página.
+  const fim = page.locator('.rodape-inicio');
+  await fim.getByRole('link', { name: 'Termos de uso' }).click();
   await expect(page.getByRole('heading', { name: 'Termos de uso', level: 1 })).toBeVisible();
   await page.goBack();
-  await page.getByRole('link', { name: /política de privacidade/ }).click();
+  await fim.getByRole('link', { name: /política de privacidade/i }).click();
   await expect(page.getByRole('heading', { name: 'Política de privacidade' })).toBeVisible();
 });

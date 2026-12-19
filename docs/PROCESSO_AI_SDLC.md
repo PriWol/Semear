@@ -70,6 +70,19 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
     textos legais (como termos de uso), qualquer afirmação de saúde sem conferência profissional e decisão de produto (ADR de produto).
     As regras 6 e 11 continuam valendo para todo o resto.
 
+13. **Nunca bloquear no humano (09/12/2026, princípio da dona: "never block on the human").** Nenhum agente fica parado esperando a dona.
+    - **Prepare até o portão e siga em frente.** Quando algo precisa dela, o agente leva o trabalho até o ponto em que a resposta é uma
+      palavra (PR pronto e verde, opções A/B/C com a recomendação, prints) e **passa para outra coisa** no mesmo instante. Esperar é trabalho
+      de outro cartão, nunca ociosidade.
+    - **Decisão provisória reversível (amplia a regra 10).** Pergunta sem resposta em **4 horas** ganha a decisão da recomendação, marcada
+      "DECISÃO PROVISÓRIA (reversível)", **inclusive de tela, texto e conteúdo** (a mescla segue a regra 12: Designer, QA e Curador aprovando,
+      prints e conferência da dona depois, em lote; desfazer é reverter o PR). A dona desfaz com um comentário.
+    - **Continua com a dona** (o trabalho vai até o portão, a mescla espera): `.github/`, dados e backup, privacidade, CSP, dependência nova,
+      textos legais, afirmação de saúde sem conferência profissional e ADR de decisão de produto. Esses PRs ficam prontos e verdes, e o pedido
+      sai agrupado num resumo diário, com a resposta de uma palavra.
+    - **Ferramenta quebrada nunca é motivo para parar:** falha de prévia, de revisor ou de CI vira correção imediata ou trabalho
+      alternativo; só se avisa a dona do que ela precisa fazer (e em uma linha).
+
 ## Como o cartão se move (rótulos)
 | Rótulo na estória | Coluna |
 |---|---|

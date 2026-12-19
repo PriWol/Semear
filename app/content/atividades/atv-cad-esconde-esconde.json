@@ -64,6 +64,9 @@
     ],
     "emDesenvolvimento": ["Quis só olhar ou parou logo: tudo bem, guarde para outro dia"]
   },
+  "ajustes": {
+    "facil": "Esconda-se e faça um som, para a criança procurar com os ouvidos."
+  },
   "materiais": [
     {
       "item": "Uma casa ou um quarto com cantinhos seguros (cortina, atrás da porta, embaixo da mesa)",
