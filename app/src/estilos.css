@@ -711,7 +711,8 @@ label.opcao input {
 }
 .atalhos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--s-largura-filtro-min), 1fr));
+  /* min(100%, …): com texto a 200% a coluna mínima (em rem) passaria da tela (TEL-5, #143). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--s-largura-filtro-min)), 1fr));
   gap: var(--s-espaco-2);
   margin: var(--s-espaco-4) 0;
 }
