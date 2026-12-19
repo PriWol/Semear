@@ -48,6 +48,13 @@ export const textoProgresso = (consolidados: number, total: number): string =>
     ? `${consolidados} de 1 marco consolidado`
     : `${consolidados} de ${total} marcos consolidados`;
 
+/**
+ * "Linguagem: 3 de 8 marcos consolidados": o nome acessível do resumo de uma linha recolhida na jornada (#143). O
+ * texto visível traz só o progresso (o nome já é o título logo acima), e o nome acessível junta os dois.
+ */
+export const textoResumoLinha = (nome: string, consolidados: number, total: number): string =>
+  `${nome}: ${textoProgresso(consolidados, total)}`;
+
 /** Ícones de linha fina (ADR 0034); o "não observado" é um círculo de texto, não um emoji. */
 export const ICONE_ESTADO: Record<EstadoMarco, HtmlSeguro | string> = {
   'nao-observado': '○',

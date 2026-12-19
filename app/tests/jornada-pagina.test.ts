@@ -27,7 +27,7 @@ beforeEach(async () => {
 const renderizar = async (ctx = contexto(), params: Record<string, string> = {}) =>
   (await paginaJornada(ctx, { id: 'c1', ...params })).conteudo.valor;
 
-const detalhes = (html: string) => [...html.matchAll(/<details class="linha-detalhes"[^>]*>/g)];
+const detalhes = (html: string) => [...html.matchAll(/<details\s+class="linha-detalhes"[^>]*>/g)];
 
 describe('jornada: só a linha ativa vem aberta', () => {
   it('com uma só linha com marcos, ela vem aberta e há exatamente uma aberta', async () => {

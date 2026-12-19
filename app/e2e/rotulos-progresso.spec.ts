@@ -54,7 +54,7 @@ test('Jornada: progresso por extenso e legenda dos três ícones de estado', asy
   await page.goto('./#/jornada/exemplo-ana');
   await expect(page.getByRole('heading', { name: /Jornada de Ana/ })).toBeVisible();
 
-  await expect(page.locator('.linha header .nota').first()).toHaveText(
+  await expect(page.locator('.linha .resumo-linha').first()).toHaveText(
     /^\d+ de \d+ marcos consolidados$/,
   );
   const legenda = page.getByRole('list', { name: 'Legenda dos estados' });
