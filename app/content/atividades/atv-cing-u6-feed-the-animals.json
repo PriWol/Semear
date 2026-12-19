@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Cuidar dos bichos de brinquedo é uma brincadeira de faz de conta que dá à criança o papel de quem cuida, e é nela que as palavras de comida e de “hungry/full” aparecem em situação real. Dar de comer ao boneco antes de a criança comer ajuda a recusa na mesa. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Cuidar dos bichos de brinquedo é uma brincadeira de faz de conta que dá à criança o papel de quem cuida, e é nela que as palavras de comida e de “hungry/full” aparecem em situação real. Dar de comer ao boneco antes de a criança comer ajuda a recusa na mesa. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

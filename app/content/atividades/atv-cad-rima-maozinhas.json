@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 4],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Cócegas e toques só se a criança gostar e por pouco tempo; pare se a criança se afastar. Mãos limpas e sem anéis ou pulseiras soltas. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Cócegas e toques só se a criança gostar e por pouco tempo; pare se a criança se afastar. Mãos limpas e sem anéis ou pulseiras soltas. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["dedos", "mindinho", "parlenda", "rima"],
   "objetivo": "A criança brinca com jogos de dedos e de rosto, com rima, ritmo e toque, ouvindo sempre a mesma sequência de sons.",
   "passos": [
@@ -64,7 +64,10 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   },
   "ajustes": {
     "dificil": "Para a criança menor: só você faz o gesto na mãozinha da criança, sempre com a mesma sequência de sons.",

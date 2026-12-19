@@ -60,7 +60,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Soprar devagar é o jeito mais simples de baixar o ritmo do corpo. Faça com calma, no momento fixo de inglês: assim, quando a raiva vier, bastará dizer “let's smell the flower” e a criança já conhecerá o caminho. Não force: se a criança recusar, respire você e deixe que a criança olhe. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Soprar devagar é o jeito mais simples de baixar o ritmo do corpo. Faça com calma, no momento fixo de inglês: assim, quando a raiva vier, bastará dizer “let's smell the flower” e a criança já conhecerá o caminho. Não force: se a criança recusar, respire você e deixe que a criança olhe. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -85,6 +85,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

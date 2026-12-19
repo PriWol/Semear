@@ -43,7 +43,7 @@ Marcos, atividades e livros aceitam o campo opcional `revisao` (#77):
   `estado`: `pendente` ou `conferida` (fora disso é erro); `conferida` exige `por` e `em` (AAAA-MM-DD). Sem o campo, a tela
   não mostra aviso de conferência. Com `pendente`, a tela mostra **um selo por tela** ("Orientação em conferência por
   profissional de saúde. Não substitui o pediatra."), que some quando vira `conferida`. **Não escreva a frase de conferência
-  no texto** (`tests/estilo-conteudo.test.ts`); "não substitui o pediatra" e os cuidados concretos de segurança continuam
+  no texto** (nem "sem conferência", "conferência … pendente" ou "ainda não foram conferidas") (`tests/estilo-conteudo.test.ts`); "não substitui o pediatra" e os cuidados concretos de segurança continuam
   nos textos que precisam deles. `node scripts/migrar-conferencia.mjs` lista o que ainda traz a frase.
 
 - Atividade aprovada que cita marco ainda em `rascunho` é válida, mas o app ignora esse marco em todo lugar

@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Espaço livre de quinas e degraus; chão firme e sem escorregar (cuidado com meias). Fique junto. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Espaço livre de quinas e degraus; chão firme e sem escorregar (cuidado com meias). Fique junto. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["estátua", "dança", "música", "parar"],
   "objetivo": "A criança dança e para de repente, como estátua, segurando o impulso quando a música para.",
   "passos": [
@@ -92,6 +92,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

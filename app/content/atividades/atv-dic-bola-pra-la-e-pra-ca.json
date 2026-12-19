@@ -6,7 +6,7 @@
   "idade": [2, 4],
   "duracaoMin": 10,
   "preparoMin": 2,
-  "cuidados": "Use bola macia e leve. Brinque em local plano, longe de escadas, ruas, vidros e móveis. Fique junto e evite pisos escorregadios. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Use bola macia e leve. Brinque em local plano, longe de escadas, ruas, vidros e móveis. Fique junto e evite pisos escorregadios. Não substitui o pediatra.",
   "objetivo": "A criança chuta uma bola sem se apoiar e joga a bola com o braço levantado, em dois jogos curtos.",
   "passos": [
     {
@@ -67,6 +67,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

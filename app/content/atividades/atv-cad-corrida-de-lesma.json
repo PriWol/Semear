@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Piso seco e livre de obstáculos, sem escorregar (cuidado com meias); em quintal, sem degraus nem poças fundas. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Piso seco e livre de obstáculos, sem escorregar (cuidado com meias); em quintal, sem degraus nem poças fundas. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["lesma", "devagar", "corrida", "autocontrole"],
   "objetivo": "A criança vence a corrida de quem for mais devagar e treina o autocontrole sem perceber.",
   "passos": [
@@ -93,6 +93,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

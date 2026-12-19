@@ -6,7 +6,7 @@
   "idade": [2, 4],
   "duracaoMin": 8,
   "preparoMin": 2,
-  "cuidados": "Use livro de papel grosso ou cartões grandes, sem peças soltas, e fique junto o tempo todo. Nada de cartões pequenos que caibam na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Use livro de papel grosso ou cartões grandes, sem peças soltas, e fique junto o tempo todo. Nada de cartões pequenos que caibam na boca. Não substitui o pediatra.",
   "objetivo": "A criança aponta figuras que você nomeia (“cadê o cachorro?”) e depois mostra quem faz uma ação (“quem mia?”, “quem late?”).",
   "passos": [
     {
@@ -66,6 +66,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

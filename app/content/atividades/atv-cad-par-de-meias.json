@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Meias limpas e sem enfeites ou botões que se soltem; cesto raso e estável. Fique junto: nada de meias na boca ou enroladas perto do pescoço. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Meias limpas e sem enfeites ou botões que se soltem; cesto raso e estável. Fique junto: nada de meias na boca ou enroladas perto do pescoço. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["meias", "pares", "igual", "diferente", "classificar"],
   "objetivo": "A criança procura a meia igual entre meias misturadas, junta o par e diz “igual” ou “diferente”.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

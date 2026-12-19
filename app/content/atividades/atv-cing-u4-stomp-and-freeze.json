@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Parar de repente no meio do movimento é um exercício de controle do impulso, e uma brincadeira de Resposta Física Total: “stomp”, “freeze” e “go” são comandos que a criança entende pelo corpo. Deixar que a criança dê o comando ajuda quem gosta de mandar. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Parar de repente no meio do movimento é um exercício de controle do impulso, e uma brincadeira de Resposta Física Total: “stomp”, “freeze” e “go” são comandos que a criança entende pelo corpo. Deixar que a criança dê o comando ajuda quem gosta de mandar. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

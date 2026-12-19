@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Chão firme e sem escorregar; em poça de verdade, só se a água estiver limpa e você vir o fundo. Com água por perto, nunca deixe a criança com água sem um adulto ao lado, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Chão firme e sem escorregar; em poça de verdade, só se a água estiver limpa e você vir o fundo. Com água por perto, nunca deixe a criança com água sem um adulto ao lado, nem por um instante, mesmo rasa. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["poça", "pular", "chuva", "equilíbrio", "movimento"],
   "objetivo": "A criança pula com os dois pés juntos, depressa e devagar, numa poça ou num tapete que faz de poça, ao comando da voz.",
   "passos": [
@@ -92,6 +92,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

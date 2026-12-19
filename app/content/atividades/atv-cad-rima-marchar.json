@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Chão firme e sem escorregar. Na roda, gire devagar e nunca puxe nem erga a criança pelos braços. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Chão firme e sem escorregar. Na roda, gire devagar e nunca puxe nem erga a criança pelos braços. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["marcha", "ciranda", "roda", "estátua"],
   "objetivo": "A criança marcha e roda de mãos dadas, com pulso marcado, e aprende a parar quando a música para.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "A mesma sequência de palavras, todos os dias, no mesmo momento, é o que a abordagem de língua por hora e lugar pede, e o aviso de antecedência reduz as brigas na troca de atividade, que é um ponto difícil na fase do “não”. Lavar as mãos juntos é também uma tarefa de vida prática (Montessori). Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "A mesma sequência de palavras, todos os dias, no mesmo momento, é o que a abordagem de língua por hora e lugar pede, e o aviso de antecedência reduz as brigas na troca de atividade, que é um ponto difícil na fase do “não”. Lavar as mãos juntos é também uma tarefa de vida prática (Montessori). Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -82,6 +82,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

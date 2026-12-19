@@ -6,7 +6,7 @@
   "idade": [3, 5],
   "duracaoMin": 8,
   "preparoMin": 2,
-  "cuidados": "É só conversa: nunca deixe a criança com fome, frio ou sono de verdade só para a brincadeira. Fique junto. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "É só conversa: nunca deixe a criança com fome, frio ou sono de verdade só para a brincadeira. Fique junto. Não substitui o pediatra.",
   "objetivo": "A criança conversa sobre fome, frio e cansaço e conta o que faz em cada caso, em uma brincadeira com um bichinho de pelúcia.",
   "passos": [
     {
@@ -70,6 +70,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

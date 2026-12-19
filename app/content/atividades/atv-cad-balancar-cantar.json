@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Segure a criança firme no colo e balance devagar, sem sacudir; se usar cadeira de balanço, a cadeira precisa ser estável e longe de quinas e de móveis. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Segure a criança firme no colo e balance devagar, sem sacudir; se usar cadeira de balanço, a cadeira precisa ser estável e longe de quinas e de móveis. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["balançar", "colo", "ninar", "cantiga", "calma"],
   "objetivo": "A criança se acalma ao ser balançada devagar no colo ao som de uma cantiga baixinha, até o corpo amolecer.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

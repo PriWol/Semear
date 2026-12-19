@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Dar um nome ao que se vê, com o dedo apontando, é o que a entrada compreensível pede: a palavra vem com o objeto. “Up” e “down” são palavras de direção que o corpo entende, e olhar para cima e para baixo é um jeito de parar e olhar (Charlotte Mason). Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Dar um nome ao que se vê, com o dedo apontando, é o que a entrada compreensível pede: a palavra vem com o objeto. “Up” e “down” são palavras de direção que o corpo entende, e olhar para cima e para baixo é um jeito de parar e olhar (Charlotte Mason). Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -30,7 +30,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "As rimas da coleção dão, em inglês, as frases da fase do “não”: “I can do it” (eu faço) e “soft hands” (mãos delicadas). Cantá-las nos momentos calmos faz delas um recurso para a hora difícil. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "As rimas da coleção dão, em inglês, as frases da fase do “não”: “I can do it” (eu faço) e “soft hands” (mãos delicadas). Cantá-las nos momentos calmos faz delas um recurso para a hora difícil. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -53,6 +53,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

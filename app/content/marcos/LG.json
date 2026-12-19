@@ -271,7 +271,7 @@
       "orientacaoPais": {
         "porQueImporta": "Reconhecer uma rima é uma coisa; **criar** uma é outra, mais difícil: a criança precisa guardar o final da palavra na cabeça, comparar com o que conhece e produzir algo novo. Rimar mostra que a criança já trata o som da palavra como algo que dá para mexer, o que sustenta os próximos passos (sílabas e sons).",
         "comoParticipar": "Brinque de “rima maluca”: você diz uma palavra (PÃO) e a criança responde com qualquer palavra que termine igual, **mesmo inventada** (“pão, mão, tão, fão!”). Palavra inventada vale: o que conta é o som. Façam quadrinhas bobas juntos (“O gato comeu o…” “prato!”). Sem notas, sem corrigir: se a criança errar, repita as duas palavras devagar e siga a brincadeira.",
-        "sinaisDeAtencao": "Muitas crianças só rimam sem ajuda depois dos 5 anos, e dizer a mesma palavra ou uma que *começa* igual (PÃO–PATO) é um passo comum no caminho. Se aos 6 anos a criança ainda não consegue inventar nenhuma rima, mesmo depois de muito jogo com versos e cantigas, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico; conferência por profissional pendente.",
+        "sinaisDeAtencao": "Muitas crianças só rimam sem ajuda depois dos 5 anos, e dizer a mesma palavra ou uma que *começa* igual (PÃO–PATO) é um passo comum no caminho. Se aos 6 anos a criança ainda não consegue inventar nenhuma rima, mesmo depois de muito jogo com versos e cantigas, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["morais-consciencia-fonologica", "nelp-alfabetizacao-inicial", "bncc"],
         "porVertente": {
           "Montessori": {
@@ -295,7 +295,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -317,7 +320,7 @@
       "orientacaoPais": {
         "porQueImporta": "Depois de perceber o **começo** da palavra (sílaba inicial), a criança aprende a olhar também para o **fim**. Isso liga a rima à análise da palavra: GATO e PATO rimam porque terminam com o mesmo pedaço. Comparar começo, meio e fim das palavras é uma habilidade que a BNCC descreve para o início da alfabetização.",
         "comoParticipar": "Jogue “termina igual?”: mostre três figuras (GATO, PATO, BOLA) e pergunte qual termina diferente. Fale devagar, alongando o final (“gaaa-TO, paaa-TO”). Depois inverta e deixe que a criança proponha o trio. Use nomes da família e objetos da casa; poucos desafios por vez, com ar de brincadeira.",
-        "sinaisDeAtencao": "Este é um marco intermediário: é comum a criança confundir final com começo, por hábito de olhar só para o início. Se aos 7 anos a criança ainda não percebe que palavras que rimam terminam igual, apesar de jogos repetidos, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico; conferência por profissional pendente.",
+        "sinaisDeAtencao": "Este é um marco intermediário: é comum a criança confundir final com começo, por hábito de olhar só para o início. Se aos 7 anos a criança ainda não percebe que palavras que rimam terminam igual, apesar de jogos repetidos, vale conversar com o pediatra ou com quem acompanha a criança. Isto é uma orientação, não um diagnóstico.",
         "referencias": ["morais-consciencia-fonologica", "soares-alfabetizacao-metodos", "bncc"],
         "porVertente": {
           "Montessori": {
@@ -337,7 +340,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {
@@ -356,7 +362,7 @@
       "orientacaoPais": {
         "porQueImporta": "Juntar sons soltos (/s/ /o/ /l/ → SOL) é o caminho inverso de separar a palavra, e é exatamente o que a criança faz ao **ler** uma palavra nova: transformar letras em sons e os sons em palavra. Por isso costuma ser um pouco mais fácil que separar sons e vem junto com a leitura inicial.",
         "comoParticipar": "Seja o “robô que fala devagar”: diga os sons separados, com uma pausa pequena (/m/ … /a/ … /r/) e deixe a criança descobrir a palavra (MAR). Comece por palavras de 2 ou 3 sons e com sons que dá para alongar (/s/, /f/, /m/). Fale o **som**, não o nome da letra. Inverta o jogo: a criança vira o robô e você adivinha.",
-        "sinaisDeAtencao": "Muitas crianças só juntam sons com segurança entre 6 e 7 anos, junto com o aprendizado das letras. Se, depois de um ano de ensino sistemático, a criança ainda não consegue juntar os sons de palavras curtas, converse com o pediatra ou com quem acompanha a criança e, se fizer sentido, com uma fonoaudióloga. Isto é uma orientação, não um diagnóstico; conferência por profissional pendente.",
+        "sinaisDeAtencao": "Muitas crianças só juntam sons com segurança entre 6 e 7 anos, junto com o aprendizado das letras. Se, depois de um ano de ensino sistemático, a criança ainda não consegue juntar os sons de palavras curtas, converse com o pediatra ou com quem acompanha a criança e, se fizer sentido, com uma fonoaudióloga. Isto é uma orientação, não um diagnóstico.",
         "referencias": [
           "soares-alfabetizacao-metodos",
           "morais-consciencia-fonologica",
@@ -380,7 +386,10 @@
       "revisao": {
         "estado": "aprovado",
         "por": "Dona do produto",
-        "em": "2026-11-21"
+        "em": "2026-11-21",
+        "conferenciaProfissional": {
+          "estado": "pendente"
+        }
       }
     },
     {

@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Roda com poucas pessoas e espaço livre; lenço leve; nunca cubra o rosto da criança. Corra de mão dada, em chão firme, sem puxar a criança pelo braço. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Roda com poucas pessoas e espaço livre; lenço leve; nunca cubra o rosto da criança. Corra de mão dada, em chão firme, sem puxar a criança pelo braço. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["roda", "corre cotia", "cadê achou", "lencinho"],
   "objetivo": "A criança brinca de roda (corre, cotia) e de “cadê? achou!”, treinando a antecipação e o susto bom.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }
