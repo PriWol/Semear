@@ -2,12 +2,8 @@
 import type { Folha, ItemFigura } from '../domain/tipos';
 import { html, type HtmlSeguro } from '../ui/html';
 
-const CORES = [
-  'var(--s-principal-claro)',
-  'var(--s-destaque-claro)',
-  'var(--s-alerta-claro)',
-  'var(--s-papel)',
-];
+// Só tons que contrastam com o papel (--s-papel é o próprio fundo: o item sumiria). §5.8
+const CORES = ['var(--s-principal-claro)', 'var(--s-destaque-claro)', 'var(--s-alerta-claro)'];
 const cor = (i: number) => CORES[i % CORES.length]!;
 
 function cabecalho(): HtmlSeguro {

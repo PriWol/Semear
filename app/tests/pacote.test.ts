@@ -210,6 +210,12 @@ describe('gerarPacote: fontes, paleta e CSP (#42)', () => {
     }
   });
 
+  it('o tom de --cor nunca é a cor do próprio papel (o item sumiria)', () => {
+    for (const doc of Object.values(docs)) {
+      expect(doc).not.toMatch(/--cor:\s*var\(--s-papel\)/);
+    }
+  });
+
   it('o tom de --cor nunca é a única pista: o item tem texto ou o quadro de dez', () => {
     const doc = docs['5 anos']!;
     const itens = [...doc.matchAll(/style="--cor:[^"]*">([\s\S]{0,400})/g)];
