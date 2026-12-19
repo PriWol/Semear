@@ -44,7 +44,7 @@
       "id": "livro-arca-de-noe",
       "titulo": "A Arca de Noé",
       "autor": "Vinicius de Moraes",
-      "vertentes": ["Religioso", "Waldorf", "Clássico"],
+      "vertentes": ["Waldorf", "Clássico"],
       "marcos": ["LG.FON.01", "LG.FON.02", "MA.SEN.02"],
       "idade": [4, 8],
       "uso": "leitura-em-voz-alta",
