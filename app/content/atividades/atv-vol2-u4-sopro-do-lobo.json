@@ -13,7 +13,7 @@
   "idade": [3, 6],
   "duracaoMin": 10,
   "preparoMin": 3,
-  "cuidados": "Soprar com a boca ou com um canudo só com a criança sentada, e nunca sugar pelo canudo. Pedrinha, palitos e algodão: só com o adulto ao lado e longe da boca; para quem ainda leva tudo à boca, use objetos maiores (pena, folha grande, colher). O secador de cabelo é segurado só pelo adulto, na potência fria, longe do rosto da criança e da água.",
+  "cuidados": "Soprar com a boca ou com um canudo só com a criança sentada, e nunca sugar pelo canudo. Pedrinha, palitos e algodão são risco de engasgo para menores de 4 anos: só com o adulto ao lado, sem deixar levar à boca; para quem ainda leva tudo à boca, use objetos maiores (pena, folha grande, colher). O secador de cabelo é segurado só pelo adulto, na potência fria, longe do rosto da criança e da água.",
   "palavrasChave": ["sopro", "lobo", "prever", "testar", "três porquinhos"],
   "objetivo": "A criança adivinha, testa soprando e separa o que o sopro leva do que não sai do lugar.",
   "passos": [
@@ -74,6 +74,7 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": { "estado": "pendente" }
   }
 }

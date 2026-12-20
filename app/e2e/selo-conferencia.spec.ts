@@ -1,9 +1,10 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { semearComExemplo } from './dados-exemplo';
 
-// Selo único de conferência profissional (#147, #138 D2, ADR 0037). O conteúdo real ainda não traz o
-// campo `conferenciaProfissional` (a migração é uma leva à parte), então estes testes marcam UM item
-// como pendente NO TESTE: o script do build é reescrito em trânsito. app/content/ não muda.
+// Selo único de conferência profissional (#147, #138 D2, ADR 0037). O conteúdo real passa a trazer o
+// campo `conferenciaProfissional` aos poucos (#237, #252), então os testes não dependem dele: marcam UM
+// item como pendente, ou tiram todas as pendências, NO TESTE, reescrevendo o script do build em trânsito.
+// app/content/ não muda.
 
 const TEXTO = 'Orientação em conferência por profissional de saúde. Não substitui o pediatra.';
 const ATIVIDADE_SEM_REVISAO = 'atv-caca-silabas';
@@ -32,6 +33,17 @@ async function marcarPendentes(
           );
       if (js === antes) throw new Error(`item ${id} não encontrado no bundle`);
     }
+    await route.fulfill({ response: await route.fetch(), body: js });
+  });
+}
+
+/** Tira toda pendência do JavaScript do app, para testar o caso "sem pendência" com o conteúdo real. */
+async function semPendencias(context: BrowserContext) {
+  await context.route('**/assets/index-*.js', async (route) => {
+    const js = (await (await route.fetch()).text()).replace(
+      /conferenciaProfissional:\{estado:[`"']pendente[`"']\}/g,
+      'conferenciaProfissional:void 0',
+    );
     await route.fulfill({ response: await route.fetch(), body: js });
   });
 }
@@ -87,9 +99,8 @@ for (const largura of [320, 390]) {
   });
 }
 
-test('sem pendência não há selo na atividade nem na Biblioteca (conteúdo real, sem o campo)', async ({
-  page,
-}) => {
+test('sem pendência não há selo na atividade nem na Biblioteca', async ({ page, context }) => {
+  await semPendencias(context);
   await abrirExemplo(page);
   await page.goto(`./#/atividade/${ATIVIDADE_SEM_REVISAO}`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -101,7 +112,9 @@ test('sem pendência não há selo na atividade nem na Biblioteca (conteúdo rea
 
 test('"Para os pais" da Caderneta mantém "Não substitui o pediatra", mesmo sem pendência', async ({
   page,
+  context,
 }) => {
+  await semPendencias(context);
   await abrirExemplo(page);
   await page.goto('./#/jornada/exemplo-ana?d=DI');
   const bloco = page.locator('li.marco[data-marco="DI.CAD.01"] details.para-os-pais');
