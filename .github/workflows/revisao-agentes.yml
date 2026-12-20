@@ -85,6 +85,7 @@ jobs:
           fi
       # fixada por SHA (v1) porque recebe segredos; atualizar conscientemente
       - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+        id: claude
         with:
           restrict_untrusted_prs: ${{ steps.confianca.outputs.restringir }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -124,6 +125,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           AGENTE: ${{ matrix.agente }}
           INICIO: ${{ steps.inicio.outputs.quando }}
+          SAIDA: ${{ steps.claude.outputs.execution_file }}
         run: |
           set -euo pipefail
           mudou=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '[.[] | select(.filename == ".github/workflows/revisao-agentes.yml")] | length')
@@ -134,5 +136,12 @@ jobs:
           n=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.user.login == \"claude[bot]\" and .created_at >= \"$INICIO\" and (.body | startswith(\"Revisor $AGENTE:\")))] | length")
           if [ "$n" = "0" ]; then
             echo "::error::O revisor $AGENTE terminou sem veredito (nenhum comentário 'Revisor $AGENTE:' nesta execução)."
+            # O log da ação mostra só turnos e custo, não o que o revisor respondeu: sem isso não dá para saber por que
+            # ele parou (PR #237: 2 turnos e nenhum comentário, 3 vezes). Mostra a resposta final (só texto do modelo,
+            # sem saída de ferramentas) para a próxima falha trazer o motivo.
+            if [ -n "${SAIDA:-}" ] && [ -f "$SAIDA" ]; then
+              echo "Resposta final do revisor (não publicada no PR):"
+              jq -r '[.[] | select(.type == "result")] | last | .result // "(vazia)"' "$SAIDA" | head -c 4000 || true
+            fi
             exit 1
           fi
