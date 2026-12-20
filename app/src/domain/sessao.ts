@@ -11,6 +11,7 @@ import type {
 } from './tipos';
 import type { IndiceConteudo } from './conteudo';
 import { linhaDoMarco, marcosVisiveis, revisaVisivel } from './conteudo';
+import { atividadesFeitas } from './atividades-feitas';
 import { diasEntre } from './datas';
 import { idPista, pistasDaCrianca, posicaoParaSugestao, type Pista } from './jornada';
 import { adequacaoDeIdade, filtrarForaDaFaixa, type AdequacaoIdade } from './idade-sugestao';
@@ -123,12 +124,17 @@ export function atividadesRecentes(
   );
 }
 
+/** Peso de uma atividade que a criança ainda não fez (#240); reversível, propositalmente pequeno. */
+export const PESO_INEDITA = 2;
+
 /** Pontuação da atividade (§5.6, passo 3). Exportada para os testes e para a tela explicar a escolha. */
 export function pontuar(
   atividade: Atividade,
   familia: Familia,
   idade: number,
   recentes: Set<string>,
+  /** ids que a criança já fez (#240); omitido = sem esse peso */
+  feitas?: Set<string>,
 ): { pontos: number; motivos: string[]; notas: string[] } {
   let pontos = 0;
   const motivos: string[] = [];
@@ -148,6 +154,11 @@ export function pontuar(
   if (!recentes.has(atividade.id)) {
     pontos += 2;
     motivos.push('não feita nas últimas 2 semanas');
+  }
+  // Inédita para esta criança (#240): só reordena, nunca exclui; uma já feita continua sorteável.
+  if (feitas && !feitas.has(atividade.id)) {
+    pontos += PESO_INEDITA;
+    motivos.push('inédita para esta criança');
   }
   return { pontos, motivos, notas: adequacao.notas };
 }
@@ -216,6 +227,7 @@ export function candidatasDaPista(
   familia: Familia,
   idade: number,
   recentes: Set<string>,
+  feitas?: Set<string>,
 ): CandidatasDaPista {
   const porAtividade = new Map<string, { atividade: Atividade; marcos: Marco[] }>();
   for (const marcoId of ativos) {
@@ -230,7 +242,7 @@ export function candidatasDaPista(
   const todas = [...porAtividade.values()].map(({ atividade, marcos }) => {
     const adequacao = adequacaoDeIdade(atividade, idade);
     const vertente = ajusteDeVertente(marcos, familia.vertentePrincipal, idade);
-    const base = pontuar(atividade, familia, idade, recentes);
+    const base = pontuar(atividade, familia, idade, recentes, feitas);
     const escolha: Escolha = {
       atividade,
       pista: '',
@@ -255,8 +267,9 @@ export function candidatas(
   familia: Familia,
   idade: number,
   recentes: Set<string>,
+  feitas?: Set<string>,
 ): Escolha[] {
-  return candidatasDaPista(idx, pista, ativos, familia, idade, recentes).escolhas;
+  return candidatasDaPista(idx, pista, ativos, familia, idade, recentes, feitas).escolhas;
 }
 
 /** Id de "pista" das complementares: elas não pertencem a nenhuma linha da jornada. */
@@ -268,6 +281,7 @@ export function complementares(
   familia: Familia,
   idade: number,
   recentes: Set<string>,
+  feitas?: Set<string>,
 ): Escolha[] {
   // Atividade de idioma pertence a uma trilha de Línguas (com jornada), nunca é complementar. A idade segue
   // a mesma regra graduada das candidatas das linhas (D4), em vez do filtro rígido de antes.
@@ -280,7 +294,7 @@ export function complementares(
     .map(({ atividade }) => ({
       atividade,
       pista: PISTA_COMPLEMENTAR,
-      ...pontuar(atividade, familia, idade, recentes),
+      ...pontuar(atividade, familia, idade, recentes, feitas),
     }))
     .sort((a, b) => b.pontos - a.pontos || a.atividade.id.localeCompare(b.atividade.id));
 }
@@ -339,6 +353,7 @@ function nomeDaPista(p: Pista): string {
 export function proporSessao(idx: IndiceConteudo, pedido: PedidoSessao): PropostaSessao {
   const { familia, crianca, idade, estados, historico, duracaoMin, foco, agora } = pedido;
   const recentes = atividadesRecentes(historico, crianca.id, agora);
+  const feitas = atividadesFeitas(historico, crianca.id);
   const todas = pistasDaCrianca(idx, familia, crianca);
 
   // 1. Pistas candidatas: o foco do pai, ou as menos trabalhadas nas últimas 2 semanas. Quando várias
@@ -369,6 +384,7 @@ export function proporSessao(idx: IndiceConteudo, pedido: PedidoSessao): Propost
       familia,
       idade,
       recentes,
+      feitas,
     );
     const fila = candidatas.map((e) => ({ ...e, pista: id }));
     if (fila.length === 0) {
@@ -455,7 +471,7 @@ export function proporSessao(idx: IndiceConteudo, pedido: PedidoSessao): Propost
   // foco escolhidas à mão, a educadora pediu essas linhas: não acrescenta nada por conta própria.
   const comp =
     foco === 'equilibrado'
-      ? complementares(idx, familia, idade, recentes).find(
+      ? complementares(idx, familia, idade, recentes, feitas).find(
           (e) => !usadas.has(e.atividade.id) && nivel(e) <= 1,
         )
       : undefined;
@@ -643,5 +659,36 @@ export function montarSessaoDaProposta(entrada: {
     foco,
     atividadeIds: proposta.escolhas.map((e) => e.atividade.id),
     livroId: proposta.livro?.id ?? null,
+  };
+}
+
+/**
+ * Sessão avulsa "marcada como feita" (#240): a atividade foi feita fora do app, numa data passada. Fica às 12:00
+ * locais do dia escolhido (não vira o dia por fuso) e vem já registrada, sem eventos de marco: não é observação,
+ * então a jornada não avança. `agora` é só o instante do registro.
+ */
+export function montarSessaoFeita(entrada: {
+  id: string;
+  crianca: Pick<Crianca, 'id' | 'nome'>;
+  atividade: Atividade;
+  /** AAAA-MM-DD, já validada */
+  data: string;
+  agora: string;
+  codigosExistentes: string[];
+}): Sessao {
+  const { id, crianca, atividade, data, agora, codigosExistentes } = entrada;
+  const [ano, mes, dia] = data.split('-').map(Number) as [number, number, number];
+  const criadaEm = new Date(ano, mes - 1, dia, 12).toISOString();
+  return {
+    id,
+    codigo: gerarCodigoSessao(crianca.nome, new Date(criadaEm), codigosExistentes),
+    criancaId: crianca.id,
+    criadaEm,
+    duracaoMin: atividade.duracaoMin,
+    foco: 'equilibrado',
+    atividadeIds: [atividade.id],
+    livroId: null,
+    tipo: 'avulsa',
+    registradaEm: agora,
   };
 }

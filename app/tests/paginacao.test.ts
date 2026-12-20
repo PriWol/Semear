@@ -85,3 +85,11 @@ describe('contarFiltrosAtivos (TEL-4): número no botão "Filtros"', () => {
     expect(contarFiltrosAtivos(v) > 0 && mostrarLimparFiltros(v)).toBe(true);
   });
 });
+
+describe('situação (#240) nos filtros', () => {
+  it('conta a situação como filtro ativo e mostra "Limpar filtros"', () => {
+    expect(contarFiltrosAtivos({ situacao: 'ineditas' })).toBe(1);
+    expect(contarFiltrosAtivos({ situacao: '' })).toBe(0);
+    expect(mostrarLimparFiltros({ situacao: 'feitas' })).toBe(true);
+  });
+});
