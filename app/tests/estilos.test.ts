@@ -123,7 +123,7 @@ describe('largura da página no computador (#176, DESIGN.md "Largura e medida de
       const bloco = css.slice(i, css.indexOf('}', i));
       expect(bloco, seletor).toContain('display: grid');
       expect(bloco, seletor).toMatch(
-        /grid-template-columns:\s*repeat\(auto-fill, minmax\(var\(--s-largura-cartao-min\), 1fr\)\)/,
+        /grid-template-columns:\s*repeat\(auto-fill, minmax\(min\(100%, var\(--s-largura-cartao-min\)\), 1fr\)\)/,
       );
     }
   });
