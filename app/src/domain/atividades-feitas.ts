@@ -95,6 +95,12 @@ export function mesesDesdeUltima(ultima: string, agora: string): number {
   return Math.max(0, meses);
 }
 
+/** Dica de Preparar sessão (#240): "feita há N meses" a partir de 1 mês; só exibe, nada é excluído por isso. */
+export function dicaDeFeita(resumo: ResumoFeitas | undefined, hoje: string): string[] {
+  const meses = resumo?.ultima ? mesesDesdeUltima(resumo.ultima, hoje) : 0;
+  return meses >= 1 ? [`feita há ${meses} ${meses === 1 ? 'mês' : 'meses'}`] : [];
+}
+
 export function paraRepetir(resumo: ResumoFeitas | undefined, agora: string): boolean {
   return !!resumo?.ultima && mesesDesdeUltima(resumo.ultima, agora) >= MESES_PARA_REPETIR;
 }

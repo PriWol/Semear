@@ -3,6 +3,7 @@ import {
   MENSAGEM_DATA_FEITA,
   MESES_PARA_REPETIR,
   atividadesFeitas,
+  dicaDeFeita,
   filtrarPorFeitas,
   mesesDesdeUltima,
   problemaDeDataFeita,
@@ -134,6 +135,32 @@ describe('filtrarPorFeitas e "Para repetir"', () => {
     expect(filtrarPorFeitas(lista, a, 'repetir', hoje).map((v) => v.id)).toEqual(['x']);
     expect(filtrarPorFeitas(lista, b, 'repetir', hoje)).toEqual([]);
     expect(filtrarPorFeitas(lista, new Map(), 'repetir', hoje)).toEqual([]);
+  });
+});
+
+describe('dicaDeFeita (Preparar sessão)', () => {
+  const resumo = (ultima: string | null) => ({ vezes: ultima ? 1 : 0, ultima, registros: [] });
+
+  it('inédita ou feita há menos de 1 mês: sem dica', () => {
+    expect(dicaDeFeita(undefined, '2026-12-08')).toEqual([]);
+    expect(dicaDeFeita(resumo(null), '2026-12-08')).toEqual([]);
+    expect(dicaDeFeita(resumo('2026-11-12'), '2026-12-08')).toEqual([]);
+  });
+
+  it('1 mês no singular, 2 ou mais no plural', () => {
+    expect(dicaDeFeita(resumo('2026-11-08'), '2026-12-08')).toEqual(['feita há 1 mês']);
+    expect(dicaDeFeita(resumo('2026-09-08'), '2026-12-08')).toEqual(['feita há 3 meses']);
+  });
+
+  it('virada de ano e fim de mês contam meses inteiros pelo dia', () => {
+    expect(dicaDeFeita(resumo('2025-12-20'), '2026-01-20')).toEqual(['feita há 1 mês']);
+    expect(dicaDeFeita(resumo('2025-12-20'), '2026-01-19')).toEqual([]);
+    // 31/05 a 30/06: o dia 31 ainda não chegou, então 0 meses (comportamento fixado, sem dica)
+    expect(dicaDeFeita(resumo('2026-05-31'), '2026-06-30')).toEqual([]);
+  });
+
+  it('data da última no futuro (relógio do aparelho atrasado) não gera dica', () => {
+    expect(dicaDeFeita(resumo('2027-03-01'), '2026-12-08')).toEqual([]);
   });
 });
 

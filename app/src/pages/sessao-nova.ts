@@ -3,7 +3,7 @@ import { lerFormulario, lista, novoId } from '../ui/app';
 import { html, type HtmlSeguro } from '../ui/html';
 import { icone } from '../ui/icones';
 import { dataLocalISO, idadeEmAnos } from '../domain/datas';
-import { atividadesFeitas, mesesDesdeUltima, resumoDeFeitas } from '../domain/atividades-feitas';
+import { atividadesFeitas, dicaDeFeita, resumoDeFeitas } from '../domain/atividades-feitas';
 import { criancaPadrao } from '../domain/criancas';
 import { marcosVisiveis } from '../domain/conteudo';
 import { IDIOMAS } from '../domain/tipos';
@@ -63,11 +63,7 @@ export const paginaSessaoNova: FabricaPagina = async (ctx, params) => {
   const resumos = resumoDeFeitas(historico, crianca.id);
   const hoje = dataLocalISO(new Date(agora));
   // Dica só de exibição (#240): atividade já feita há meses pode voltar; nada é excluído por isso.
-  const dicaFeita = (id: string): string[] => {
-    const ultima = resumos.get(id)?.ultima;
-    const meses = ultima ? mesesDesdeUltima(ultima, hoje) : 0;
-    return meses >= 1 ? [`feita há ${meses} ${meses === 1 ? 'mês' : 'meses'}`] : [];
-  };
+  const dicaFeita = (id: string): string[] => dicaDeFeita(resumos.get(id), hoje);
   const alternativas = (e: Escolha): Escolha[] => {
     if (e.pista === PISTA_COMPLEMENTAR)
       return complementares(ctx.idx, familia, idade, recentes, feitas);
