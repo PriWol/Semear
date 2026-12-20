@@ -105,6 +105,26 @@ describe('resumoDeFeitas e selo', () => {
     });
   });
 
+  it('avulsa com anotações, duração real ou engajamento não é desfazível (Desfazer apagaria o registro)', () => {
+    const r = resumoDeFeitas(
+      [
+        sessao({ id: 'seca', data: '2026-11-10' }),
+        sessao({ id: 'branco', data: '2026-11-11', anotacoes: '   ' }),
+        sessao({ id: 'nota', data: '2026-11-12', anotacoes: 'Pediu para repetir.' }),
+        sessao({ id: 'tempo', data: '2026-11-13', duracaoReal: 15 }),
+        sessao({ id: 'humor', data: '2026-11-14', engajamento: 'bom' }),
+      ],
+      'ana',
+    ).get('x');
+    expect(Object.fromEntries(r!.registros.map((g) => [g.sessaoId, g.desfazivel]))).toEqual({
+      seca: true,
+      branco: true,
+      nota: false,
+      tempo: false,
+      humor: false,
+    });
+  });
+
   it('dado importado estranho não quebra: data inválida é ignorada', () => {
     const ruim = sessao({ id: 's1', data: '2026-11-12', criadaEm: 'lixo' });
     expect(resumoDeFeitas([ruim], 'ana').size).toBe(0);

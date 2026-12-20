@@ -252,3 +252,17 @@ test('"Para repetir": feita há menos de 3 meses não entra', async ({ page }) =
   await situacao.selectOption('feitas');
   await expect(cartao(page, X)).toBeVisible();
 });
+
+// Dev B (20/12): a folha reaproveitava a data digitada na abertura anterior.
+test('reabrir "Marcar como feita" volta para a data de hoje', async ({ page }) => {
+  await semearComExemplo(page, HOJE, comAnaTendoFeitoX);
+  await abrirAtividades(page, 'feira');
+  const marcar = cartao(page, Y).getByRole('button', { name: 'Marcar como feita' });
+  await marcar.click();
+  const dialogo = page.getByRole('dialog', { name: 'Marcar como feita' });
+  await dialogo.getByLabel('Data em que foi feita').fill('2026-11-20');
+  await dialogo.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialogo).toBeHidden();
+  await marcar.click();
+  await expect(dialogo.getByLabel('Data em que foi feita')).toHaveValue('2026-12-08');
+});

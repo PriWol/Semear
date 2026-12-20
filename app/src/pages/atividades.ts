@@ -437,6 +437,8 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         confirmando = null;
         aviso = '';
         erroData = '';
+        // Folha nova começa em hoje: sem limpar, desenharDialogo reaproveitaria a data digitada na abertura anterior.
+        dialogo.innerHTML = '';
         desenharDialogo();
         dialogo.showModal();
         dialogo.querySelector<HTMLElement>('#data-feita')?.focus();

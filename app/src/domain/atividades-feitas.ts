@@ -42,8 +42,15 @@ export function resumoDeFeitas(
     const quando = new Date(s.criadaEm);
     if (Number.isNaN(quando.getTime())) continue; // dado importado estranho: ignora em vez de quebrar a lista
     const data = dataLocalISO(quando);
+    // Desfazer apaga a sessão inteira: só vale para o registro "seco" que o Marcar como feita grava. Avulsa com
+    // anotações, duração real ou engajamento foi registrada pela ficha completa e se perderia sem aviso.
     const desfazivel =
-      s.tipo === 'avulsa' && s.atividadeIds.length === 1 && !sessoesComEventos.has(s.id);
+      s.tipo === 'avulsa' &&
+      s.atividadeIds.length === 1 &&
+      !sessoesComEventos.has(s.id) &&
+      !s.anotacoes?.trim() &&
+      s.duracaoReal === undefined &&
+      s.engajamento === undefined;
     for (const id of new Set(s.atividadeIds)) {
       const atual = mapa.get(id) ?? { vezes: 0, ultima: null, registros: [] };
       atual.registros.push({ sessaoId: s.id, data, desfazivel });
