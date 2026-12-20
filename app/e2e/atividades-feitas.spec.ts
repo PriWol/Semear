@@ -266,3 +266,14 @@ test('reabrir "Marcar como feita" volta para a data de hoje', async ({ page }) =
   await marcar.click();
   await expect(dialogo.getByLabel('Data em que foi feita')).toHaveValue('2026-12-08');
 });
+
+// Dev B (20/12): dois toques rápidos em Salvar gravavam duas sessões.
+test('duplo clique em Salvar grava uma só vez', async ({ page }) => {
+  await semearComExemplo(page, HOJE, comAnaTendoFeitoX);
+  await abrirAtividades(page, 'feira');
+  await cartao(page, Y).getByRole('button', { name: 'Marcar como feita' }).click();
+  const dialogo = page.getByRole('dialog', { name: 'Marcar como feita' });
+  await dialogo.getByRole('button', { name: 'Salvar' }).dblclick();
+  await expect(dialogo).toBeHidden();
+  await expect(cartao(page, Y).locator('.selo-situacao')).toHaveText('✓ Feita 1x, última em 08/12');
+});

@@ -453,9 +453,20 @@ export const paginaAtividades: FabricaPagina = async (ctx, params) => {
         if (aberta) aberta.botao = cartao?.querySelector<HTMLElement>('[data-marcar]') ?? contagem;
       };
 
+      // Trava de reentrada: dois toques rápidos em Salvar (ou Enter duplo) gravariam duas sessões (Dev B, #256).
+      let salvando = false;
       const salvarFeita = async () => {
-        if (!aberta || !dialogo) return;
-        const { atividade, crianca: quem } = aberta;
+        if (!aberta || !dialogo || salvando) return;
+        salvando = true;
+        try {
+          await gravarFeita(aberta, dialogo);
+        } finally {
+          salvando = false;
+        }
+      };
+
+      const gravarFeita = async (atual: NonNullable<typeof aberta>, dialogo: HTMLDialogElement) => {
+        const { atividade, crianca: quem } = atual;
         const texto = dialogo.querySelector<HTMLInputElement>('#data-feita')?.value ?? '';
         const problema = problemaDeDataFeita(texto, new Date(ctx.agora()));
         if (problema) {
