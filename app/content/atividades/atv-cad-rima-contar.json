@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Sem materiais. Bata palmas e mostre os dedos sem pressa e sem cobrar a contagem. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Sem materiais. Bata palmas e mostre os dedos sem pressa e sem cobrar a contagem. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["contar", "números", "feijão com arroz", "dedinhos"],
   "objetivo": "A criança canta a sequência dos números com palmas e dedos, antes de entender a quantidade; o ritmo vem primeiro.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

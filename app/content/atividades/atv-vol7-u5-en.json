@@ -12,7 +12,7 @@
   "idade": [3, 6],
   "duracaoMin": 10,
   "preparoMin": 3,
-  "cuidados": "Bichos de verdade: olhar e conversar de longe, sem puxar o rabo nem pôr o dedo perto da boca; lavar as mãos depois de mexer em qualquer animal. Bichos de brinquedo sem peças que se soltem. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em inglês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Orientação ainda sem conferência por profissional; em dúvida sobre fala ou audição, converse com o pediatra.",
+  "cuidados": "Bichos de verdade: olhar e conversar de longe, sem puxar o rabo nem pôr o dedo perto da boca; lavar as mãos depois de mexer em qualquer animal. Bichos de brinquedo sem peças que se soltem. A pronúncia da criança melhora ouvindo a língua, não sendo corrigida: não peça que a criança “diga em inglês” e não use o idioma como cobrança nem como castigo. Cartões e peças recortados ficam fora do alcance de crianças menores quando o jogo acaba. Em dúvida sobre fala ou audição, converse com o pediatra.",
   "palavrasChave": ["inglês", "animais", "cat", "dog", "sons dos bichos"],
   "objetivo": "A criança ouve uma rima inglesa sobre gansos, aponta o cartão do bicho que o adulto nomeia em inglês e imita o som do bicho do jeito inglês.",
   "passos": [
@@ -79,6 +79,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

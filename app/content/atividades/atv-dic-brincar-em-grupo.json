@@ -6,7 +6,7 @@
   "idade": [3, 7],
   "duracaoMin": 15,
   "preparoMin": 5,
-  "cuidados": "Brincadeira em grupo precisa de um adulto por perto o tempo todo. Escolha espaço livre de quinas, escadas e objetos frágeis. Se houver criança menor por perto, retire peças pequenas. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Brincadeira em grupo precisa de um adulto por perto o tempo todo. Escolha espaço livre de quinas, escadas e objetos frágeis. Se houver criança menor por perto, retire peças pequenas. Não substitui o pediatra.",
   "objetivo": "A criança brinca com outras crianças (irmãos, primos, amigos) em uma roda, em um esconde-esconde e em um faz de conta com papéis combinados.",
   "passos": [
     {
@@ -77,6 +77,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto, com validação de especialista da área da saúde",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 5],
   "duracaoMin": 10,
-  "cuidados": "Atenção: Combine antes o que pode pegar: nada quebrável, pontudo, quente ou de limpeza. Fique junto enquanto procuram pela casa, longe de escadas e quinas. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Combine antes o que pode pegar: nada quebrável, pontudo, quente ou de limpeza. Fique junto enquanto procuram pela casa, longe de escadas e quinas. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["formas", "redondo", "quadrado", "procurar", "casa"],
   "objetivo": "A criança passa o dedo no contorno de um prato (“redondo”) e procura, pela casa ou pelo quintal, coisas redondas e quadradas.",
   "passos": [
@@ -87,7 +87,10 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   },
   "ajustes": {
     "dificil": "Para a criança menor: só o prato redondo e uma ou duas coisas redondas pela casa.",

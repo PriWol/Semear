@@ -55,7 +55,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Deitar e olhar o céu pede quietude sem exigir nada: é calma sem ser “aula de calma”. As palavras (cloud, big, small, slow) vêm com o objeto que se vê, e a imaginação (“what does it look like?”) é bem-vinda. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Deitar e olhar o céu pede quietude sem exigir nada: é calma sem ser “aula de calma”. As palavras (cloud, big, small, slow) vêm com o objeto que se vê, e a imaginação (“what does it look like?”) é bem-vinda. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -80,6 +80,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

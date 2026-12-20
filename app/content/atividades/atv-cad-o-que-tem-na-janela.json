@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Janela alta ou sem proteção: segure a criança firme no colo, longe do parapeito, e só abra se houver tela ou grade. Fique junto o tempo todo. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Janela alta ou sem proteção: segure a criança firme no colo, longe do parapeito, e só abra se houver tela ou grade. Fique junto o tempo todo. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["janela", "olhar", "narrar", "céu", "conversar"],
   "objetivo": "A criança olha pela janela com o adulto, que narra devagar o que se vê (sol, nuvem, carro) e espera a criança apontar ou falar.",
   "passos": [
@@ -92,6 +92,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

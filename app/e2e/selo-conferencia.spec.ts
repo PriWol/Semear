@@ -87,7 +87,7 @@ for (const largura of [320, 390]) {
   });
 }
 
-test('sem pendência não há selo na atividade nem na Biblioteca (conteúdo real, sem o campo)', async ({
+test('conteúdo real migrado: atividade sem pendência não tem selo; a Biblioteca tem um único selo', async ({
   page,
 }) => {
   await abrirExemplo(page);
@@ -96,10 +96,12 @@ test('sem pendência não há selo na atividade nem na Biblioteca (conteúdo rea
   await expect(page.locator('.selo-conferencia')).toHaveCount(0);
   await page.goto('./#/biblioteca');
   await expect(page.getByRole('heading', { name: 'Biblioteca' })).toBeVisible();
-  await expect(page.locator('.selo-conferencia')).toHaveCount(0);
+  // Itens do material impresso migrados (#147 Fatia B) estão com conferência pendente (ADR 0037):
+  // o selo aparece, uma só vez por tela (D2).
+  await expect(page.locator('.selo-conferencia')).toHaveCount(1);
 });
 
-test('"Para os pais" da Caderneta mantém "Não substitui o pediatra", mesmo sem pendência', async ({
+test('"Para os pais" da Caderneta mantém "Não substitui o pediatra" e a tela tem um único selo', async ({
   page,
 }) => {
   await abrirExemplo(page);
@@ -109,5 +111,6 @@ test('"Para os pais" da Caderneta mantém "Não substitui o pediatra", mesmo sem
   await expect(
     bloco.getByRole('note').filter({ hasText: 'Não substitui o pediatra.' }),
   ).toBeVisible();
-  await expect(page.getByRole('note').filter({ hasText: 'em conferência' })).toHaveCount(0);
+  // Os marcos da Caderneta migrados estão pendentes: um selo por tela, nunca repetido por marco.
+  await expect(page.getByRole('note').filter({ hasText: 'em conferência' })).toHaveCount(1);
 });

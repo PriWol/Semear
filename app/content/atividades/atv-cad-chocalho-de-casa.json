@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 10,
-  "cuidados": "Atenção: Os grãos ficam só nas mãos do adulto: confira que nenhum ficou solto no chão ou na mesa antes de a criança chegar. Tampa bem vedada com cola e fita; troque o chocalho se rachar ou soltar o conteúdo. Use só com você por perto. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Os grãos ficam só nas mãos do adulto: confira que nenhum ficou solto no chão ou na mesa antes de a criança chegar. Tampa bem vedada com cola e fita; troque o chocalho se rachar ou soltar o conteúdo. Use só com você por perto. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["chocalho", "garrafa", "instrumento", "grãos"],
   "objetivo": "A criança escolhe e toca um instrumento feito junto, o chocalho de garrafa, brincando de forte e fraco, rápido e devagar.",
   "passos": [
@@ -89,6 +89,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 10,
-  "cuidados": "Atenção: Olhos bordados ou desenhados, nunca botões ou peças coladas que a criança possa soltar e engolir. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Olhos bordados ou desenhados, nunca botões ou peças coladas que a criança possa soltar e engolir. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["fantoche", "meia", "raiva", "não", "birra"],
   "objetivo": "A criança vê um fantoche dizer “não”, ficar bravo e se acalmar respirando, e ajuda o fantoche a se acalmar com um gesto que já conhece.",
   "passos": [
@@ -87,6 +87,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

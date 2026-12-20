@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Panos leves e limpos; nunca cubra a cabeça ou o rosto da criança com pano. O brinquedo deve ser maior que o punho da criança e sem peças soltas. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Panos leves e limpos; nunca cubra a cabeça ou o rosto da criança com pano. O brinquedo deve ser maior que o punho da criança e sem peças soltas. Não substitui o pediatra.",
   "palavrasChave": ["esconder", "achar", "cadê", "pano", "memória"],
   "objetivo": "A criança descobre um brinquedo escondido sob um pano ou atrás de uma almofada e depois esconde, para o adulto procurar.",
   "passos": [
@@ -92,6 +92,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

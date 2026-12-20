@@ -10,6 +10,9 @@ import { atividade, conteudoBase, marco } from './fabricas';
 export const FRASES_PROIBIDAS = [
   /confer[êe]ncia por profissional( de sa[úu]de)?( ainda)? pendente/i,
   /orienta[çc][ãa]o ainda sem confer[êe]ncia/i,
+  /sem confer[êe]ncia/i,
+  /confer[êe]ncia[^.]{0,30}pendente/i,
+  /ainda n[ãa]o foram? conferid/i,
 ];
 
 export interface Achado {
@@ -70,19 +73,50 @@ describe('estilo do conteúdo: nota de conferência nos textos', () => {
     expect(acharFrasesInternas(c).map((a) => a.item)).toEqual(['LG.FON.01', 'a1']);
   });
 
-  // AVISO por ora: ~230 itens ainda trazem a frase. Depois da migração do conteúdo (script
-  // app/scripts/migrar-conferencia.mjs, leva do Curador) este teste passa a FALHAR se restar alguma:
-  // troque o console.warn por `expect(achados).toEqual([])`.
-  it('lista (aviso, não falha) os itens do conteúdo real que ainda trazem a frase', () => {
-    const achados = acharFrasesInternas(carregarConteudoBruto());
-    if (achados.length > 0) {
-      const itens = new Set(achados.map((a) => a.item));
-      console.warn(
-        `[estilo-conteudo] ${itens.size} itens ainda trazem a nota de conferência no texto ` +
-          `(migrar para revisao.conferenciaProfissional, ADR 0037): ${[...itens].slice(0, 10).join(', ')}…`,
-      );
-    }
-    expect(Array.isArray(achados)).toBe(true);
+  // A migração (#147 Fatia B, ADR 0037) tirou a frase dos marcos e atividades: o estado vive em
+  // revisao.conferenciaProfissional e a tela mostra um selo só. Os cartões do Tesouro e o aviso da
+  // Biblioteca saem na fatia seguinte (lote 5) e não são varridos aqui.
+  it('nenhum marco ou atividade do conteúdo real traz a frase de conferência no texto', () => {
+    expect(acharFrasesInternas(carregarConteudoBruto())).toEqual([]);
+  });
+
+  // Regressão de saúde: migrar não pode apagar cuidado concreto. 450 = atividades com `cuidados`
+  // não vazio em 2026-12-05, antes da migração; o piso só sobe.
+  it('mantém os cuidados concretos das atividades (piso 450)', () => {
+    const comCuidados = carregarConteudoBruto().atividades.filter(
+      (a) => (a.cuidados ?? '').trim() !== '',
+    );
+    expect(comCuidados.length).toBeGreaterThanOrEqual(450);
+  });
+
+  it('cuidado de atividade nunca é só uma sobra de pontuação ou de "Não substitui o pediatra"', () => {
+    const fracos = carregarConteudoBruto()
+      .atividades.filter((a) => (a.cuidados ?? '').trim() !== '')
+      .filter(
+        (a) => (a.cuidados ?? '').replace(/n[ãa]o substitui o pediatra\.?/i, '').trim().length < 8,
+      )
+      .map((a) => a.id);
+    expect(fracos).toEqual([]);
+  });
+
+  // Invariante central da migração (#147 Fatia B): a frase saiu do texto E o aviso foi para o campo.
+  // Pisos de 2026-12-05 (149 atividades e 81 marcos migrados); só sobem. Quando a especialista conferir
+  // um item, ele sai de "pendente" e o piso é revisto no mesmo PR, com o motivo.
+  it('itens migrados mantêm conferenciaProfissional: { estado: "pendente" }', () => {
+    const c = carregarConteudoBruto();
+    const pendentes = (itens: { revisao?: Revisao }[]) =>
+      itens.filter((i) => i.revisao?.conferenciaProfissional?.estado === 'pendente').length;
+    expect(pendentes(c.atividades)).toBeGreaterThanOrEqual(149);
+    expect(pendentes(c.marcos)).toBeGreaterThanOrEqual(81);
+  });
+
+  // Marcos: o cuidado concreto (`sinaisDeAtencao`) não pode sumir na migração. 234 = marcos com o campo
+  // não vazio em 2026-12-05; o piso só sobe.
+  it('mantém os sinais de atenção dos marcos (piso 234)', () => {
+    const comSinais = carregarConteudoBruto().marcos.filter(
+      (m) => (m.orientacaoPais?.sinaisDeAtencao ?? '').trim() !== '',
+    );
+    expect(comSinais.length).toBeGreaterThanOrEqual(234);
   });
 
   // JÁ falha: item que tem o campo não repete a nota no texto (seria o aviso duplicado).

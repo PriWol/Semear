@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 5],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Frutas ou bolas bem maiores que a boca da criança. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Frutas ou bolas bem maiores que a boca da criança. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["muito", "pouco", "quantidade", "contar", "frutas"],
   "objetivo": "A criança compara dois pratos (um com uma fruta, outro com cinco), diz ou aponta onde tem muito e onde tem pouco, e entrega “poucas” e “muitas”.",
   "passos": [
@@ -87,7 +87,10 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   },
   "ajustes": {
     "dificil": "Para a criança menor: só aponte o prato que tem muito e o que tem pouco.",

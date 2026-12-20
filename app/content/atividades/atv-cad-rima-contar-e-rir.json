@@ -12,7 +12,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 4,
-  "cuidados": "Atenção: Balance devagar, sem sacudir. A voz grossa do elefante é de brincadeira: não precisa forçar a garganta, vale baixinho. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Balance devagar, sem sacudir. A voz grossa do elefante é de brincadeira: não precisa forçar a garganta, vale baixinho. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["barquinho", "elefante", "contar", "roda"],
   "objetivo": "A criança balança como um barquinho e conta elefantes com vozes diferentes, juntando corpo, risada e números.",
   "passos": [
@@ -64,6 +64,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

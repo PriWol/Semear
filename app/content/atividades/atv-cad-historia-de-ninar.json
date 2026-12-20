@@ -10,7 +10,7 @@
   "vertentes": ["Charlotte Mason", "Clássico", "Montessori", "Waldorf"],
   "idade": [2, 3],
   "duracaoMin": 5,
-  "cuidados": "Atenção: Luz baixa, mas com o ambiente seguro e sem objetos no caminho. O bichinho de pelúcia não pode ter olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Orientação ainda sem conferência por profissional de saúde; não substitui o pediatra.",
+  "cuidados": "Atenção: Luz baixa, mas com o ambiente seguro e sem objetos no caminho. O bichinho de pelúcia não pode ter olhos ou botões que se soltem. Nenhuma peça pequena que caiba na boca. Não substitui o pediatra.",
   "palavrasChave": ["ninar", "dormir", "história", "gatinho", "sono"],
   "objetivo": "A criança ouve uma história curta, sempre igual, contada devagar e baixinho, para desacelerar o corpo na hora de dormir ou depois de uma crise.",
   "passos": [
@@ -90,6 +90,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }

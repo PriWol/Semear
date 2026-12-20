@@ -57,7 +57,7 @@
     {
       "titulo": "Para o adulto: por que isto importa",
       "minutos": 0,
-      "texto": "Falar do tempo é um assunto que muda todos os dias e é visível pela janela, ideal para aprender palavras de verdade. O gesto ajuda a fixar (Resposta Física Total) e a decisão (“vamos de casaco?”) dá sentido à frase. Conferência por profissional pendente: em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
+      "texto": "Falar do tempo é um assunto que muda todos os dias e é visível pela janela, ideal para aprender palavras de verdade. O gesto ajuda a fixar (Resposta Física Total) e a decisão (“vamos de casaco?”) dá sentido à frase. Em caso de dúvida sobre fala, audição, comportamento ou desenvolvimento, converse com o pediatra ou com uma fonoaudióloga que acompanhe crianças bilíngues."
     }
   ],
   "observar": {
@@ -84,6 +84,9 @@
   "revisao": {
     "estado": "aprovado",
     "por": "Dona do produto",
-    "em": "2026-11-21"
+    "em": "2026-11-21",
+    "conferenciaProfissional": {
+      "estado": "pendente"
+    }
   }
 }
