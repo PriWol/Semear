@@ -15,6 +15,8 @@ permissions:
   pull-requests: write
   issues: write
   id-token: write
+  # Só leitura: o QA espera o resultado da CI antes de revisar (passo "Espera a CI", abaixo).
+  checks: read
 
 jobs:
   # PR de fork não recebe segredos nem revisores: em vez de falhar (check vermelho sem motivo), avisa que a
@@ -83,8 +85,30 @@ jobs:
           else
             echo "restringir=true" >> "$GITHUB_OUTPUT"
           fi
+      # O QA usa o resultado da CI como prova (retro #194), mas rodava junto com ela e sempre lia "pendente":
+      # respondia "não consegui verificar" e nunca aprovava, o que trava a mescla de PR visual (ADR 0044; PRs #254 e
+      # #256 em 20/12). Aqui ele espera os dois checks da App CI terminarem (até 30 min). Os outros revisores não esperam.
+      - name: Espera a CI (só o QA)
+        if: matrix.agente == 'qa'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            faltam=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[] | select((.name == "Tipos, lint, testes e build" or .name == "Testes ponta a ponta") and .status != "completed")] | length')
+            achados=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name == "Tipos, lint, testes e build" or .name == "Testes ponta a ponta")] | length')
+            if [ "$achados" -ge 2 ] && [ "$faltam" = "0" ]; then
+              echo "CI terminou; o QA revisa com o resultado."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::warning::A CI não terminou em 30 min; o QA revisa assim mesmo e deve dizer que não viu o resultado."
       # fixada por SHA (v1) porque recebe segredos; atualizar conscientemente
       - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+        id: claude
         with:
           restrict_untrusted_prs: ${{ steps.confianca.outputs.restringir }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -124,6 +148,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           AGENTE: ${{ matrix.agente }}
           INICIO: ${{ steps.inicio.outputs.quando }}
+          SAIDA: ${{ steps.claude.outputs.execution_file }}
         run: |
           set -euo pipefail
           mudou=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '[.[] | select(.filename == ".github/workflows/revisao-agentes.yml")] | length')
@@ -134,5 +159,12 @@ jobs:
           n=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.user.login == \"claude[bot]\" and .created_at >= \"$INICIO\" and (.body | startswith(\"Revisor $AGENTE:\")))] | length")
           if [ "$n" = "0" ]; then
             echo "::error::O revisor $AGENTE terminou sem veredito (nenhum comentário 'Revisor $AGENTE:' nesta execução)."
+            # O log da ação mostra só turnos e custo, não o que o revisor respondeu: sem isso não dá para saber por que
+            # ele parou (PR #237: 2 turnos e nenhum comentário, 3 vezes). Mostra a resposta final (só texto do modelo,
+            # sem saída de ferramentas) para a próxima falha trazer o motivo.
+            if [ -n "${SAIDA:-}" ] && [ -f "$SAIDA" ]; then
+              echo "Resposta final do revisor (não publicada no PR):"
+              jq -r '[.[] | select(.type == "result")] | last | .result // "(vazia)"' "$SAIDA" | head -c 4000 || true
+            fi
             exit 1
           fi
