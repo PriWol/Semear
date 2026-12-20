@@ -90,6 +90,7 @@ Conteúdo pedagógico (rótulo `conteudo`): na coluna 7 vem junto o resumo do Cu
 | `ideia` | Detalhando |
 | `aguardando-aprovacao` | Aprovar estória |
 | `aprovada` | Em desenvolvimento |
+| `na-fila` (aprovada, esperando vaga) | Em desenvolvimento |
 | `quadro:pergunta` | Pergunta para você |
 | `quadro:testando` | Testando |
 | `quadro:aprovar-entrega` | Aprovar entrega |
