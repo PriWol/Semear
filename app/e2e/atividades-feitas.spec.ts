@@ -212,3 +212,43 @@ for (const largura of [320, 360, 1024]) {
     expect(await sobra()).toBeLessThanOrEqual(0);
   });
 }
+
+// QA (20/12): o filtro "Para repetir" só tinha teste unitário. Feita há 3 meses ou mais entra; há menos, não.
+function feitaEm(dia: Date) {
+  return (copia: Backup): Backup => {
+    const c = comAnaTendoFeitoX(copia);
+    const quando = dia.toISOString();
+    return {
+      ...c,
+      sessoes: c.sessoes.map((s) => ({ ...s, criadaEm: quando, registradaEm: quando })),
+    };
+  };
+}
+
+async function situacaoDaAna(page: Page) {
+  await abrirAtividades(page, 'caca as silabas: comeca igual');
+  await abrirFiltros(page);
+  await page.getByLabel('Para quem imprimir').selectOption({ label: 'Ana' });
+  return page.getByRole('combobox', { name: 'Situação' });
+}
+
+test('"Para repetir": feita há mais de 3 meses entra, pelo atalho do vazio de "Inéditas"', async ({
+  page,
+}) => {
+  await semearComExemplo(page, HOJE, feitaEm(new Date(2026, 8, 1, 12)));
+  const situacao = await situacaoDaAna(page);
+  await situacao.selectOption('ineditas');
+  await page.getByRole('button', { name: 'Ver para repetir' }).click();
+  await expect(situacao).toHaveValue('repetir');
+  await expect(cartao(page, X)).toBeVisible();
+  await expect(cartao(page, X).locator('.selo-situacao')).toHaveText('✓ Feita 1x, última em 01/09');
+});
+
+test('"Para repetir": feita há menos de 3 meses não entra', async ({ page }) => {
+  await semearComExemplo(page, HOJE, comAnaTendoFeitoX);
+  const situacao = await situacaoDaAna(page);
+  await situacao.selectOption('repetir');
+  await expect(cartao(page, X)).toHaveCount(0);
+  await situacao.selectOption('feitas');
+  await expect(cartao(page, X)).toBeVisible();
+});
