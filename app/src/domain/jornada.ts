@@ -176,6 +176,39 @@ export function posicaoDaLinha(
 }
 
 /**
+ * Linha ativa da jornada (#143, TEL-2): a que abre sozinha na primeira vez que a tela aparece. É onde a criança
+ * trabalha agora (§5.1): 1) a primeira linha, na ordem do conteúdo, com marco em desenvolvimento; 2) a primeira com
+ * algum marco ativo (há o que fazer); 3) a primeira com marcos (tudo consolidado ou aguardando). Linhas sem marcos
+ * ("em breve") nunca são a ativa. Nada é reordenado: só decide qual abre.
+ */
+export function escolherLinhaAtiva(
+  linhas: readonly { id: string; posicao: PosicaoLinha }[],
+): string | null {
+  const comMarcos = linhas.filter((l) => l.posicao.total > 0);
+  const emDesenvolvimento = comMarcos.find((l) =>
+    l.posicao.marcos.some((m) => m.estado === 'em-desenvolvimento'),
+  );
+  return (
+    (emDesenvolvimento ?? comMarcos.find((l) => l.posicao.ativos.length > 0) ?? comMarcos[0])?.id ??
+    null
+  );
+}
+
+/**
+ * Linhas abertas na tela. Na primeira abertura (`guardadas` nulo) só a ativa; depois de um redesenho (ex.: marcar
+ * um estado) vale exatamente o que a pessoa deixou aberto, sem recalcular a ativa: senão uma linha abriria ou
+ * fecharia sob o dedo, e a que a pessoa fechou reabriria. Ids que não existem mais são descartados.
+ */
+export function linhasAbertas(
+  ativa: string | null,
+  guardadas: ReadonlySet<string> | null,
+  idsVisiveis: readonly string[],
+): Set<string> {
+  const base = guardadas ?? (ativa ? new Set([ativa]) : new Set<string>());
+  return new Set([...base].filter((id) => idsVisiveis.includes(id)));
+}
+
+/**
  * Ponto de partida pela idade (§5.4, D6): o marco com `idadeTipica` mais próxima da idade da criança, errando
  * para o lado fácil. Se há marco com idade típica até meio ano ABAIXO da idade (ou igual a ela), vale o último
  * deles; senão vale o mais próximo, e no empate o mais fácil (o anterior).

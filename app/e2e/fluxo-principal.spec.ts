@@ -3,6 +3,7 @@ import { abrirAjustes, apagarTudoPelosAjustes, confirmarTrazerCopia } from './aj
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { irParaJornadaDepoisDeCadastrar } from './cadastro';
+import { marcoNaJornada } from './jornada';
 
 // Fluxo principal da v1: cadastrar família e criança, posicionar na jornada, gerar e baixar o pacote.
 
@@ -23,9 +24,7 @@ async function cadastrarFamiliaECrianca(page: Page) {
 }
 
 /** Localiza um marco na jornada pelo id (o título também pode aparecer em "Aguardando: …"). */
-function marco(page: Page, id: string) {
-  return page.locator(`li.marco[data-marco="${id}"]`);
-}
+const marco = marcoNaJornada;
 
 test.beforeEach(async ({ page }) => {
   page.on('dialog', (d) => void d.accept());
@@ -35,16 +34,16 @@ test('primeiro acesso até baixar o pacote da sessão', async ({ page }) => {
   await cadastrarFamiliaECrianca(page);
 
   // Posiciona em Linguagem e confere o marco ativo
-  await marco(page, 'LG.FON.04').getByRole('button', { name: 'Está aqui' }).click();
-  await expect(marco(page, 'LG.FON.04')).toContainText('trabalhando agora');
+  await (await marco(page, 'LG.FON.04')).getByRole('button', { name: 'Está aqui' }).click();
+  await expect(await marco(page, 'LG.FON.04')).toContainText('trabalhando agora');
   await expect(
-    marco(page, 'LG.FON.03').getByRole('button', { name: /Consolidado/ }),
+    (await marco(page, 'LG.FON.03')).getByRole('button', { name: /Consolidado/ }),
   ).toHaveAttribute('aria-pressed', 'true');
 
   // Posiciona em Matemática
   await page.getByRole('link', { name: /Matemática/ }).click();
-  await marco(page, 'MA.SEN.06').getByRole('button', { name: 'Está aqui' }).click();
-  await expect(marco(page, 'MA.SEN.06')).toContainText('trabalhando agora');
+  await (await marco(page, 'MA.SEN.06')).getByRole('button', { name: 'Está aqui' }).click();
+  await expect(await marco(page, 'MA.SEN.06')).toContainText('trabalhando agora');
 
   // Prepara a sessão focada em Consciência fonológica
   await page.getByRole('link', { name: 'Preparar sessão' }).click();

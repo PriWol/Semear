@@ -850,6 +850,45 @@ progress {
   border-color: var(--s-principal);
   border-width: var(--s-borda-campo);
 }
+/* Linha da jornada recolhível (#143, TEL-2): só a ativa vem aberta; as outras mostram "X de Y marcos consolidados".
+   O título (h2) fica no cabeçalho do cartão, fora do <details>, para a navegação por títulos. */
+.linha-detalhes > summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding: var(--s-espaco-2) var(--s-espaco-3);
+  border-radius: var(--s-raio-p);
+  list-style: none;
+  font-size: var(--s-texto-p);
+  font-weight: 600;
+  color: var(--s-suave);
+}
+.linha-detalhes > summary::-webkit-details-marker {
+  display: none;
+}
+.linha-detalhes > summary:hover,
+.linha-detalhes > summary:active {
+  background: var(--s-principal-claro);
+}
+/* Seta que troca: o estado aberto/fechado não depende só de cor (mesmo padrão de #filtros-recolhidos). */
+.linha-detalhes > summary::after {
+  content: '▾';
+  flex-shrink: 0;
+  font-size: var(--s-texto-p);
+  color: var(--s-suave);
+}
+.linha-detalhes[open] > summary::after {
+  content: '▴';
+}
+.linha-detalhes > summary:focus-visible {
+  outline: var(--s-foco-largura) solid var(--s-foco);
+  outline-offset: var(--s-foco-recuo);
+}
+.linha-detalhes[open] > summary {
+  margin-bottom: var(--s-espaco-3);
+  border-bottom: var(--s-borda) solid var(--s-linha);
+  border-radius: var(--s-raio-p) var(--s-raio-p) 0 0;
+}
 .para-os-pais {
   margin-top: var(--s-espaco-2);
 }
