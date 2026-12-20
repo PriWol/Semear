@@ -1,0 +1,73 @@
+{
+  "id": "atv-em-como-o-outro-se-sente",
+  "titulo": "Como o outro se sente?",
+  "marcos": ["EM.NOM.04", "EM.VAL.01"],
+  "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
+  "idade": [5, 7],
+  "duracaoMin": 20,
+  "preparoMin": 5,
+  "cuidados": "Use situações inventadas ou de livros, não conflitos reais que a criança viveu ontem. Aceite respostas diferentes da sua: cada pessoa pode sentir de um jeito.",
+  "objetivo": "A criança **percebe que o outro pode sentir diferente** dela e pensa em um gesto de cuidado.",
+  "passos": [
+    {
+      "titulo": "Ler uma cena",
+      "minutos": 5,
+      "texto": "Conte 3 mini-cenas (um colega que cai no pátio, um amigo que ganha um presente, alguém que fica de fora da brincadeira). Pode usar figuras de revista."
+    },
+    {
+      "titulo": "Perguntar e comparar",
+      "minutos": 8,
+      "texto": "Para cada cena, pergunte: *“como você acha que ele se sente?”* e *“você se sentiria igual?”*. Mostre que duas pessoas podem sentir coisas diferentes na mesma situação."
+    },
+    {
+      "titulo": "Escolher um gesto",
+      "minutos": 7,
+      "texto": "Pergunte *“o que a gente poderia fazer para ajudar?”*. A criança escolhe um gesto (convidar, ouvir, abraçar se a pessoa quiser) e encena com você."
+    }
+  ],
+  "observar": {
+    "consolidado": [
+      "imagina o que o outro sente",
+      "reconhece que o outro pode sentir diferente",
+      "propõe um gesto de cuidado"
+    ],
+    "emDesenvolvimento": [
+      "responde pelo que ela mesma sentiria",
+      "precisa de uma pista para pensar no gesto"
+    ]
+  },
+  "ajustes": {
+    "dificil": "Use só uma cena e rostos de emoção como apoio para a resposta.",
+    "facil": "Peça que a criança invente uma cena nova e pergunte a você como o personagem se sente."
+  },
+  "materiais": [
+    {
+      "item": "Revistas ou livros com figuras",
+      "deCasa": true
+    },
+    {
+      "item": "Papel e lápis (opcional)",
+      "deCasa": true
+    }
+  ],
+  "evidencias": [
+    {
+      "texto": "Disse como o outro se sente",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    },
+    {
+      "texto": "Propôs um gesto de cuidado",
+      "resposta": "☐ não   ☐ com ajuda   ☐ sim"
+    }
+  ],
+  "perguntaFicha": "Que gesto de cuidado a criança escolheu?",
+  "palavrasChave": ["empatia", "perspectiva", "gesto de cuidado", "emoções"],
+  "folhas": [],
+  "autoria": {
+    "origem": "ia",
+    "status": "rascunho"
+  },
+  "revisao": {
+    "estado": "rascunho"
+  }
+}

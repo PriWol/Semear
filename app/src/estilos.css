@@ -189,6 +189,16 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
 .alerta p {
   margin: var(--s-espaco-1) 0;
 }
+.alerta.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-espaco-1) var(--s-espaco-3);
+}
+.alerta.linha p {
+  flex: 1 1 var(--s-largura-filtro-min);
+  margin: 0;
+}
 .alerta.erro {
   border: var(--s-borda-campo) solid var(--s-alerta);
 }
@@ -196,7 +206,7 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   font-size: var(--s-texto-selo);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: var(--s-espaco-letras);
   color: var(--s-principal);
   background: var(--s-principal-claro);
   padding: var(--s-espaco-1) var(--s-espaco-2);
@@ -267,11 +277,26 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   cursor: pointer;
   text-decoration: underline;
 }
+.link-alvo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-alvo-toque);
+  padding: 0 var(--s-espaco-2);
+  color: var(--s-principal);
+  font-weight: 600;
+}
 .acoes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-espaco-2);
   align-items: center;
+}
+/* Com texto a 200% o rótulo de um botão pode ser mais largo que a tela: ele quebra linha em vez de passar (TEL-5, #143). */
+.acoes > :is(.botao, button) {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 :focus-visible {
   outline: var(--s-foco-largura) solid var(--s-foco);
@@ -281,6 +306,9 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
 /* ---------- Formulários ---------- */
 .formulario {
   display: grid;
+  /* Trilha com minmax(0, 1fr): sem isso a coluna implícita cresce até o conteúdo mais largo (select, botão) e
+     estoura a tela com texto a 200% (TEL-5, #143). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-espaco-4);
   /* Campos de formulário seguem a medida de leitura em janela larga (#176). */
   max-width: var(--s-medida-leitura);
@@ -367,11 +395,19 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
   border-radius: var(--s-raio-p);
   background: var(--s-papel);
 }
+/* #243: os selects fora de .formulario (ficha: "Para quem imprimir"; plano: "O que imprimir") mediam 19 px.
+   Só a altura de toque muda; fonte, borda e cor seguem as do controle nativo. */
+.imprimir-atividade select,
+#modo-semana {
+  min-height: var(--s-alvo-toque);
+}
 fieldset {
   border: var(--s-borda) solid var(--s-linha);
   border-radius: var(--s-raio-p);
   padding: var(--s-espaco-3) var(--s-espaco-4);
   margin: 0;
+  /* O padrão do fieldset é min-width: min-content, que o faz passar da tela com texto ampliado (TEL-5, #143). */
+  min-width: 0;
 }
 legend {
   font-weight: 600;
@@ -385,6 +421,7 @@ label.opcao {
   font-weight: 400;
   min-height: var(--s-alvo-toque);
   min-width: 0;
+  overflow-wrap: anywhere;
   /* Linha inteira é o alvo de toque, com fundo e borda de controle (TEL-13). Repouso 2 px; marcada 3 px com o
      preenchimento menor, para a linha não pular ao marcar. */
   padding: var(--s-espaco-2) var(--s-espaco-3);
@@ -452,8 +489,135 @@ label.opcao input {
   margin: 0 auto var(--s-espaco-4);
 }
 .boas-vindas .gravura img {
-  max-height: var(--s-gravura-g);
+  max-height: var(--s-gravura-m);
   margin: 0 auto;
+}
+@media (min-width: 48rem) {
+  .boas-vindas .gravura img {
+    max-height: var(--s-gravura-g);
+  }
+}
+.boas-vindas p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--s-medida-leitura);
+}
+.proposta {
+  font-size: var(--s-texto-h3);
+}
+.chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-espaco-2);
+  margin: var(--s-espaco-4) 0;
+}
+.chamada .botao {
+  width: 100%;
+  max-width: var(--s-largura-campo-min);
+}
+.chamada .nota {
+  margin: 0;
+}
+/* Aviso das telas: fato do produto, em verde de acolhimento (a terracota fica para os alertas). */
+.boas-vindas .aviso-telas {
+  display: flex;
+  gap: var(--s-espaco-3);
+  align-items: flex-start;
+  text-align: left;
+  background: var(--s-principal-claro);
+  border-left: var(--s-borda-marcada) solid var(--s-principal);
+  border-radius: var(--s-raio-p);
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  color: var(--s-tinta);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.aviso-telas .icone {
+  width: var(--s-icone-g);
+  height: var(--s-icone-g);
+  color: var(--s-principal);
+}
+/* "Como funciona": número visível em pílula, uma linha por passo no celular e 3 colunas no computador. */
+.passos {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  margin: 0 0 var(--s-espaco-4);
+}
+.passos li {
+  counter-increment: passo;
+  display: flex;
+  gap: var(--s-espaco-3);
+  align-items: center;
+  min-height: var(--s-alvo-toque);
+  padding: var(--s-espaco-2) 0;
+}
+.passos li::before {
+  content: counter(passo);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--s-icone-g);
+  height: var(--s-icone-g);
+  border-radius: var(--s-raio-pilula);
+  background: var(--s-principal);
+  color: var(--s-papel);
+  font: 600 var(--s-texto-p) var(--s-fonte-titulo);
+}
+.vertentes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-espaco-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-espaco-2);
+}
+.vertentes li {
+  background: var(--s-destaque-claro);
+  color: var(--s-destaque-texto);
+  border-radius: var(--s-raio-pilula);
+  padding: var(--s-espaco-1) var(--s-espaco-3);
+  font-size: var(--s-texto-selo);
+  font-weight: 600;
+}
+.boas-vindas,
+.como-funciona {
+  max-width: var(--s-medida-leitura);
+  margin-left: auto;
+  margin-right: auto;
+}
+.como-funciona {
+  text-align: center;
+}
+.como-funciona .passos li {
+  text-align: left;
+}
+.como-funciona .vertentes {
+  justify-content: center;
+}
+.rodape-inicio {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--s-medida-leitura);
+}
+@media (min-width: 64rem) {
+  /* Com mais largura o cartão acompanha os 3 passos em colunas. */
+  .boas-vindas,
+  .como-funciona,
+  .rodape-inicio {
+    max-width: var(--s-largura-passos);
+  }
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-espaco-4);
+  }
+  .passos li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 .vazio-criancas {
   text-align: center;
@@ -511,7 +675,7 @@ label.opcao input {
 }
 .grade-cartoes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* "Hoje com X" (D19): o cartão da criança de hoje ocupa a linha inteira, com a sugestão já pronta. */
@@ -527,6 +691,44 @@ label.opcao input {
   flex: 1 1 100%;
   /* Em janela larga o botão não vira uma faixa de 1.500 px (#176). */
   max-width: var(--s-medida-leitura);
+}
+/* "Editar" é link com alvo de toque, à direita do cabeçalho do cartão. */
+.crianca-cartao .editar {
+  margin-left: auto;
+}
+/* Ações secundárias: sempre visíveis, em linha, sem esconder nada atrás de "Mais". */
+.acoes-sec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-espaco-1) var(--s-espaco-4);
+  margin-bottom: var(--s-espaco-3);
+}
+.acoes-sec .link-alvo {
+  padding: 0;
+}
+.crianca-cartao .acoes {
+  margin-bottom: var(--s-espaco-2);
+}
+.atalhos {
+  display: grid;
+  /* min(100%, …): com texto a 200% a coluna mínima (em rem) passaria da tela (TEL-5, #143). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--s-largura-filtro-min)), 1fr));
+  gap: var(--s-espaco-2);
+  margin: var(--s-espaco-4) 0;
+}
+/* Computador: o cartão da criança e "Últimas sessões" lado a lado, em vez de a lista ficar sob a tela. */
+.inicio-familia {
+  display: grid;
+  gap: var(--s-espaco-4);
+}
+.inicio-principal {
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .inicio-familia {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
 }
 .hoje-sugestao {
   margin: 0 0 var(--s-espaco-3);
@@ -549,13 +751,17 @@ label.opcao input {
 }
 .progresso-dominios li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--s-coluna-progresso);
-  gap: var(--s-espaco-1) var(--s-espaco-2);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-espaco-1);
   align-items: center;
 }
-/* "4 de 33 marcos consolidados" é longo: vai numa linha própria, abaixo do nome e da barra. */
-.progresso-dominios li .nota {
-  grid-column: 1 / -1;
+/* Janela larga, no cartão de hoje (que ocupa a linha toda): rótulo, barra e contagem na mesma linha. Nos cartões
+   estreitos das outras crianças o empilhado continua, senão o rótulo quebra letra a letra. */
+@media (min-width: 48rem) {
+  .crianca-cartao.hoje .progresso-dominios li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+    gap: var(--s-espaco-2);
+  }
 }
 /* Legenda dos três estados do marco (QA2-05): os mesmos ícones dos botões. */
 .legenda-estados {
@@ -577,7 +783,7 @@ progress {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-2);
 }
 .lista-sessoes a {
@@ -814,29 +1020,45 @@ progress {
   color: var(--s-suave);
 }
 
+/* #245: o aviso fica em fluxo, logo abaixo do topo, e empurra a tela em vez de flutuar sobre ela:
+   assim nunca cobre "Imprimir" ou "Registrar" (nem a barra fixa nem a área segura entram na conta).
+   Sem sticky: rolada a tela, ele cobriria botões. O nome "flutuante" ficou por compatibilidade. */
 .aviso-flutuante {
-  position: fixed;
-  left: 50%;
-  /* Acima da barra fixa do registro e da área segura do iPhone, e sem capturar o toque: o aviso
-     some sozinho e nunca fica entre a pessoa e um botão. */
-  bottom: calc(var(--s-barra-fixa) + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  max-width: calc(100% - 2 * var(--s-espaco-4));
-  pointer-events: none;
-  text-align: center;
-  z-index: 10;
-  background: var(--s-tinta);
-  color: var(--s-papel);
-  padding: var(--s-espaco-3) var(--s-espaco-5);
-  border-radius: var(--s-raio-pilula);
-  box-shadow: var(--s-sombra);
+  display: flex;
+  align-items: center;
+  gap: var(--s-espaco-3);
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--s-margem-pagina), var(--s-largura-app) - 2 * var(--s-margem-pagina));
+  margin: var(--s-espaco-3) auto;
+  scroll-margin-block: var(--s-alvo-toque);
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  background: var(--s-aviso-fundo);
+  color: var(--s-aviso-texto);
+  border: var(--s-borda) solid var(--s-aviso-borda);
+  border-radius: var(--s-raio);
+}
+.aviso-flutuante[hidden] {
+  display: none;
+}
+.aviso-flutuante > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Alerta: só a borda muda; o texto já diz o que houve, então a cor não é o único sinal. */
+.aviso-flutuante.alerta {
+  border-color: var(--s-alerta);
+}
+@media print {
+  .aviso-flutuante {
+    display: none;
+  }
 }
 
-/* O aviso não captura o toque, mas o botão Fechar precisa receber (QA2-12). */
 .aviso-fechar {
-  pointer-events: auto;
+  flex-shrink: 0;
   min-height: var(--s-alvo-toque);
-  margin-left: var(--s-espaco-2);
+  min-width: var(--s-alvo-toque);
   padding: var(--s-espaco-2) var(--s-espaco-3);
   background: none;
   border: var(--s-borda) solid currentColor;
@@ -939,10 +1161,21 @@ summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--s-espaco-1) var(--s-espaco-3);
   padding: var(--s-espaco-2) var(--s-espaco-4);
   background: var(--s-principal-claro);
+}
+.faixa-atualizar .faixa-texto {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Centralizada só em tela larga; no celular e com texto ampliado, alinhada à esquerda para ler (Designer, #143). */
+@media (min-width: 64rem) {
+  .faixa-atualizar {
+    justify-content: center;
+  }
 }
 .faixa-atualizar[hidden] {
   display: none;
@@ -971,7 +1204,7 @@ summary {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* Na grade o espaço entre cartões vem do gap, não da margem do cartão. */
@@ -995,7 +1228,7 @@ summary {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--s-largura-cartao-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s-largura-cartao-min)), 1fr));
   gap: var(--s-espaco-4);
 }
 /* Título de cartão: h2 na estrutura (sem pular nível), com o tamanho de h3. */

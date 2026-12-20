@@ -24,6 +24,9 @@
     --s-topo-texto: var(--s-tinta);
     --s-topo-ativo: var(--s-principal);
     --s-topo-ativo-texto: var(--s-fundo);
+    --s-aviso-fundo: var(--s-principal-claro);
+    --s-aviso-texto: var(--s-tinta);
+    --s-aviso-borda: var(--s-principal);
     --s-sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
     --s-veu: rgba(0, 0, 0, 0.65);
   }

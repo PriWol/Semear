@@ -62,3 +62,11 @@ export function anos(idade: number): string {
   const n = Math.floor(idade);
   return `${n} ${n === 1 ? 'ano' : 'anos'}`;
 }
+
+/** Aviso de versão nova (TEL-12, #143). A troca só recarrega a página: o que já foi salvo fica no aparelho (IndexedDB),
+ * mas um formulário em edição se perderia; por isso o texto pede para atualizar "quando terminar". Texto neutro de gênero. */
+export const AVISO_NOVA_VERSAO = {
+  destaque: 'Há uma versão nova do Semear.',
+  detalhe: 'Atualize quando terminar o que está fazendo; o que você já salvou fica guardado.',
+  botao: 'Atualizar agora',
+} as const;
