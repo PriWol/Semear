@@ -1,6 +1,6 @@
 {
   "id": "atv-em-eu-fico-bravo-e-depois",
-  "titulo": "Fiquei bravo e depois?",
+  "titulo": "E depois da raiva?",
   "marcos": ["EM.CON.03"],
   "vertentes": ["Montessori", "Waldorf", "Charlotte Mason", "Clássico", "Religioso"],
   "idade": [5, 6],
@@ -17,7 +17,7 @@
     {
       "titulo": "Treinar as frases",
       "minutos": 8,
-      "texto": "Ensinem 3 frases: *“eu fiquei bravo porque…”*, *“o que você quer?”*, *“e se a gente…?”*. A criança fala pelo boneco e você pelo outro."
+      "texto": "Ensinem 3 frases: *“eu senti raiva porque…”*, *“o que você quer?”*, *“e se a gente…?”*. A criança fala pelo boneco e você pelo outro."
     },
     {
       "titulo": "Procurar um acordo",
@@ -33,12 +33,12 @@
     ],
     "emDesenvolvimento": [
       "precisa que o adulto sopre as frases",
-      "propõe só a saída em que ela ganha"
+      "propõe só a saída em que a criança ganha"
     ]
   },
   "ajustes": {
-    "dificil": "Use só uma frase (“eu fiquei bravo porque…”) e deixe a criança escolher entre duas saídas.",
-    "facil": "Peça que a criança conduza o conflito inteiro, no papel de mediadora entre os bonecos."
+    "dificil": "Use só uma frase (“eu senti raiva porque…”) e deixe a criança escolher entre duas saídas.",
+    "facil": "Peça que a criança conduza o conflito inteiro, como quem media a conversa entre os bonecos."
   },
   "materiais": [
     {
