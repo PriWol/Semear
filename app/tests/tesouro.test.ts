@@ -3,7 +3,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo, carregarConteudoBruto } from '../src/conteudo';
 import { CADERNOS, enderecoDoMaterial, enderecoDoPdf, VOLUMES } from '../src/tesouro';
-import { cartaoDoCaderno, rotuloAcompanha } from '../src/pages/biblioteca';
+import {
+  cartaoDoCaderno,
+  cartaoDoVolume,
+  rotuloAcompanha,
+  rotuloDeUnidades,
+} from '../src/pages/biblioteca';
 import type { CadernoTesouro } from '../src/tesouro';
 import { rotuloDoMaterial } from '../src/domain/material';
 import { gerarPacote } from '../src/pacote/gerar';
@@ -265,10 +270,66 @@ describe('cadernos: título e aviso vêm do próprio catálogo (estória #109)',
     };
     const saida = cartaoDoCaderno(novo).toString();
     expect(saida).toContain('Caderno de contas · 3 anos');
-    expect(saida).toContain('Aviso próprio do caderno novo, fale com o pediatra.');
+    // O aviso de saúde fica uma vez só, no topo da Biblioteca (#151, D2): o cartão só aponta para ele.
+    expect(saida).not.toContain('Aviso próprio do caderno novo');
+    expect(saida).toContain('ver aviso');
     expect(saida).toContain('tesouro/caderno-contas-tela.pdf#page=2');
     expect(saida).not.toContain('Caderno de atividades');
     expect(saida).not.toContain('fonoaudióloga');
+  });
+});
+
+describe('Biblioteca organizada (estória #151, fatia A)', () => {
+  const vazio: CadernoTesouro = {
+    id: 'vazio',
+    titulo: 'Caderno vazio',
+    subtitulo: '2 anos',
+    aviso: 'Fale com o pediatra.',
+    arquivo: 'tesouro/vazio-tela.pdf',
+    paginas: 5,
+    unidades: [],
+  };
+
+  it('rotuloDeUnidades: lista vazia é "Em preparação"; com unidades, nada', () => {
+    expect(rotuloDeUnidades([])).toBe('Em preparação');
+    expect(rotuloDeUnidades([{ numero: 1, titulo: 'A', paginas: [1, 2] }])).toBe('');
+  });
+
+  it('cartão sem unidades mostra "Em preparação" e não gera lista', () => {
+    const saida = cartaoDoCaderno(vazio).toString();
+    expect(saida).toContain('Em preparação');
+    expect(saida).not.toContain('<ul');
+  });
+
+  it('cartão com unidades não mostra "Em preparação"', () => {
+    for (const v of VOLUMES) expect(cartaoDoVolume(v).toString()).not.toContain('Em preparação');
+    for (const c of CADERNOS) expect(cartaoDoCaderno(c).toString()).not.toContain('Em preparação');
+  });
+
+  it('cartão de volume é h3 (h1 > h2 > h3) e não repete aviso nem "ver aviso"', () => {
+    const saida = cartaoDoVolume(VOLUMES[0]!).toString();
+    expect(saida).toContain('<h3>');
+    expect(saida).not.toContain('<h2');
+    expect(saida).not.toContain('ver aviso');
+  });
+
+  it('cartão de caderno traz o link "ver aviso" sem mudar o hash do roteador', () => {
+    for (const c of CADERNOS) {
+      const saida = cartaoDoCaderno(c).toString();
+      expect(saida).toContain('data-rolar="aviso-saude"');
+      expect(saida).toContain('aria-label="ver aviso de saúde"');
+      expect(saida).not.toContain('href="#aviso-saude"');
+      expect(saida).not.toContain('profissional de saúde');
+    }
+  });
+
+  it('texto de unidade é escapado', () => {
+    const saida = cartaoDoCaderno({
+      ...vazio,
+      unidades: [{ numero: 1, titulo: '<script>x</script> & y', paginas: [1, 1] }],
+    }).toString();
+    expect(saida).not.toContain('<script>');
+    expect(saida).toContain('&lt;script&gt;');
   });
 });
 

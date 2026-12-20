@@ -178,6 +178,28 @@ h1[tabindex='-1']:focus:not(:focus-visible) {
 .selo-conferencia .icone {
   margin-top: 0.2em;
 }
+/* Aviso de saúde da Biblioteca (#151): orientação, não erro; por isso sem a cor de alerta. */
+.aviso-saude {
+  background: var(--s-destaque-claro);
+  color: var(--s-tinta);
+  border-left: var(--s-borda-marcada) solid var(--s-destaque);
+  padding: var(--s-espaco-3) var(--s-espaco-4);
+  border-radius: var(--s-raio-p);
+  margin: var(--s-espaco-3) 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: var(--s-espaco-6);
+}
+.aviso-saude p {
+  margin: 0;
+}
+.titulo-secao {
+  margin-top: var(--s-espaco-4);
+}
+.ver-aviso {
+  display: inline-block;
+  min-height: var(--s-alvo-toque);
+  line-height: var(--s-alvo-toque);
+}
 .alerta {
   background: var(--s-alerta-claro);
   color: var(--s-tinta);
